@@ -4,7 +4,6 @@ import { useLanguage } from '../context/LanguageContext';
 import { GATE_REGISTER_URL } from '../services/gateRegister';
 import { 
   Home,
-  BookOpen,
   LayoutDashboard, 
   Building, 
   MessageSquareCode,
@@ -13,7 +12,6 @@ import {
   FileSpreadsheet,
   FileCheck2,
   ShoppingBag,
-  Landmark,
   BarChart3,
   ExternalLink
 } from 'lucide-react';
@@ -86,17 +84,6 @@ export const Sidebar: React.FC<SidebarProps> = ({
       icon: MessageSquareCode,
       highlight: true,
     },
-    {
-      id: 'scanned-registers',
-      label: tr('Scanned Registers', 'स्कॅन रजिस्टर'),
-      icon: BookOpen,
-    },
-    {
-      id: 'head-office',
-      label: tr('Head Office Registers', 'मुख्य कार्यालय रजिस्टर'),
-      icon: Landmark,
-      superAdminOnly: true,
-    },
   ];
 
   // Filter items based on user role and auth state
@@ -105,7 +92,6 @@ export const Sidebar: React.FC<SidebarProps> = ({
     if (!user && !item.publicOnly && item.id !== 'dashboard') return false;
     if (user && item.publicOnly) return false;
     if (item.external && !GATE_REGISTER_URL) return false;
-    if (item.superAdminOnly && user?.role !== 'Super Admin') return false;
 
     return true;
   });
@@ -158,7 +144,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
           alt={tr('Palawi', 'पालवी')} 
           className="w-5 h-5 object-contain rounded-full border border-slate-200"
         />
-        <span>{tr('Palawi CSR • A Touch of Life', 'पालवी सीएसआर • जीवनाचा स्पर्श')}</span>
+        <span>{tr('PHP Office • A Touch of Life', 'पीएचपी ऑफिस • जीवनाचा स्पर्श')}</span>
       </div>
     </aside>
   );

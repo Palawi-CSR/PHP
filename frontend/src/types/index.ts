@@ -2,7 +2,7 @@
  * Core Data Types for CSR & Donor Management Platform
  */
 
-export type UserRole = 'Super Admin' | 'Admin' | 'CSR Admin';
+export type UserRole = 'Admin' | 'CSR Admin';
 
 export interface User {
   id: string;
@@ -217,7 +217,8 @@ export interface ReceiptSummary {
 }
 
 /** A file in the document library (legal certificates, proposals, head office registers). */
-export type DocumentSection = 'legal' | 'proposals' | 'head_office' | 'sanjeevani' | 'registers';
+// Scanned registers are served by the Gate Register tool.
+export type DocumentSection = 'legal' | 'proposals';
 
 export interface LibraryDocument {
   id: string;

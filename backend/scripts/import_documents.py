@@ -10,6 +10,7 @@ Sections:
     --sanjeevani   Sanjeevani medical registers (OPD, ART, medicines...): Super Admin only
     --registers    Other scanned registers: reception inward, school, Akshay Bhandar,
                    maintenance, District (जि. म. बा.) monthly register
+                   (shown in the Gate Register tool, ../gate-register, to its Admins)
 
 Space: --compress re-encodes scanned (image-only) PDFs at 100 dpi greyscale JPEG (about
 70 KB a page, handwriting stays readable) and drops pages repeated within the same file.

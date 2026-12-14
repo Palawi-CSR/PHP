@@ -4,37 +4,6 @@ import { CSRPartner, DonorRecord, DonorPipelineItem, InteractionHistory, Contrib
 // Set VITE_API_BASE_URL (e.g. https://api.example.org) when the API lives on another origin.
 export const API_BASE_URL: string = (import.meta.env.VITE_API_BASE_URL ?? '').replace(/\/$/, '');
 
-// Super Admin session token. Kept in sessionStorage, so closing the tab signs the Super Admin out.
-const SESSION_KEY = 'palawi.superAdminSession';
-
-export const superAdminSession = {
-  token(): string | null {
-    try {
-      const raw = sessionStorage.getItem(SESSION_KEY);
-      if (!raw) return null;
-      const { token, expiresAt } = JSON.parse(raw) as { token: string; expiresAt: number };
-      if (!token || expiresAt * 1000 <= Date.now()) {
-        sessionStorage.removeItem(SESSION_KEY);
-        return null;
-      }
-      return token;
-    } catch {
-      return null;
-    }
-  },
-  save(token: string, expiresAt: number) {
-    sessionStorage.setItem(SESSION_KEY, JSON.stringify({ token, expiresAt }));
-  },
-  clear() {
-    sessionStorage.removeItem(SESSION_KEY);
-  },
-};
-
-const authHeaders = (): Record<string, string> => {
-  const token = superAdminSession.token();
-  return token ? { Authorization: `Bearer ${token}` } : {};
-};
-
 const errorDetail = async (res: Response, fallback: string) => {
   try {
     const body = await res.json();
@@ -62,27 +31,6 @@ export const api = {
   async getMe() {
     const res = await fetch(API_BASE_URL + '/api/v1/auth/me');
     return res.json();
-  },
-
-  /** Signs in the Super Admin and stores the session token. Throws with the server's message on failure. */
-  async superAdminLogin(email: string, password: string) {
-    const res = await fetch(API_BASE_URL + '/api/v1/auth/super-admin/login', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ email, password }),
-    });
-    if (!res.ok) throw new Error(await errorDetail(res, 'Sign-in failed'));
-    const data = (await res.json()) as { token: string; expiresAt: number; user: { id: string; name: string; email: string; role: 'Super Admin' } };
-    superAdminSession.save(data.token, data.expiresAt);
-    return data.user;
-  },
-
-  /** True while the stored Super Admin token is still accepted by the server. */
-  async hasSuperAdminSession() {
-    if (!superAdminSession.token()) return false;
-    const res = await fetch(API_BASE_URL + '/api/v1/auth/session', { headers: authHeaders() });
-    if (!res.ok) superAdminSession.clear();
-    return res.ok;
   },
 
   // Funder impact reports
@@ -128,40 +76,28 @@ export const api = {
     return (await res.json()) as DonationReceipt;
   },
 
-  // Document library (legal certificates, proposals, head office registers)
+  // Document library (legal certificates, proposals)
   async getDocuments(section: DocumentSection) {
-    const res = await fetch(`${API_BASE_URL}/api/v1/documents?section=${section}`, { headers: authHeaders() });
-    if (res.status === 401) {
-      superAdminSession.clear();
-      throw new Error('Super Admin sign-in required');
-    }
+    const res = await fetch(`${API_BASE_URL}/api/v1/documents?section=${section}`);
     if (!res.ok) throw new Error(await errorDetail(res, 'Could not load documents'));
     return (await res.json()) as LibraryDocument[];
   },
 
   /** Typed-in entries of a scanned register (same access rules as the document). */
   async getDocumentEntries(docId: string) {
-    const res = await fetch(`${API_BASE_URL}/api/v1/documents/${encodeURIComponent(docId)}/entries`, { headers: authHeaders() });
-    if (res.status === 401) {
-      superAdminSession.clear();
-      throw new Error('Super Admin sign-in required');
-    }
+    const res = await fetch(`${API_BASE_URL}/api/v1/documents/${encodeURIComponent(docId)}/entries`);
     if (!res.ok) throw new Error(await errorDetail(res, 'Could not load the entries'));
     return (await res.json()) as RegisterEntries;
   },
 
-  /** Downloads a document in ranges (with the Super Admin token when needed) and returns it as a Blob. */
+  /** Downloads a document in ranges and returns it as a Blob. */
   async fetchDocumentFile(doc: LibraryDocument, onProgress?: (fraction: number) => void) {
     const parts: Blob[] = [];
     let received = 0;
     while (received < doc.size) {
       const end = Math.min(received + DOWNLOAD_CHUNK_BYTES, doc.size) - 1;
       if (!doc.url) throw new Error('This register has no scanned file');
-      const res = await fetch(API_BASE_URL + doc.url, { headers: { ...authHeaders(), Range: `bytes=${received}-${end}` } });
-      if (res.status === 401) {
-        superAdminSession.clear();
-        throw new Error('Super Admin sign-in required');
-      }
+      const res = await fetch(API_BASE_URL + doc.url, { headers: { Range: `bytes=${received}-${end}` } });
       if (!res.ok) throw new Error(await errorDetail(res, 'Download failed'));
       const part = await res.blob();
       if (res.status === 200) {

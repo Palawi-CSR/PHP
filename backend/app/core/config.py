@@ -17,7 +17,7 @@ class Settings(BaseSettings):
         extra="ignore",
     )
 
-    app_name: str = "Palawi CSR & Donor Management API"
+    app_name: str = "PHP Office API"
     api_prefix: str = "/api/v1"
 
     # MongoDB
@@ -28,14 +28,6 @@ class Settings(BaseSettings):
 
     # Comma-separated list of origins allowed to call the API from a browser.
     cors_origins: str = "http://localhost:5173,http://127.0.0.1:5173"
-
-    # Super Admin sign-in (head office registers). Leave the password empty to disable it.
-    super_admin_email: str = "superadmin@palawi.org"
-    super_admin_password: str | None = None
-    # Signs session tokens. Optional: derived from the password when empty, so changing the
-    # password also signs everyone out.
-    auth_secret: str | None = None
-    session_hours: int = 12
 
     # Integrations (not used by any endpoint yet; kept so the keys have a home).
     gemini_api_key: str | None = None

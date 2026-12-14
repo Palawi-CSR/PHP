@@ -25,27 +25,6 @@ const CATEGORY_LABELS: Record<string, { en: string; mr: string }> = {
   presentation: { en: 'Presentations', mr: 'सादरीकरणे' },
   stories: { en: 'Stories & Media', mr: 'कथा व माध्यमे' },
   impact: { en: 'Impact Reports', mr: 'परिणाम अहवाल' },
-  // Head office registers
-  cheque: { en: 'Cheque Outward Registers', mr: 'चेक जावक रजिस्टर' },
-  inward: { en: 'Inward Registers', mr: 'आवक रजिस्टर' },
-  meeting: { en: 'Meeting Register', mr: 'मिटिंग रजिस्टर' },
-  asset: { en: 'Asset Register', mr: 'असेट रजिस्टर' },
-  deadstock: { en: 'Dead-stock Register', mr: 'डेडस्टॉक रजिस्टर' },
-  maintenance: { en: 'Maintenance Register', mr: 'मेन्टेनन्स रजिस्टर' },
-  awards: { en: 'Awards Register', mr: 'पुरस्कार रजिस्टर' },
-  // Sanjeevani (medical) registers
-  opd: { en: 'OPD & Treatment', mr: 'ओपीडी व उपचार' },
-  medicines: { en: 'Medicines & Stock', mr: 'औषधे व साठा' },
-  monitoring: { en: 'Health Monitoring', mr: 'आरोग्य तपासणी' },
-  hygiene: { en: 'Hygiene & Child Care', mr: 'स्वच्छता व बालसंगोपन' },
-  assets: { en: 'Equipment & Assets', mr: 'साहित्य व मालमत्ता' },
-  // Other registers
-  reception: { en: 'Reception Inward Register', mr: 'स्वागत कक्ष आवक रजिस्टर' },
-  district: { en: 'District Monthly Register', mr: 'जि. म. बा. मासिक रजिस्टर' },
-  school: { en: 'School Registers', mr: 'शाळा रजिस्टर' },
-  akshay_bhandar: { en: 'Akshay Bhandar (Stores) Registers', mr: 'अक्षय भांडार रजिस्टर' },
-  attendance_stores: { en: 'Attendance & Stores (typed)', mr: 'उपस्थिती व साठा (नोंदवलेले)' },
-  staff_material: { en: 'Staff Attendance & Material', mr: 'कर्मचारी उपस्थिती व साहित्य' },
   other: { en: 'Other', mr: 'इतर' },
 };
 

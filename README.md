@@ -1,10 +1,12 @@
-# Palawi — CSR & Donor Management Platform
+# PHP Office — CSR & Donor Management
 
-CSR partner discovery, donor relationship management, audited registers
-(scanned project and Sanjeevani registers) and WhatsApp outreach for Palawi.
+CSR partner discovery, donor relationship management, documents and WhatsApp outreach for Palawi.
+There is one Admin sign-in.
 
 The **gate register** is a separate tool in [../gate-register](../gate-register). It uses the
-same `.env` (this folder's) and the same MongoDB database. The sidebar's *Gate Register* item
+same `.env` (this folder's) and the same MongoDB database. The scanned registers (project
+registers, and the Sanjeevani medical registers behind the admin password) are shown there
+too; the import scripts here still load them. The sidebar's *Gate Register* item
 opens it in a new tab (set `VITE_GATE_REGISTER_URL` to its address in production).
 
 | Part | Stack | Folder |
@@ -87,10 +89,6 @@ Backend:
 | `MONGODB_DB_NAME` | `palawi_csr` | Database name |
 | `SEED_ON_STARTUP` | `true` | Seed empty collections at startup |
 | `CORS_ORIGINS` | `http://localhost:5173,http://127.0.0.1:5173` | Comma-separated origins allowed to call the API |
-| `SUPER_ADMIN_EMAIL` | `superadmin@palawi.org` | Super Admin sign-in email |
-| `SUPER_ADMIN_PASSWORD` | empty (sign-in off) | Super Admin password, checked by the server |
-| `AUTH_SECRET` | derived from the password | Signs Super Admin session tokens |
-| `SESSION_HOURS` | `12` | How long a Super Admin session lasts |
 
 Frontend (only `VITE_*` variables are exposed to the browser):
 
@@ -136,11 +134,13 @@ Vercel deployment lists them as unavailable; their typed-in entries still show.
 
 ## Document library
 
-Legal certificates, past proposals / letters / requirement lists, and the head office
-registers are stored in MongoDB: metadata in the `documents` collection, files in the
-`document_files` GridFS bucket. Admins see the certificates and proposals under
-*Proposal Creator → Document Library*; the head office registers are listed and served
-only to a signed-in **Super Admin** (sidebar: *Head Office Registers*).
+Legal certificates and past proposals / letters / requirement lists are stored in MongoDB:
+metadata in the `documents` collection, files in the `document_files` GridFS bucket. Admins
+see them under *Proposal Creator → Document Library*.
+
+The same import script also loads the scanned registers. The project and Sanjeevani registers
+are shown in the Gate Register tool. The head office registers stay in the database but no
+tool shows them since the Super Admin sign-in was removed.
 
 Add or update documents with the import script. It reads the Google Drive zip downloads
 (or folders), skips files whose content is already imported, and classifies each file:
@@ -156,9 +156,8 @@ Downloads are served in byte ranges of at most 4 MB (Vercel's function response 
 
 ## Known gaps
 
-- **Admin auth is a placeholder.** Only the Super Admin has a real password
-  (head office registers). `/api/v1/auth/login` accepts any email and returns
-  a demo admin; no endpoint checks who is calling. Add real authentication
+- **Admin auth is a placeholder.** There is no password: `/api/v1/auth/login` accepts
+  any email and returns the admin; no endpoint checks who is calling. Add real authentication
   before exposing the API publicly.
 - **WhatsApp sending is simulated.** Messages are stored in MongoDB, not sent
   through the Meta Cloud API. The `WHATSAPP_*` settings are not read yet.

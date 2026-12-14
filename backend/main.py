@@ -1,4 +1,4 @@
-"""Palawi CSR & Donor Management API.
+"""PHP Office API (CSR & donor management).
 
 Run from the backend/ folder:
     uvicorn main:app --reload

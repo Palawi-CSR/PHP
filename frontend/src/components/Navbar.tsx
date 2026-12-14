@@ -40,7 +40,7 @@ export const Navbar: React.FC<NavbarProps> = ({
 
   return (
     <header className="sticky top-0 z-30 flex items-center justify-between gap-4 px-6 py-3.5 bg-white border-b border-slate-200 text-slate-900 shadow-xs">
-      {/* Brand Logo & Wordmark "Palawi CSR" */}
+      {/* Brand Logo & Wordmark "PHP Office" */}
       <div className="flex items-center gap-3 shrink-0">
         <div className="w-10 h-10 rounded-full bg-white border border-slate-200 p-0.5 shadow-xs overflow-hidden flex items-center justify-center shrink-0">
           <img 
@@ -51,7 +51,7 @@ export const Navbar: React.FC<NavbarProps> = ({
         </div>
         <div className="flex flex-col">
           <span className="text-xl font-bold tracking-tight text-[#023b77] whitespace-nowrap leading-tight">
-            {tr('Palawi CSR', 'पालवी सीएसआर')}
+            {tr('PHP Office', 'पीएचपी ऑफिस')}
           </span>
           <span className="text-[10px] text-[#039583] font-semibold leading-none">
             {tr('Pandharpur Center • A Touch of Life', 'पंढरपूर केंद्र • जीवनाचा स्पर्श')}
@@ -151,7 +151,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                 }}
                 className="flex items-center gap-2 px-3 py-1.5 bg-slate-100 hover:bg-slate-200/80 border border-slate-200 rounded-lg text-xs font-medium text-slate-800 transition-colors cursor-pointer"
               >
-                <div className={`p-1 rounded text-white ${user.role === 'Super Admin' ? 'bg-amber-600' : 'bg-[#023b77]'}`}>
+                <div className={`p-1 rounded text-white bg-[#023b77]`}>
                   <ShieldCheck className="w-3.5 h-3.5" />
                 </div>
                 <div className="flex flex-col text-left">
@@ -159,11 +159,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                     <span className="text-xs font-bold text-slate-900 leading-tight">
                       {tv(user.name || user.role)}
                     </span>
-                    <span className={`text-[9px] font-bold px-1.5 py-0.2 rounded ${
-                      user.role === 'Super Admin'
-                        ? 'bg-amber-100 text-amber-800'
-                        : 'bg-[#023b77]/10 text-[#023b77]'
-                    }`}>
+                    <span className={`text-[9px] font-bold px-1.5 py-0.2 rounded bg-[#023b77]/10 text-[#023b77]`}>
                       {tv(user.role)}
                     </span>
                   </div>
@@ -184,11 +180,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                       <p className="text-xs text-slate-900 font-bold truncate">
                         {tv(user.name || user.role)}
                       </p>
-                      <span className={`text-[9px] font-bold px-1.5 py-0.2 rounded ${
-                        user.role === 'Super Admin'
-                          ? 'bg-amber-100 text-amber-800'
-                          : 'bg-[#023b77]/10 text-[#023b77]'
-                      }`}>
+                      <span className={`text-[9px] font-bold px-1.5 py-0.2 rounded bg-[#023b77]/10 text-[#023b77]`}>
                         {tv(user.role)}
                       </span>
                     </div>

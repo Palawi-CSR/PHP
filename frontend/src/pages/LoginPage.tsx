@@ -1,15 +1,7 @@
-import React, { useState } from 'react';
+import React from 'react';
 import { User } from '../types';
 import { useLanguage } from '../context/LanguageContext';
-import { api } from '../services/api';
-import { 
-  Building2, 
-  ShieldCheck, 
-  ArrowRight, 
-  Lock, 
-  Mail, 
-  UserCheck 
-} from 'lucide-react';
+import { ShieldCheck, ArrowRight, UserCheck } from 'lucide-react';
 
 interface LoginPageProps {
   onLoginSuccess: (user: User) => void;
@@ -20,11 +12,6 @@ export const LoginPage: React.FC<LoginPageProps> = ({
   onLoginSuccess,
   onContinueAsGuest,
 }) => {
-  const [email, setEmail] = useState('admin@palawi.org');
-  const [password, setPassword] = useState('');
-  const [selectedRole, setSelectedRole] = useState<'Admin' | 'Super Admin'>('Admin');
-  const [loginError, setLoginError] = useState('');
-  const [signingIn, setSigningIn] = useState(false);
   const { language, setLanguage, tr } = useLanguage();
 
   const handleAdminQuickLogin = () => {
@@ -32,41 +19,6 @@ export const LoginPage: React.FC<LoginPageProps> = ({
       id: 'usr_1',
       name: 'Admin',
       email: 'admin@palawi.org',
-      role: 'Admin',
-      organization: 'Palawi Foundation',
-      createdAt: new Date().toISOString(),
-    };
-    onLoginSuccess(loggedInUser);
-  };
-
-  const handleCustomLogin = async (e: React.FormEvent) => {
-    e.preventDefault();
-    if (!email) return;
-    setLoginError('');
-
-    // Super Admin: password checked by the server, which returns a session token.
-    if (selectedRole === 'Super Admin') {
-      if (!password) {
-        setLoginError(tr('Enter the Super Admin password.', 'मुख्य प्रशासक पासवर्ड टाका.'));
-        return;
-      }
-      setSigningIn(true);
-      try {
-        const user = await api.superAdminLogin(email, password);
-        onLoginSuccess({ ...user, organization: 'Palawi Foundation', createdAt: new Date().toISOString() });
-      } catch (err) {
-        setLoginError((err as Error).message);
-      } finally {
-        setSigningIn(false);
-        setPassword('');
-      }
-      return;
-    }
-
-    const loggedInUser: User = {
-      id: `usr_${Date.now()}`,
-      name: 'Admin',
-      email,
       role: 'Admin',
       organization: 'Palawi Foundation',
       createdAt: new Date().toISOString(),
@@ -107,7 +59,7 @@ export const LoginPage: React.FC<LoginPageProps> = ({
             />
           </div>
           <h1 className="text-3xl font-extrabold text-[#023b77] tracking-tight">
-            {tr('Palawi CSR & Operations', 'पालवी सीएसआर व कामकाज')}
+            {tr('PHP Office', 'पीएचपी ऑफिस')}
           </h1>
           <p className="text-xs text-slate-500 max-w-md mx-auto leading-relaxed">
             {tr('Centralized portal for CSR administration, donor relationships and reporting.', 'सीएसआर प्रशासन, दाता संबंध आणि अहवालांसाठी मध्यवर्ती पोर्टल.')}
@@ -159,103 +111,6 @@ export const LoginPage: React.FC<LoginPageProps> = ({
             </div>
           </div>
 
-          <div className="relative flex items-center justify-center">
-            <div className="border-t border-slate-200 w-full" />
-            <span className="bg-white px-3 text-[11px] font-medium text-slate-400 absolute">{tr('OR', 'किंवा')}</span>
-          </div>
-
-          {/* Form */}
-          <form onSubmit={handleCustomLogin} className="space-y-3 text-xs">
-            <div className="flex items-center gap-2 p-1 bg-slate-100 rounded-xl mb-3 text-xs">
-              <button
-                type="button"
-                onClick={() => {
-                  setSelectedRole('Admin');
-                  setEmail('admin@palawi.org');
-                }}
-                className={`flex-1 py-1.5 rounded-lg font-bold transition-all ${
-                  selectedRole === 'Admin'
-                    ? 'bg-white text-[#023b77] shadow-xs'
-                    : 'text-slate-500 hover:text-slate-900'
-                }`}
-              >
-                {tr('Admin Credentials', 'प्रशासक खाते')}
-              </button>
-              <button
-                type="button"
-                onClick={() => {
-                  setSelectedRole('Super Admin');
-                  setEmail('superadmin@palawi.org');
-                  setLoginError('');
-                }}
-                className={`flex-1 py-1.5 rounded-lg font-bold transition-all ${
-                  selectedRole === 'Super Admin'
-                    ? 'bg-amber-600 text-white shadow-xs'
-                    : 'text-slate-500 hover:text-slate-900'
-                }`}
-              >
-                {tr('Super Admin', 'मुख्य प्रशासक')}
-              </button>
-            </div>
-            {selectedRole === 'Super Admin' && (
-              <p className="text-[11px] text-amber-800 bg-amber-50 border border-amber-200 rounded-lg px-3 py-2">
-                {tr(
-                  'Super Admin access includes the head office registers. The password is checked by the server.',
-                  'मुख्य प्रशासक प्रवेशात मुख्य कार्यालयाचे रजिस्टर समाविष्ट आहेत. पासवर्ड सर्व्हरवर तपासला जातो.',
-                )}
-              </p>
-            )}
-
-            <div>
-              <label className="block text-slate-600 mb-1 font-medium">{tr('Email Address', 'ईमेल पत्ता')}</label>
-              <div className="relative">
-                <Mail className="w-4 h-4 text-slate-400 absolute left-3 top-2.5" />
-                <input
-                  type="email"
-                  required
-                  value={email}
-                  onChange={(e) => setEmail(e.target.value)}
-                  placeholder={selectedRole === 'Super Admin' ? 'superadmin@palawi.org' : 'admin@palawi.org'}
-                  className="w-full bg-slate-50 border border-slate-200 rounded-xl pl-9 pr-3 py-2 text-slate-900 focus:outline-none focus:border-[#039583]"
-                />
-              </div>
-            </div>
-
-            <div>
-              <label className="block text-slate-600 mb-1 font-medium">{tr('Password', 'पासवर्ड')}</label>
-              <div className="relative">
-                <Lock className="w-4 h-4 text-slate-400 absolute left-3 top-2.5" />
-                <input
-                  type="password"
-                  required={selectedRole === 'Super Admin'}
-                  autoComplete={selectedRole === 'Super Admin' ? 'current-password' : 'off'}
-                  value={password}
-                  onChange={(e) => setPassword(e.target.value)}
-                  placeholder="••••••••••••"
-                  className="w-full bg-slate-50 border border-slate-200 rounded-lg pl-9 pr-3 py-2 text-slate-900 focus:outline-none focus:border-[#039583]"
-                />
-              </div>
-            </div>
-
-            {loginError && (
-              <p className="text-[11px] text-rose-700 bg-rose-50 border border-rose-200 rounded-lg px-3 py-2">{loginError}</p>
-            )}
-
-            <button
-              type="submit"
-              disabled={signingIn}
-              className="w-full py-2.5 bg-gradient-to-r from-[#023b77] to-[#039583] hover:opacity-95 text-white font-bold rounded-xl transition-all shadow-xs flex items-center justify-center gap-2 mt-2 cursor-pointer"
-            >
-              <span>
-                {signingIn
-                  ? tr('Signing in…', 'साइन इन होत आहे…')
-                  : selectedRole === 'Super Admin'
-                  ? tr('Sign In as Super Admin', 'मुख्य प्रशासक म्हणून साइन इन करा')
-                  : tr('Sign In with Password', 'पासवर्डने साइन इन करा')}
-              </span>
-              <ArrowRight className="w-4 h-4" />
-            </button>
-          </form>
 
           {onContinueAsGuest && (
             <div className="pt-2 text-center">
@@ -271,7 +126,7 @@ export const LoginPage: React.FC<LoginPageProps> = ({
 
         {/* Footer */}
         <div className="text-center text-[11px] text-slate-400 font-medium">
-          {tr('Palawi CSR Platform · Admin Encrypted Access', 'पालवी सीएसआर प्लॅटफॉर्म · सुरक्षित प्रशासक प्रवेश')}
+          {tr('PHP Office · Admin Access', 'पीएचपी ऑफिस · प्रशासक प्रवेश')}
         </div>
       </div>
     </div>

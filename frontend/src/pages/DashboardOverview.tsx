@@ -88,7 +88,7 @@ export const DashboardOverview: React.FC<DashboardOverviewProps> = ({
             {t('dash.title')}
           </h1>
           <p className="text-xs text-slate-500 font-medium mt-0.5">
-            {tr('Palawi CSR & Operations Management Console', 'पालवी सीएसआर व गेट नोंदणी मुख्य डॅशबोर्ड')}
+            {tr('PHP Office Management Console', 'पीएचपी ऑफिस मुख्य डॅशबोर्ड')}
           </p>
         </div>
       </div>

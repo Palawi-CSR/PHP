@@ -1,8 +1,11 @@
-"""Document library: legal certificates, proposal documents and scanned registers.
+"""Document library: legal certificates and proposal documents.
 
 Metadata lives in the `documents` collection; file bytes in the `document_files` GridFS bucket;
-typed-in register entries in `document_entries`. Head office and Sanjeevani (medical) registers
-are restricted to the Super Admin. A register may exist only as typed entries (no scan).
+typed-in register entries in `document_entries`.
+
+The same collections hold the scanned project and Sanjeevani registers, served by the Gate
+Register tool (../gate-register), and the head office registers, which no tool serves now.
+The import scripts here still load every section.
 """
 
 from collections.abc import AsyncIterator
@@ -12,7 +15,10 @@ from pymongo.asynchronous.database import AsyncDatabase
 
 from app.db import collections
 
-SECTIONS = ("legal", "proposals", "head_office", "sanjeevani", "registers")
+# Sections this tool serves. The import scripts also load "registers" and "sanjeevani" (served by
+# the Gate Register tool) and "head_office" (not served by either tool now).
+SECTIONS = ("legal", "proposals")
+# Imported with restricted=True (the scripts read this).
 RESTRICTED_SECTIONS = {"head_office", "sanjeevani"}
 
 # One response must stay under Vercel's 4.5 MB function response limit, so partial
@@ -35,9 +41,6 @@ CATEGORY_ORDER = {
         "presentation",
         "stories",
     ],
-    "head_office": ["cheque", "inward", "meeting", "asset", "deadstock", "maintenance", "awards"],
-    "sanjeevani": ["opd", "medicines", "monitoring", "hygiene", "assets"],
-    "registers": ["reception", "district", "school", "akshay_bhandar", "maintenance", "attendance_stores"],
 }
 
 
@@ -82,7 +85,8 @@ async def list_documents(db: AsyncDatabase, section: str) -> list[dict]:
 
 
 async def get_document(db: AsyncDatabase, doc_id: str) -> dict | None:
-    return await db[collections.DOCUMENTS].find_one({"id": doc_id})
+    """A document of this tool's sections; None for unknown ids and for the Gate Register's registers."""
+    return await db[collections.DOCUMENTS].find_one({"id": doc_id, "section": {"$in": list(SECTIONS)}})
 
 
 def parse_range(header: str | None, size: int) -> tuple[int, int] | None:

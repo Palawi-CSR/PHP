@@ -150,7 +150,7 @@ export const HomePage: React.FC<HomePageProps> = ({
                 <div className="flex items-center gap-2">
                   <div className="w-2.5 h-2.5 rounded-full bg-[#039583] animate-pulse" />
                   <span className="text-xs font-bold text-slate-900 tracking-tight">
-                    {tr('Palawi CSR & Gate Register Summary', 'पालवी सीएसआर व गेट रजिस्टर सारांश')}
+                    {tr('PHP Office Summary', 'पीएचपी ऑफिस सारांश')}
                   </span>
                 </div>
                 <span className="text-[10px] font-bold px-2.5 py-1 rounded-full bg-[#039583]/15 text-[#039583]">
@@ -299,7 +299,7 @@ export const HomePage: React.FC<HomePageProps> = ({
       <div id="how-it-works-section" className="max-w-7xl mx-auto px-6 py-16 space-y-10">
         <div className="text-center space-y-2 max-w-2xl mx-auto">
           <h2 className="text-2xl md:text-3xl font-extrabold text-slate-900 tracking-tight">
-            {tr('Palawi CSR Modules', 'पालवी सीएसआर विभाग')}
+            {tr('PHP Office Modules', 'पीएचपी ऑफिस विभाग')}
           </h2>
           <p className="text-xs md:text-sm text-slate-600 leading-relaxed font-normal">
             {tr(

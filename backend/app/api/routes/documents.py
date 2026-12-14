@@ -1,8 +1,8 @@
-"""Document library: list documents by section and download their files.
+"""Document library: legal certificates and proposal documents. List them and download their files.
 
-Head office and Sanjeevani registers (RESTRICTED_SECTIONS) need a Super Admin session token
-to list them, download them and read their typed entries. Downloads support single byte ranges, capped at 4 MB per
-response so large files also work on Vercel.
+Downloads support single byte ranges, capped at 4 MB per response so large files also work on Vercel.
+The scanned project and Sanjeevani registers are served by the Gate Register tool; the head
+office registers are not served by either tool.
 """
 
 from typing import Annotated
@@ -11,39 +11,26 @@ from urllib.parse import quote
 from fastapi import APIRouter, Header, HTTPException, Query, Response, status
 from fastapi.responses import StreamingResponse
 
-from app.api.deps import Database, OptionalSession
-from app.core.security import SUPER_ADMIN_ROLE
+from app.api.deps import Database
 from app.services import documents
 
 router = APIRouter(prefix="/documents", tags=["documents"])
 
 
-def _ensure_allowed(section: str, session: dict | None) -> None:
-    if section in documents.RESTRICTED_SECTIONS and (session is None or session.get("role") != SUPER_ADMIN_ROLE):
-        raise HTTPException(
-            status_code=status.HTTP_401_UNAUTHORIZED,
-            detail="Super Admin sign-in required",
-            headers={"WWW-Authenticate": "Bearer"},
-        )
-
-
 @router.get("")
 async def list_documents(
     db: Database,
-    session: OptionalSession,
-    section: Annotated[str, Query(pattern="^(legal|proposals|head_office|sanjeevani|registers)$")],
+    section: Annotated[str, Query(pattern="^(legal|proposals)$")],
 ) -> list[dict]:
-    _ensure_allowed(section, session)
     return await documents.list_documents(db, section)
 
 
 @router.get("/{doc_id}/entries")
-async def document_entries(doc_id: str, db: Database, session: OptionalSession) -> dict:
+async def document_entries(doc_id: str, db: Database) -> dict:
     """Typed-in entries of a scanned register: {note, tables: [{title?, titleMr?, columns, rows}]}."""
     doc = await documents.get_document(db, doc_id)
     if doc is None:
         raise HTTPException(status_code=404, detail="Document not found")
-    _ensure_allowed(doc["section"], session)
     entries = await documents.get_entries(db, doc_id)
     if entries is None:
         raise HTTPException(status_code=404, detail="No typed entries for this register")
@@ -54,13 +41,11 @@ async def document_entries(doc_id: str, db: Database, session: OptionalSession) 
 async def download_document(
     doc_id: str,
     db: Database,
-    session: OptionalSession,
     range_header: Annotated[str | None, Header(alias="Range")] = None,
 ) -> Response:
     doc = await documents.get_document(db, doc_id)
     if doc is None:
         raise HTTPException(status_code=404, detail="Document not found")
-    _ensure_allowed(doc["section"], session)
     if not doc.get("fileId"):
         raise HTTPException(status_code=404, detail="Only typed entries exist for this register (no scan)")
 
@@ -68,8 +53,7 @@ async def download_document(
     headers = {
         "Accept-Ranges": "bytes",
         "Content-Disposition": f"inline; filename*=UTF-8''{quote(doc['fileName'])}",
-        # Restricted files must not be kept by shared caches.
-        "Cache-Control": "private, no-store" if doc["section"] in documents.RESTRICTED_SECTIONS else "private, max-age=3600",
+        "Cache-Control": "private, max-age=3600",
     }
     try:
         byte_range = documents.parse_range(range_header, size)

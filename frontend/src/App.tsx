@@ -11,10 +11,8 @@ import { DonationReceiptGenerator } from './pages/DonationReceiptGenerator';
 import { ProductsAndRevenue } from './pages/ProductsAndRevenue';
 import { WhatsappIntegrationSuite } from './pages/WhatsappIntegrationSuite';
 import { LoginPage } from './pages/LoginPage';
-import { HeadOfficeRegisters } from './pages/HeadOfficeRegisters';
-import { ScannedRegisters } from './pages/ScannedRegisters';
 import { ImpactReports } from './pages/ImpactReports';
-import { api, superAdminSession } from './services/api';
+import { api } from './services/api';
 import { openGateRegister } from './services/gateRegister';
 import { useLanguage } from './context/LanguageContext';
 
@@ -42,7 +40,6 @@ export default function App() {
   };
 
   const handleLogout = () => {
-    superAdminSession.clear();
     setUser(null);
     setActiveTab('home');
   };
@@ -111,7 +108,7 @@ export default function App() {
             />
           )}
 
-          {/* Signed-in features (Admin / Super Admin) */}
+          {/* Signed-in features (Admin) */}
           {user && (
             <>
               {/* Dashboard Overview */}
@@ -163,11 +160,6 @@ export default function App() {
                 <ProductsAndRevenue />
               )}
 
-              {/* Scanned project registers (Admins); Sanjeevani medical registers only for the Super Admin */}
-              {activeTab === 'scanned-registers' && <ScannedRegisters isSuperAdmin={user.role === 'Super Admin'} />}
-
-              {/* Head office registers: Super Admin only (the server also checks the session token) */}
-              {activeTab === 'head-office' && user.role === 'Super Admin' && <HeadOfficeRegisters />}
 
               {activeTab === 'whatsapp-suite' && (
                 <WhatsappIntegrationSuite
