@@ -1,6 +1,7 @@
 import React from 'react';
 import { User } from '../types';
 import { useLanguage } from '../context/LanguageContext';
+import { GATE_REGISTER_URL } from '../services/gateRegister';
 import { 
   Home,
   BookOpen,
@@ -12,9 +13,9 @@ import {
   FileSpreadsheet,
   FileCheck2,
   ShoppingBag,
-  Users,
   Landmark,
-  BarChart3
+  BarChart3,
+  ExternalLink
 } from 'lucide-react';
 
 interface SidebarProps {
@@ -43,15 +44,11 @@ export const Sidebar: React.FC<SidebarProps> = ({
       icon: LayoutDashboard,
     },
     {
-      id: 'employee-dashboard',
-      label: t('nav.myDashboard'),
-      icon: LayoutDashboard,
-      employeeOnly: true,
-    },
-    {
+      // A separate tool: opens in a new tab (see App.navigate).
       id: 'gate-register',
       label: t('nav.gateRegister'),
       icon: ClipboardList,
+      external: true,
     },
     {
       id: 'csr-database',
@@ -90,11 +87,6 @@ export const Sidebar: React.FC<SidebarProps> = ({
       highlight: true,
     },
     {
-      id: 'employees',
-      label: t('nav.employees'),
-      icon: Users,
-    },
-    {
       id: 'scanned-registers',
       label: tr('Scanned Registers', 'स्कॅन रजिस्टर'),
       icon: BookOpen,
@@ -112,12 +104,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
     // When signed out, hide internal tabs, show publicOnly
     if (!user && !item.publicOnly && item.id !== 'dashboard') return false;
     if (user && item.publicOnly) return false;
-
-    // For Employee: their own dashboard and the Gate Register Log only
-    if (user && user.role === 'Employee') {
-      return item.id === 'employee-dashboard' || item.id === 'gate-register';
-    }
-    if (item.employeeOnly) return false;
+    if (item.external && !GATE_REGISTER_URL) return false;
     if (item.superAdminOnly && user?.role !== 'Super Admin') return false;
 
     return true;
@@ -158,6 +145,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
               <span className="text-xs font-semibold tracking-tight truncate">
                 {item.label}
               </span>
+              {item.external && <ExternalLink className="w-3.5 h-3.5 ml-auto text-slate-400" />}
             </button>
           );
         })}

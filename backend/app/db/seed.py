@@ -14,7 +14,6 @@ logger = logging.getLogger(__name__)
 
 SEED_DIR = Path(__file__).parent / "seed_data"
 LARGE_DATASETS = {
-    collections.GATE_REGISTER: "gate_register.json",
     # Funder impact reports (Give.do), built from the reports sent to grant partners.
     collections.IMPACT_REPORTS: "impact_reports.json",
 }

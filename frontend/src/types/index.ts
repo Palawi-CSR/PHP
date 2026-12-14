@@ -2,24 +2,13 @@
  * Core Data Types for CSR & Donor Management Platform
  */
 
-export type UserRole = 'Super Admin' | 'Admin' | 'CSR Admin' | 'Employee';
+export type UserRole = 'Super Admin' | 'Admin' | 'CSR Admin';
 
 export interface User {
   id: string;
   name: string; // "Admin"
   email: string;
   role: UserRole;
-  organization: string;
-  createdAt: string;
-}
-
-export interface Employee {
-  id: string;
-  name: string;
-  email: string;
-  phone: string;
-  designation: string;
-  role: 'Employee';
   organization: string;
   createdAt: string;
 }
@@ -268,71 +257,6 @@ export interface RegisterEntries {
   tables: RegisterTable[];
 }
 
-/** One item of goods read from a gate register donation remark. */
-export interface GateGoods {
-  item: string; // standard name, e.g. "Wheat"
-  written: string; // as written, e.g. "Gahu"
-  quantity: number | null;
-  unit: string | null;
-  category: string;
-}
-
-/** Goods categories and the items in each, for the gate register filters. */
-export type GoodsCatalog = Record<string, string[]>;
-
-export interface GateRegisterEntry {
-  id: string;
-  registrationId?: string; // unique per entry, e.g. "PLW-000042"; absent on entries copied from the paper register
-  srNo?: number;
-  date: string; // e.g. "01-Jan-26"
-  time?: string;
-  visitorName: string;
-  dateOfBirth?: string; // e.g. "4/5/1990"
-  mobileNo: string;
-  address: string;
-  state?: string;
-  city?: string;
-  remarks: string; // e.g. "Donation", "Visit", "Maintenance"
-  extraRemark?: string; // donation / remarks, e.g. "Jwari- 30 kg, Gahu- 30 kg"
-  photoUrl?: string | null;
-  visitNo?: string | number;
-  goods?: GateGoods[]; // read from the donation remark
-  goodsGroup?: string; // id of the first entry of a group that brought the goods together (count once)
-  goodsGroupSize?: number;
-}
-
-/** Gate register visit counts for a day, its week (from Monday) and its month; dates are YYYY-MM-DD. */
-export interface GateVisitStats {
-  today: number;
-  week: number;
-  month: number;
-  date: string;
-  weekStart: string;
-  monthStart: string;
-}
-
-/** A gate register visitor whose birthday is today. */
-export interface GateBirthday {
-  name: string;
-  mobileNo: string;
-  dateOfBirth: string;
-  age: number | null;
-  address: string;
-  lastVisit: string;
-  visits: number;
-}
-
-/** All visits by one gate register visitor, plus other names seen on the same mobile number. */
-export interface GateVisitorHistory {
-  visits: GateRegisterEntry[];
-  sharedMobile: { name: string; visits: number }[];
-}
-
-/** New gate register entry: the entry fields plus an optional photo as a data URL. */
-export type GateRegisterEntryInput = Partial<Omit<GateRegisterEntry, 'id' | 'registrationId' | 'photoUrl'>> & {
-  photo?: string | null;
-};
-
 export interface SystemMetric {
   totalCsrPartners: number;
   totalDonors: number;
@@ -342,5 +266,4 @@ export interface SystemMetric {
   whatsappDeliveryRate: number;
   pendingTasksCount: number;
   inventoryUnitsDispatched: number;
-  totalGateVisits?: number;
 }

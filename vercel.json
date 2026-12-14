@@ -4,7 +4,9 @@
     {
       "src": "frontend/package.json",
       "use": "@vercel/static-build",
-      "config": { "distDir": "dist" }
+      "config": {
+        "distDir": "dist"
+      }
     },
     {
       "src": "backend/main.py",
@@ -16,10 +18,21 @@
     }
   ],
   "routes": [
-    { "src": "/api/(.*)", "dest": "/backend/main.py" },
-    { "src": "/files/(.*)", "dest": "/backend/main.py" },
-    { "src": "/health", "dest": "/backend/main.py" },
-    { "src": "/(.*\\.[a-zA-Z0-9]+)", "dest": "/frontend/$1" },
-    { "src": "/(.*)", "dest": "/frontend/index.html" }
+    {
+      "src": "/api/(.*)",
+      "dest": "/backend/main.py"
+    },
+    {
+      "src": "/health",
+      "dest": "/backend/main.py"
+    },
+    {
+      "src": "/(.*\\.[a-zA-Z0-9]+)",
+      "dest": "/frontend/$1"
+    },
+    {
+      "src": "/(.*)",
+      "dest": "/frontend/index.html"
+    }
   ]
 }

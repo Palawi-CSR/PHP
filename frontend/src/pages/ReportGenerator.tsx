@@ -26,8 +26,6 @@ export const ReportGenerator: React.FC = () => {
   const reportTitle = (type: string) =>
     type === 'audit'
       ? L('Consolidated CSR & Operational Audit Report 2026', 'एकत्रित सीएसआर व कामकाज लेखापरीक्षण अहवाल २०२६')
-      : type === 'gate'
-      ? L('Palawi Gate Register Visitor & Material Donation Register', 'पालवी गेट रजिस्टर: अभ्यागत व साहित्य देणगी नोंद')
       : L('80G Statutory Tax Exemption & Donor Contribution Summary', '80G वैधानिक कर सवलत व दाता योगदान सारांश');
   const reportPeriod = (range: string) =>
     range === '2026-ytd' ? L('01-Jan-2026 to 30-Sep-2026', '०१ जानेवारी २०२६ ते ३० सप्टेंबर २०२६') : L('Q3 2026 (Jul-Sep)', 'तिसरी तिमाही २०२६ (जुलै-सप्टेंबर)');
@@ -38,19 +36,13 @@ export const ReportGenerator: React.FC = () => {
   const handleGenerateReport = async () => {
     setLoading(true);
     try {
-      const [m, gateEntries, donors] = await Promise.all([
-        api.getDashboardMetrics(),
-        api.getGateRegisterEntries(),
-        api.getDonors(),
-      ]);
+      const [m, donors] = await Promise.all([api.getDashboardMetrics(), api.getDonors()]);
 
       const reportData = {
         type: reportType,
         range: dateRange,
         generatedAt: new Date(),
         metrics: m,
-        gateCount: gateEntries.length,
-        recentGateEntries: gateEntries.slice(0, 8),
         donorCount: donors.length,
         topDonors: donors.slice(0, 5),
       };
@@ -78,7 +70,6 @@ export const ReportGenerator: React.FC = () => {
       ['Metric Name', 'Value'],
       ['Total CSR Grants Received', `₹${generatedReport.metrics.totalFundsRaised}`],
       ['Active Pipeline Value', `₹${generatedReport.metrics.activePipelineValue}`],
-      ['Total Gate Register Visits', generatedReport.gateCount],
       ['Total Donors Onboarded', generatedReport.donorCount],
     ];
 
@@ -106,7 +97,7 @@ export const ReportGenerator: React.FC = () => {
           </h1>
           <p className="text-xs text-slate-500 mt-1">
             {language === 'mr' 
-              ? 'सीएसआर ऑडिट, गेट नोंदणी व ८०G कर सवलत अहवाल जनरेट करा व डाऊनलोड करा' 
+              ? 'सीएसआर ऑडिट व ८०G कर सवलत अहवाल जनरेट करा व डाऊनलोड करा' 
               : 'Generate verified CSR impact reports, statutory audit logs, and donor statements for stakeholders.'}
           </p>
         </div>
@@ -122,7 +113,6 @@ export const ReportGenerator: React.FC = () => {
             className="w-full bg-slate-50 border border-slate-200 rounded-lg p-2.5 font-medium text-slate-800 focus:outline-none focus:border-[#039583]"
           >
             <option value="audit">{tr('Consolidated CSR & Operational Audit', 'एकत्रित सीएसआर व कामकाज लेखापरीक्षण')}</option>
-            <option value="gate">{tr('Gate Register & Material Log Report', 'गेट रजिस्टर व साहित्य नोंद अहवाल')}</option>
             <option value="80g">{tr('80G Statutory Tax Exemption Report', '80G वैधानिक कर सवलत अहवाल')}</option>
           </select>
         </div>
@@ -219,7 +209,7 @@ export const ReportGenerator: React.FC = () => {
             </div>
 
             {/* Key Audit KPI Summary Grid */}
-            <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
               <div className="p-3 bg-white border border-slate-200 rounded-xl space-y-1">
                 <span className="text-[10px] font-bold text-slate-400 uppercase block">{L('CSR Funds Raised', 'सीएसआर निधी संकलन')}</span>
                 <span className="text-base font-extrabold font-mono text-[#023b77]">
@@ -235,13 +225,6 @@ export const ReportGenerator: React.FC = () => {
               </div>
 
               <div className="p-3 bg-white border border-slate-200 rounded-xl space-y-1">
-                <span className="text-[10px] font-bold text-slate-400 uppercase block">{L('Gate Visits Logged', 'नोंदवलेल्या गेट भेटी')}</span>
-                <span className="text-base font-extrabold font-mono text-slate-900">
-                  {generatedReport.gateCount} {L('Visits', 'भेटी')}
-                </span>
-              </div>
-
-              <div className="p-3 bg-white border border-slate-200 rounded-xl space-y-1">
                 <span className="text-[10px] font-bold text-slate-400 uppercase block">{L('Donors Onboarded', 'नोंदणीकृत दाते')}</span>
                 <span className="text-base font-extrabold font-mono text-slate-900">
                   {generatedReport.donorCount} {L('Donors', 'दाते')}
@@ -249,41 +232,10 @@ export const ReportGenerator: React.FC = () => {
               </div>
             </div>
 
-            {/* Section 1: Gate Register Log Excerpt */}
+            {/* Section 1: Top CSR Donors */}
             <div className="space-y-2">
               <h3 className="text-xs font-bold text-slate-900 uppercase tracking-wider text-[#023b77] border-b border-slate-200 pb-1">
-                {L('1. Gate Register & Visitor Activity Audit', '१. गेट रजिस्टर व अभ्यागत नोंदींचे लेखापरीक्षण')}
-              </h3>
-              <div className="overflow-x-auto bg-white rounded-xl border border-slate-200">
-                <table className="w-full text-left text-[11px]">
-                  <thead className="bg-slate-50 border-b border-slate-200 text-slate-500 font-bold uppercase text-[10px]">
-                    <tr>
-                      <th className="p-2.5">{L('Date', 'दिनांक')}</th>
-                      <th className="p-2.5">{L('Visitor / Donor', 'अभ्यागत / दाता')}</th>
-                      <th className="p-2.5">{L('Location', 'ठिकाण')}</th>
-                      <th className="p-2.5">{L('Purpose', 'भेटीचे कारण')}</th>
-                      <th className="p-2.5">{L('Items Received / Notes', 'प्राप्त साहित्य / टिपा')}</th>
-                    </tr>
-                  </thead>
-                  <tbody className="divide-y divide-slate-100 font-medium">
-                    {generatedReport.recentGateEntries.map((e: any) => (
-                      <tr key={e.id}>
-                        <td className="p-2.5 font-mono text-slate-500 font-bold">{lv(e.date)}</td>
-                        <td className="p-2.5 font-bold text-slate-900">{e.visitorName}</td>
-                        <td className="p-2.5 text-slate-600">{lv(e.address || 'Pandharpur')}</td>
-                        <td className="p-2.5 font-bold text-[#039583]">{lv(e.remarks)}</td>
-                        <td className="p-2.5 text-slate-700">{e.extraRemark || '—'}</td>
-                      </tr>
-                    ))}
-                  </tbody>
-                </table>
-              </div>
-            </div>
-
-            {/* Section 2: Top CSR Donors */}
-            <div className="space-y-2">
-              <h3 className="text-xs font-bold text-slate-900 uppercase tracking-wider text-[#023b77] border-b border-slate-200 pb-1">
-                {L('2. Key CSR Corporate & Individual Donors', '२. प्रमुख कॉर्पोरेट व वैयक्तिक सीएसआर दाते')}
+                {L('1. Key CSR Corporate & Individual Donors', '१. प्रमुख कॉर्पोरेट व वैयक्तिक सीएसआर दाते')}
               </h3>
               <div className="overflow-x-auto bg-white rounded-xl border border-slate-200">
                 <table className="w-full text-left text-[11px]">

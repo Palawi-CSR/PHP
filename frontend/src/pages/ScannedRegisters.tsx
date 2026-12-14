@@ -46,7 +46,6 @@ export const ScannedRegisters: React.FC<{ isSuperAdmin: boolean }> = ({ isSuperA
           )}
         </p>
       </div>
-      {/* Staff attendance is shown on the Gate Register page (Staff Attendance & Material tab). */}
       <DocumentLibrary sections={isSuperAdmin ? [GENERAL, SANJEEVANI] : [GENERAL]} />
     </div>
   );

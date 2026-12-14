@@ -22,7 +22,7 @@ export const LoginPage: React.FC<LoginPageProps> = ({
 }) => {
   const [email, setEmail] = useState('admin@palawi.org');
   const [password, setPassword] = useState('');
-  const [selectedRole, setSelectedRole] = useState<'Admin' | 'Employee' | 'Super Admin'>('Admin');
+  const [selectedRole, setSelectedRole] = useState<'Admin' | 'Super Admin'>('Admin');
   const [loginError, setLoginError] = useState('');
   const [signingIn, setSigningIn] = useState(false);
   const { language, setLanguage, tr } = useLanguage();
@@ -33,18 +33,6 @@ export const LoginPage: React.FC<LoginPageProps> = ({
       name: 'Admin',
       email: 'admin@palawi.org',
       role: 'Admin',
-      organization: 'Palawi Foundation',
-      createdAt: new Date().toISOString(),
-    };
-    onLoginSuccess(loggedInUser);
-  };
-
-  const handleEmployeeQuickLogin = () => {
-    const loggedInUser: User = {
-      id: 'usr_2',
-      name: 'Employee',
-      email: 'employee@palawi.org',
-      role: 'Employee',
       organization: 'Palawi Foundation',
       createdAt: new Date().toISOString(),
     };
@@ -75,27 +63,11 @@ export const LoginPage: React.FC<LoginPageProps> = ({
       return;
     }
 
-    // Employees added by an admin sign in with their own name and Employee access.
-    try {
-      const result = await api.login(email);
-      if (result?.user?.role === 'Employee') {
-        onLoginSuccess({
-          ...result.user,
-          organization: 'Palawi Foundation',
-          createdAt: new Date().toISOString(),
-        });
-        return;
-      }
-    } catch {
-      // API unreachable: fall back to the demo sign-in below.
-    }
-
-    const isEmployee = selectedRole === 'Employee' || email.toLowerCase().includes('employee');
     const loggedInUser: User = {
-      id: isEmployee ? 'usr_2' : `usr_${Date.now()}`,
-      name: isEmployee ? 'Employee' : 'Admin',
+      id: `usr_${Date.now()}`,
+      name: 'Admin',
       email,
-      role: isEmployee ? 'Employee' : 'Admin',
+      role: 'Admin',
       organization: 'Palawi Foundation',
       createdAt: new Date().toISOString(),
     };
@@ -138,13 +110,13 @@ export const LoginPage: React.FC<LoginPageProps> = ({
             {tr('Palawi CSR & Operations', 'पालवी सीएसआर व कामकाज')}
           </h1>
           <p className="text-xs text-slate-500 max-w-md mx-auto leading-relaxed">
-            {tr('Centralized portal for CSR administration and ground operations gate register logging.', 'सीएसआर प्रशासन आणि प्रत्यक्ष कामकाजातील गेट रजिस्टर नोंदीसाठी मध्यवर्ती पोर्टल.')}
+            {tr('Centralized portal for CSR administration, donor relationships and reporting.', 'सीएसआर प्रशासन, दाता संबंध आणि अहवालांसाठी मध्यवर्ती पोर्टल.')}
           </p>
         </div>
 
         {/* Login Container */}
         <div className="bg-white border border-slate-200/90 rounded-3xl p-6 md:p-8 shadow-sm space-y-6">
-          {/* Quick Sign In Buttons for Admin and Employee */}
+          {/* Quick Sign In */}
           <div className="space-y-3">
             <h2 className="text-sm font-bold text-slate-900 flex items-center justify-between">
               <span className="flex items-center gap-2">
@@ -154,7 +126,7 @@ export const LoginPage: React.FC<LoginPageProps> = ({
               <span className="text-[11px] font-normal text-slate-400">{tr('1-Click Fast Access', 'एका क्लिकमध्ये प्रवेश')}</span>
             </h2>
             
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div className="grid grid-cols-1 gap-3">
               {/* Admin Quick Login Card */}
               <button
                 type="button"
@@ -175,7 +147,7 @@ export const LoginPage: React.FC<LoginPageProps> = ({
                   </div>
                   <p className="text-xs text-slate-500 font-mono mt-0.5">admin@palawi.org</p>
                   <p className="text-[11px] text-slate-400 mt-1">
-                    {tr('Dashboard, Database, CRM, Proposals & Gate Log', 'डॅशबोर्ड, डेटाबेस, दाता नोंदणी, प्रस्ताव व गेट नोंद')}
+                    {tr('Dashboard, Database, CRM, Proposals & Reports', 'डॅशबोर्ड, डेटाबेस, दाता नोंदणी, प्रस्ताव व अहवाल')}
                   </p>
                 </div>
                 <div className="flex items-center gap-1 text-xs font-bold text-[#023b77] mt-3 pt-2 border-t border-slate-100">
@@ -184,34 +156,6 @@ export const LoginPage: React.FC<LoginPageProps> = ({
                 </div>
               </button>
 
-              {/* Employee Quick Login Card */}
-              <button
-                type="button"
-                onClick={handleEmployeeQuickLogin}
-                className="p-4 rounded-2xl border-2 border-emerald-200 bg-emerald-50/30 hover:border-[#039583] hover:bg-emerald-50/70 transition-all text-left flex flex-col justify-between group shadow-2xs cursor-pointer relative overflow-hidden"
-              >
-                <div className="flex items-start justify-between w-full mb-3">
-                  <div className="p-2.5 rounded-xl bg-[#039583] text-white shrink-0">
-                    <UserCheck className="w-5 h-5" />
-                  </div>
-                  <span className="text-[10px] font-bold px-2 py-0.5 rounded bg-[#039583]/15 text-[#039583]">
-                    {tr('Gate Register', 'गेट रजिस्टर')}
-                  </span>
-                </div>
-                <div>
-                  <div className="font-extrabold text-sm text-slate-900 group-hover:text-[#039583]">
-                    {tr('Sign In as Employee', 'कर्मचारी म्हणून साइन इन करा')}
-                  </div>
-                  <p className="text-xs text-slate-500 font-mono mt-0.5">employee@palawi.org</p>
-                  <p className="text-[11px] text-slate-600 mt-1">
-                    {tr('Direct access to Gate Register & Voice Log (No Admin tabs)', 'गेट रजिस्टर व व्हॉइस नोंदीचा थेट प्रवेश (प्रशासक विभाग नाहीत)')}
-                  </p>
-                </div>
-                <div className="flex items-center gap-1 text-xs font-bold text-[#039583] mt-3 pt-2 border-t border-emerald-100">
-                  <span>{tr('Enter Gate Register', 'गेट रजिस्टर उघडा')}</span>
-                  <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" />
-                </div>
-              </button>
             </div>
           </div>
 
@@ -236,20 +180,6 @@ export const LoginPage: React.FC<LoginPageProps> = ({
                 }`}
               >
                 {tr('Admin Credentials', 'प्रशासक खाते')}
-              </button>
-              <button
-                type="button"
-                onClick={() => {
-                  setSelectedRole('Employee');
-                  setEmail('employee@palawi.org');
-                }}
-                className={`flex-1 py-1.5 rounded-lg font-bold transition-all ${
-                  selectedRole === 'Employee'
-                    ? 'bg-[#039583] text-white shadow-xs'
-                    : 'text-slate-500 hover:text-slate-900'
-                }`}
-              >
-                {tr('Employee Credentials', 'कर्मचारी खाते')}
               </button>
               <button
                 type="button"
@@ -285,7 +215,7 @@ export const LoginPage: React.FC<LoginPageProps> = ({
                   required
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
-                  placeholder={selectedRole === 'Employee' ? 'employee@palawi.org' : 'admin@palawi.org'}
+                  placeholder={selectedRole === 'Super Admin' ? 'superadmin@palawi.org' : 'admin@palawi.org'}
                   className="w-full bg-slate-50 border border-slate-200 rounded-xl pl-9 pr-3 py-2 text-slate-900 focus:outline-none focus:border-[#039583]"
                 />
               </div>
@@ -319,8 +249,6 @@ export const LoginPage: React.FC<LoginPageProps> = ({
               <span>
                 {signingIn
                   ? tr('Signing in…', 'साइन इन होत आहे…')
-                  : selectedRole === 'Employee'
-                  ? tr('Sign In as Employee', 'कर्मचारी म्हणून साइन इन करा')
                   : selectedRole === 'Super Admin'
                   ? tr('Sign In as Super Admin', 'मुख्य प्रशासक म्हणून साइन इन करा')
                   : tr('Sign In with Password', 'पासवर्डने साइन इन करा')}

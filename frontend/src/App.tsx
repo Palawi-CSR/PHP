@@ -1,23 +1,21 @@
 import React, { useState, useEffect } from 'react';
-import { User, UserRole } from './types';
+import { User } from './types';
 import { Navbar } from './components/Navbar';
 import { Sidebar } from './components/Sidebar';
 import { HomePage } from './pages/HomePage';
 import { DashboardOverview } from './pages/DashboardOverview';
 import { UnifiedDatabaseHub } from './pages/UnifiedDatabaseHub';
-import { GateRegisterLog } from './pages/GateRegisterLog';
 import { ProposalCreator } from './pages/ProposalCreator';
 import { ReportGenerator } from './pages/ReportGenerator';
 import { DonationReceiptGenerator } from './pages/DonationReceiptGenerator';
 import { ProductsAndRevenue } from './pages/ProductsAndRevenue';
-import { EmployeeManagement } from './pages/EmployeeManagement';
-import { EmployeeDashboard } from './pages/EmployeeDashboard';
 import { WhatsappIntegrationSuite } from './pages/WhatsappIntegrationSuite';
 import { LoginPage } from './pages/LoginPage';
 import { HeadOfficeRegisters } from './pages/HeadOfficeRegisters';
 import { ScannedRegisters } from './pages/ScannedRegisters';
 import { ImpactReports } from './pages/ImpactReports';
 import { api, superAdminSession } from './services/api';
+import { openGateRegister } from './services/gateRegister';
 import { useLanguage } from './context/LanguageContext';
 
 export default function App() {
@@ -37,30 +35,10 @@ export default function App() {
     api.getDashboardMetrics().then(setMetrics).catch(console.error);
   }, []);
 
-  // Demo-only role switch: swap to the matching demo profile and land on that role's home tab.
-  const handleSelectRole = (newRole: UserRole) => {
-    if (!user || user.role === newRole) return;
-    // Leaving Super Admin drops its server session; the demo switch can never grant it.
-    superAdminSession.clear();
-    const isEmployee = newRole === 'Employee';
-    setUser({
-      ...user,
-      id: isEmployee ? 'usr_2' : 'usr_1',
-      name: newRole,
-      email: isEmployee ? 'employee@palawi.org' : 'admin@palawi.org',
-      role: newRole,
-    });
-    setActiveTab(isEmployee ? 'employee-dashboard' : 'dashboard');
-  };
-
   const handleLoginSuccess = (loggedInUser: User) => {
     setUser(loggedInUser);
     setShowLoginScreen(false);
-    if (loggedInUser.role === 'Employee') {
-      setActiveTab('employee-dashboard');
-    } else {
-      setActiveTab('dashboard');
-    }
+    setActiveTab('dashboard');
   };
 
   const handleLogout = () => {
@@ -71,6 +49,11 @@ export default function App() {
 
   // Signed-out visitors only see the home page; any other screen asks them to sign in first.
   const navigate = (tab: string) => {
+    // The Gate Register is a separate tool: open it in a new tab.
+    if (tab === 'gate-register') {
+      openGateRegister();
+      return;
+    }
     if (!user && tab !== 'home') {
       setShowLoginScreen(true);
       return;
@@ -102,7 +85,6 @@ export default function App() {
       {/* Top Bar Navigation */}
       <Navbar
         user={user}
-        onSelectRole={handleSelectRole}
         onOpenQuickOutreach={() => navigate('whatsapp-suite')}
         onOpenAddPartner={() => navigate('csr-database')}
         onOpenLogin={() => setShowLoginScreen(true)}
@@ -129,18 +111,8 @@ export default function App() {
             />
           )}
 
-          {/* Employee home dashboard */}
-          {user?.role === 'Employee' && activeTab === 'employee-dashboard' && (
-            <EmployeeDashboard />
-          )}
-
-          {/* Gate Register - available to both Employee & Admin */}
-          {user && activeTab === 'gate-register' && (
-            <GateRegisterLog />
-          )}
-
-          {/* Admin-only features: Only rendered if user is Admin / CSR Admin */}
-          {user && user.role !== 'Employee' && (
+          {/* Signed-in features (Admin / Super Admin) */}
+          {user && (
             <>
               {/* Dashboard Overview */}
               {activeTab === 'dashboard' && (
@@ -191,11 +163,6 @@ export default function App() {
                 <ProductsAndRevenue />
               )}
 
-              {/* Employee accounts */}
-              {activeTab === 'employees' && (
-                <EmployeeManagement />
-              )}
-
               {/* Scanned project registers (Admins); Sanjeevani medical registers only for the Super Admin */}
               {activeTab === 'scanned-registers' && <ScannedRegisters isSuperAdmin={user.role === 'Super Admin'} />}
 
@@ -212,23 +179,6 @@ export default function App() {
             </>
           )}
 
-          {/* Fallback for Employee if accidentally switched to another tab */}
-          {user?.role === 'Employee' && activeTab !== 'gate-register' && activeTab !== 'employee-dashboard' && (
-            <div className="p-12 text-center space-y-4">
-              <div className="p-4 bg-amber-50 border border-amber-200 rounded-2xl max-w-md mx-auto text-amber-900">
-                <p className="font-bold text-sm">{tr('Gate Register Access Only', 'फक्त गेट रजिस्टर प्रवेश')}</p>
-                <p className="text-xs text-amber-700 mt-1">
-                  {tr('Employee account has operational access to the Gate Register. Admin management features are restricted to Admin accounts.', 'कर्मचारी खात्याला फक्त गेट रजिस्टरचा प्रवेश आहे. व्यवस्थापनाची इतर वैशिष्ट्ये फक्त प्रशासक खात्यांसाठी आहेत.')}
-                </p>
-                <button
-                  onClick={() => setActiveTab('gate-register')}
-                  className="mt-3 px-4 py-2 bg-[#039583] text-white text-xs font-bold rounded-xl cursor-pointer"
-                >
-                  {tr('Return to Gate Register', 'गेट रजिस्टरकडे परत जा')}
-                </button>
-              </div>
-            </div>
-          )}
         </main>
       </div>
     </div>

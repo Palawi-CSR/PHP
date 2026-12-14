@@ -1,6 +1,9 @@
-"""MongoDB collection names, in one place."""
+"""MongoDB collection names, in one place.
 
-GATE_REGISTER = "gate_register"
+The database is shared with the Gate Register tool (../gate-register), which owns the
+gate_register, gate_photos and employees collections.
+"""
+
 CSR_PARTNERS = "csr_partners"
 DONORS = "donors"
 PIPELINE = "pipeline"
@@ -10,13 +13,10 @@ INVENTORY = "inventory"
 TASKS = "tasks"
 WHATSAPP_MESSAGES = "whatsapp_messages"
 WHATSAPP_TEMPLATES = "whatsapp_templates"
-EMPLOYEES = "employees"
 DONATION_RECEIPTS = "donation_receipts"
 IMPACT_REPORTS = "impact_reports"
 # Sequence counters ({_id: <name>, seq: <int>}); not in ALL because it has no id/sort_key.
 COUNTERS = "counters"
-# Gate register photos ({_id: <file name>, contentType, data}); not in ALL for the same reason.
-GATE_PHOTOS = "gate_photos"
 # Document library metadata (legal certificates, proposals, head office registers); the files
 # themselves are in the GridFS bucket below. Filled by scripts/import_documents.py, not seeded.
 DOCUMENTS = "documents"
@@ -26,7 +26,6 @@ DOCUMENT_FILES_BUCKET = "document_files"
 DOCUMENT_ENTRIES = "document_entries"
 
 ALL = (
-    GATE_REGISTER,
     CSR_PARTNERS,
     DONORS,
     PIPELINE,
@@ -36,7 +35,6 @@ ALL = (
     TASKS,
     WHATSAPP_MESSAGES,
     WHATSAPP_TEMPLATES,
-    EMPLOYEES,
     DONATION_RECEIPTS,
     IMPACT_REPORTS,
 )

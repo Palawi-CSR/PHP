@@ -1,7 +1,11 @@
 # Palawi — CSR & Donor Management Platform
 
 CSR partner discovery, donor relationship management, audited registers
-(gate register, scanned project and Sanjeevani registers) and WhatsApp outreach for Palawi.
+(scanned project and Sanjeevani registers) and WhatsApp outreach for Palawi.
+
+The **gate register** is a separate tool in [../gate-register](../gate-register). It uses the
+same `.env` (this folder's) and the same MongoDB database. The sidebar's *Gate Register* item
+opens it in a new tab (set `VITE_GATE_REGISTER_URL` to its address in production).
 
 | Part | Stack | Folder |
 | --- | --- | --- |
@@ -16,7 +20,7 @@ frontend/
     services/    api.ts: every call to the FastAPI backend
     context/     language (English / Marathi) provider
     types/       shared TypeScript types
-    data/        static register data rendered directly by GateRegisterLog
+    data/        organisation profile used by proposals and receipts
 backend/
   main.py        FastAPI app: CORS, MongoDB lifespan, routers
   app/api/       route handlers, mounted at /api/v1
@@ -72,7 +76,8 @@ in `backend/app/db/seed_data/`. Set `SEED_ON_STARTUP=false` to turn this off.
 
 ## Configuration
 
-Both apps read one `.env` at the repo root (see [.env.example](.env.example)).
+Both apps read one `.env` in this folder (see [.env.example](.env.example)). The Gate Register
+tool reads the same file.
 
 Backend:
 
@@ -93,6 +98,7 @@ Frontend (only `VITE_*` variables are exposed to the browser):
 | --- | --- |
 | `VITE_DEV_API_PROXY` | Where `npm run dev` forwards `/api` (default `http://localhost:8000`) |
 | `VITE_API_BASE_URL` | Production only: the API origin, when it is not the frontend's own domain |
+| `VITE_GATE_REGISTER_URL` | Address of the Gate Register tool for the sidebar link (default `http://localhost:5174` in development) |
 
 ## Production build
 
@@ -112,7 +118,7 @@ files and the FastAPI app runs as a Python serverless function on the same domai
 
 | File | Role |
 | --- | --- |
-| [vercel.json](vercel.json) | Builds `frontend/` (static) and `backend/main.py` (Python function); sends `/api/*`, `/files/*` and `/health` to the function, files to the build, everything else to `index.html` |
+| [vercel.json](vercel.json) | Builds `frontend/` (static) and `backend/main.py` (Python function); sends `/api/*` and `/health` to the function, files to the build, everything else to `index.html` |
 | [backend/requirements.txt](backend/requirements.txt) | The API's Python dependencies, used locally and installed by Vercel for the function |
 | [.vercelignore](.vercelignore) | Keeps `.env`, `.venv`, `node_modules` and `backend/storage` out of CLI uploads |
 
@@ -148,19 +154,9 @@ python -m scripts.import_documents ... --apply           # uploads
 Downloads are served in byte ranges of at most 4 MB (Vercel's function response limit is
 4.5 MB); the frontend fetches large files in parts and joins them.
 
-## Gate register entries
-
-Employees (volunteers) sign in to the Register Log only. Its *Add entry* form
-records name, date of birth, mobile, date, state and city (dropdowns), address,
-category, donation/remarks and an optional photo. Each new entry gets a unique
-registration ID (`PLW-000001`, `PLW-000002`, ...) from an atomic counter in the
-`counters` collection; entries copied from the paper register have none. Photos
-(JPEG/PNG/WebP, up to 3 MB) are stored in MongoDB's `gate_photos` collection, so
-backing up the database backs them up too, and are served at `/files/gate-photos/`.
-
 ## Known gaps
 
-- **Admin/Employee auth is a placeholder.** Only the Super Admin has a real password
+- **Admin auth is a placeholder.** Only the Super Admin has a real password
   (head office registers). `/api/v1/auth/login` accepts any email and returns
   a demo admin; no endpoint checks who is calling. Add real authentication
   before exposing the API publicly.

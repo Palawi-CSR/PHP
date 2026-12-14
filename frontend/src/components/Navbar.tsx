@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { User, UserRole } from '../types';
+import { User } from '../types';
 import { useLanguage } from '../context/LanguageContext';
 import { 
   Building2, 
@@ -9,13 +9,11 @@ import {
   LogOut,
   Plus,
   Globe,
-  Check,
-  Repeat
+  Check
 } from 'lucide-react';
 
 interface NavbarProps {
   user: User | null;
-  onSelectRole?: (role: UserRole) => void;
   onOpenQuickOutreach: () => void;
   onOpenAddPartner: () => void;
   onOpenLogin: () => void;
@@ -24,7 +22,6 @@ interface NavbarProps {
 
 export const Navbar: React.FC<NavbarProps> = ({
   user,
-  onSelectRole,
   onOpenQuickOutreach,
   onOpenAddPartner,
   onOpenLogin,
@@ -32,7 +29,6 @@ export const Navbar: React.FC<NavbarProps> = ({
 }) => {
   const [showAccountMenu, setShowAccountMenu] = useState(false);
   const [showLangMenu, setShowLangMenu] = useState(false);
-  const demoRoles: UserRole[] = ['Admin', 'Employee'];
   const { language, setLanguage, t, tr, tv } = useLanguage();
 
   const scrollToHowItWorks = () => {
@@ -127,7 +123,7 @@ export const Navbar: React.FC<NavbarProps> = ({
 
         {user ? (
           <>
-            {user.role !== 'Employee' && (
+            {(
               <>
                 <button
                   onClick={onOpenAddPartner}
@@ -155,7 +151,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                 }}
                 className="flex items-center gap-2 px-3 py-1.5 bg-slate-100 hover:bg-slate-200/80 border border-slate-200 rounded-lg text-xs font-medium text-slate-800 transition-colors cursor-pointer"
               >
-                <div className={`p-1 rounded text-white ${user.role === 'Employee' ? 'bg-[#039583]' : 'bg-[#023b77]'}`}>
+                <div className={`p-1 rounded text-white ${user.role === 'Super Admin' ? 'bg-amber-600' : 'bg-[#023b77]'}`}>
                   <ShieldCheck className="w-3.5 h-3.5" />
                 </div>
                 <div className="flex flex-col text-left">
@@ -164,8 +160,8 @@ export const Navbar: React.FC<NavbarProps> = ({
                       {tv(user.name || user.role)}
                     </span>
                     <span className={`text-[9px] font-bold px-1.5 py-0.2 rounded ${
-                      user.role === 'Employee'
-                        ? 'bg-emerald-100 text-emerald-800'
+                      user.role === 'Super Admin'
+                        ? 'bg-amber-100 text-amber-800'
                         : 'bg-[#023b77]/10 text-[#023b77]'
                     }`}>
                       {tv(user.role)}
@@ -189,8 +185,8 @@ export const Navbar: React.FC<NavbarProps> = ({
                         {tv(user.name || user.role)}
                       </p>
                       <span className={`text-[9px] font-bold px-1.5 py-0.2 rounded ${
-                        user.role === 'Employee'
-                          ? 'bg-emerald-100 text-emerald-800'
+                        user.role === 'Super Admin'
+                          ? 'bg-amber-100 text-amber-800'
                           : 'bg-[#023b77]/10 text-[#023b77]'
                       }`}>
                         {tv(user.role)}
@@ -198,30 +194,6 @@ export const Navbar: React.FC<NavbarProps> = ({
                     </div>
                     <p className="text-[11px] text-slate-500 font-mono truncate">{user.email}</p>
                   </div>
-
-                  {onSelectRole && (
-                    <div className="py-1 border-b border-slate-100">
-                      <p className="px-3 pt-1 pb-1 flex items-center gap-1 text-[10px] font-bold text-slate-400 uppercase tracking-wider">
-                        <Repeat className="w-3 h-3" />
-                        {tr('Switch Role (Demo)', 'भूमिका बदला (डेमो)')}
-                      </p>
-                      {demoRoles.map((role) => (
-                        <button
-                          key={role}
-                          onClick={() => {
-                            setShowAccountMenu(false);
-                            onSelectRole(role);
-                          }}
-                          className={`w-full text-left px-3.5 py-2 flex items-center justify-between hover:bg-slate-50 transition-colors cursor-pointer ${
-                            user.role === role ? 'font-bold text-[#039583] bg-slate-50' : 'text-slate-700'
-                          }`}
-                        >
-                          <span>{tv(role)}</span>
-                          {user.role === role && <Check className="w-3.5 h-3.5 text-[#039583]" />}
-                        </button>
-                      ))}
-                    </div>
-                  )}
 
                   <div className="pt-1">
                     <button

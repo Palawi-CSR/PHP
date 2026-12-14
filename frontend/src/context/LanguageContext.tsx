@@ -19,7 +19,7 @@ const translations: Record<Language, Record<string, string>> = {
   en: {
     // Nav & General
     'nav.dashboard': 'Dashboard',
-    'nav.gateRegister': 'Register Log',
+    'nav.gateRegister': 'Gate Register',
     'nav.database': 'Database',
     'nav.donorCrm': 'Donor CRM',
     'nav.donorRecords': 'Centralised Donor Records',
@@ -116,7 +116,7 @@ const translations: Record<Language, Record<string, string>> = {
   mr: {
     // Nav & General
     'nav.dashboard': 'डॅशबोर्ड',
-    'nav.gateRegister': 'रजिस्टर लॉग',
+    'nav.gateRegister': 'गेट रजिस्टर',
     'nav.database': 'डेटाबेस',
     'nav.donorCrm': 'दाता नोंदणी',
     'nav.donorRecords': 'मध्यवर्ती दाता रेकॉर्ड',

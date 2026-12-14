@@ -7,7 +7,6 @@ from app.services.repository import list_documents
 
 # Only these collections may be browsed, with a row limit each (0 = no limit).
 _BROWSABLE = {
-    collections.GATE_REGISTER: 50,
     collections.CSR_PARTNERS: 0,
     collections.DONORS: 0,
 }

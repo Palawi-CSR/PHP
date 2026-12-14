@@ -2,8 +2,8 @@
 
 from fastapi import APIRouter
 
-from app.api.routes import auth, crm, dashboard, documents, employees, impact, receipts, explorer, operations, registers, whatsapp
+from app.api.routes import auth, crm, dashboard, documents, impact, receipts, explorer, operations, whatsapp
 
 api_router = APIRouter()
-for module in (auth, employees, registers, crm, operations, whatsapp, dashboard, explorer, documents, receipts, impact):
+for module in (auth, crm, operations, whatsapp, dashboard, explorer, documents, receipts, impact):
     api_router.include_router(module.router)

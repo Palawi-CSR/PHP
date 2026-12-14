@@ -1,5 +1,6 @@
 import React from 'react';
 import { useLanguage } from '../context/LanguageContext';
+import { GATE_REGISTER_URL } from '../services/gateRegister';
 import {
   Building2,
   Users,
@@ -36,7 +37,7 @@ export const HomePage: React.FC<HomePageProps> = ({
         'दैनंदिन अभ्यागत, संपर्क तपशील, ठिकाण आणि साहित्य/वस्तू देणग्यांची अधिकृत २०२६ गेट नोंदवही.'
       ),
       icon: ClipboardList,
-      badge: tr('2026 Log Entries', '२०२६ नोंदी'),
+      badge: tr('Separate tool', 'स्वतंत्र साधन'),
     },
     {
       id: 'csr-database',
@@ -117,12 +118,14 @@ export const HomePage: React.FC<HomePageProps> = ({
             </p>
 
             <div className="flex flex-wrap items-center gap-3 pt-2">
-              <button
-                onClick={() => onNavigateTab('gate-register')}
-                className="px-6 py-3 text-sm font-bold text-white bg-[#039583] hover:bg-[#039583]/90 rounded-lg shadow-sm transition-all"
-              >
-                {tr('Explore Gate Register', 'गेट रजिस्टर पहा')}
-              </button>
+              {GATE_REGISTER_URL && (
+                <button
+                  onClick={() => onNavigateTab('gate-register')}
+                  className="px-6 py-3 text-sm font-bold text-white bg-[#039583] hover:bg-[#039583]/90 rounded-lg shadow-sm transition-all"
+                >
+                  {tr('Open Gate Register', 'गेट रजिस्टर उघडा')}
+                </button>
+              )}
 
               <button
                 onClick={() => {
@@ -135,15 +138,6 @@ export const HomePage: React.FC<HomePageProps> = ({
               </button>
             </div>
 
-            <p className="text-xs text-slate-500 font-medium pt-1">
-              {tr('Already signed in as', 'यापूर्वीच साइन इन केलेले खाते:')} <strong className="text-slate-900">{tr('Admin', 'प्रशासक')}</strong> ·{' '}
-              <button
-                onClick={() => onNavigateTab('gate-register')}
-                className="font-bold text-[#023b77] hover:underline cursor-pointer"
-              >
-                {tr('View Live Register', 'चालू रजिस्टर पहा')}
-              </button>
-            </p>
           </div>
 
           {/* Hero Visual Card (Right Column) */}
@@ -317,7 +311,7 @@ export const HomePage: React.FC<HomePageProps> = ({
 
         {/* Modules Grid */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {modules.map((mod) => {
+          {modules.filter((mod) => mod.id !== 'gate-register' || GATE_REGISTER_URL).map((mod) => {
             const Icon = mod.icon;
 
             return (

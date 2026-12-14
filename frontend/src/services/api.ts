@@ -1,4 +1,4 @@
-import { Employee, GateBirthday, GateVisitStats, GateVisitorHistory, CSRPartner, DonorRecord, DonorPipelineItem, InteractionHistory, Contribution, InventoryItem, OperationalTask, WhatsAppMessage, WhatsAppTemplate, SystemMetric, GateRegisterEntry, RegisterEntries, GateRegisterEntryInput, GoodsCatalog, DocumentSection, LibraryDocument, DonationReceipt, DonationReceiptInput, ReceiptSummary, ImpactReport } from '../types';
+import { CSRPartner, DonorRecord, DonorPipelineItem, InteractionHistory, Contribution, InventoryItem, OperationalTask, WhatsAppMessage, WhatsAppTemplate, SystemMetric, RegisterEntries, DocumentSection, LibraryDocument, DonationReceipt, DonationReceiptInput, ReceiptSummary, ImpactReport } from '../types';
 
 // Empty in development: Vite proxies /api to the FastAPI server (see vite.config.ts).
 // Set VITE_API_BASE_URL (e.g. https://api.example.org) when the API lives on another origin.
@@ -178,34 +178,6 @@ export const api = {
     return new Blob(parts, { type: doc.contentType });
   },
 
-  // Employees (managed by admins)
-  async getEmployees() {
-    const res = await fetch(API_BASE_URL + '/api/v1/employees');
-    if (!res.ok) throw new Error(`Could not load employees (${res.status})`);
-    return (await res.json()) as Employee[];
-  },
-
-  async addEmployee(employee: { name: string; email: string; phone?: string; designation?: string }) {
-    const res = await fetch(API_BASE_URL + '/api/v1/employees', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify(employee),
-    });
-    const body = await res.json().catch(() => null);
-    if (!res.ok) {
-      const detail = body?.detail;
-      const message = typeof detail === 'string' ? detail : Array.isArray(detail) ? detail.map((d: any) => String(d.msg).replace(/^Value error, /, '')).join('; ') : '';
-      throw new Error(message || `Could not add the employee (${res.status})`);
-    }
-    return body as Employee;
-  },
-
-  async deleteEmployee(id: string) {
-    const res = await fetch(`${API_BASE_URL}/api/v1/employees/${id}`, { method: 'DELETE' });
-    if (!res.ok) throw new Error(`Could not remove the employee (${res.status})`);
-    return res.json();
-  },
-
   // CSR Database
   async getCsrPartners(params?: { search?: string; priority?: string; status?: string; focusArea?: string }) {
     const query = new URLSearchParams();
@@ -362,71 +334,6 @@ export const api = {
       pipelineByStage: { stage: string; count: number; value: number }[];
       monthlyFundraising: { month: string; received: number; target: number; required: number }[];
     };
-  },
-
-  // Gate Register Log
-  /** Gate entries with their goods; goods filters use the names from getGoodsCatalog, dates are YYYY-MM-DD. */
-  async getGateRegisterEntries(params?: {
-    search?: string;
-    remark?: string;
-    goodsCategory?: string;
-    goodsItem?: string;
-    from?: string;
-    to?: string;
-  }) {
-    const query = new URLSearchParams();
-    for (const [key, value] of Object.entries(params ?? {})) if (value) query.set(key, value);
-
-    const res = await fetch(`${API_BASE_URL}/api/v1/gate-register?${query.toString()}`);
-    if (!res.ok) throw new Error(`Could not load the gate register (${res.status})`);
-    const entries = (await res.json()) as GateRegisterEntry[];
-    return entries.map((e) => (e.photoUrl ? { ...e, photoUrl: API_BASE_URL + e.photoUrl } : e));
-  },
-
-  async getGateVisitStats(on: string) {
-    const res = await fetch(`${API_BASE_URL}/api/v1/gate-register/visit-stats?on=${encodeURIComponent(on)}`);
-    if (!res.ok) throw new Error(`Could not load visit counts (${res.status})`);
-    return (await res.json()) as GateVisitStats;
-  },
-
-  async getGoodsCatalog() {
-    const res = await fetch(API_BASE_URL + '/api/v1/gate-register/goods-catalog');
-    if (!res.ok) throw new Error(`Could not load the goods list (${res.status})`);
-    return (await res.json()) as GoodsCatalog;
-  },
-
-  async getGateBirthdays(on: string) {
-    const res = await fetch(`${API_BASE_URL}/api/v1/gate-register/birthdays?on=${encodeURIComponent(on)}`);
-    if (!res.ok) throw new Error(`Could not load birthdays (${res.status})`);
-    return (await res.json()) as GateBirthday[];
-  },
-
-  async getGateVisitorHistory(name: string, mobile?: string) {
-    const query = new URLSearchParams({ name });
-    if (mobile) query.set('mobile', mobile);
-    const res = await fetch(`${API_BASE_URL}/api/v1/gate-register/visitor-history?${query.toString()}`);
-    if (!res.ok) throw new Error(`Could not load the visit history (${res.status})`);
-    const history = (await res.json()) as GateVisitorHistory;
-    return {
-      ...history,
-      visits: history.visits.map((e) => (e.photoUrl ? { ...e, photoUrl: API_BASE_URL + e.photoUrl } : e)),
-    };
-  },
-
-  async addGateRegisterEntry(entry: GateRegisterEntryInput) {
-    const res = await fetch(API_BASE_URL + '/api/v1/gate-register', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify(entry),
-    });
-    const body = await res.json().catch(() => null);
-    if (!res.ok) {
-      const detail = body?.detail;
-      const message = typeof detail === 'string' ? detail : Array.isArray(detail) ? detail.map((d: any) => d.msg).join('; ') : '';
-      throw new Error(message || `Could not save the entry (${res.status})`);
-    }
-    const created = body as GateRegisterEntry;
-    return created.photoUrl ? { ...created, photoUrl: API_BASE_URL + created.photoUrl } : created;
   },
 
   // MongoDB Inspector Query

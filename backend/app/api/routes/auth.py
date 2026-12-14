@@ -1,7 +1,7 @@
 """Sign-in.
 
-Admin / Employee sign-in is still a placeholder (no password): emails of employees an admin
-has added sign in as that Employee; any other email signs in as the demo admin.
+Admin sign-in is still a placeholder (no password): any email signs in as the demo admin.
+Employee (gate register) accounts belong to the separate Gate Register tool.
 
 Super Admin sign-in is real: it checks SUPER_ADMIN_EMAIL / SUPER_ADMIN_PASSWORD and returns a
 signed session token that the head office endpoints require.
@@ -11,11 +11,10 @@ import asyncio
 
 from fastapi import APIRouter, HTTPException, status
 
-from app.api.deps import Database, SuperAdmin
+from app.api.deps import SuperAdmin
 from app.core.config import get_settings
 from app.core.security import SUPER_ADMIN_ROLE, check_super_admin_credentials, create_token, super_admin_enabled
 from app.models.auth import LoginRequest, SuperAdminLoginRequest, UserOut
-from app.services import employees
 
 router = APIRouter(prefix="/auth", tags=["auth"])
 
@@ -23,12 +22,7 @@ _DEMO_ADMIN = UserOut(id="usr_1", name="Admin", email="admin@palawi.org", role="
 
 
 @router.post("/login")
-async def login(payload: LoginRequest, db: Database) -> dict:
-    if payload.email:
-        employee = await employees.find_by_email(db, payload.email)
-        if employee:
-            user = UserOut(id=employee["id"], name=employee["name"], email=employee["email"], role="Employee")
-            return {"success": True, "user": user}
+async def login(payload: LoginRequest) -> dict:
     user = _DEMO_ADMIN.model_copy(update={"email": payload.email or _DEMO_ADMIN.email})
     return {"success": True, "user": user}
 
