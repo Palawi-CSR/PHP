@@ -268,3 +268,121 @@ export interface SystemMetric {
   pendingTasksCount: number;
   inventoryUnitsDispatched: number;
 }
+
+// ---- Donations (imported from CharityERP exports, plus PHP Office receipts) ----
+
+export interface DonationTotal {
+  amount: number;
+  count: number;
+}
+
+export interface DonationSummary {
+  date: string; // YYYY-MM-DD
+  fy: string; // "26-27"
+  today: DonationTotal;
+  month: DonationTotal;
+  year: DonationTotal;
+  monthly: { month: string; amount: number; count: number; newDonors: number }[]; // month: "2026-12"
+  donorCount: number;
+  centres: string[];
+  lastDonation: string | null;
+  importedDonations: number;
+}
+
+export interface Donation {
+  id: string;
+  source: 'charityerp' | 'receipt';
+  donorKey: string;
+  donorName: string;
+  date: string; // YYYY-MM-DD
+  amount: number;
+  mode: string;
+  cause: string;
+  centre: string;
+  drid?: string;
+  receiptNo?: string;
+  bank?: string;
+  txnRef?: string;
+  status?: string;
+  remark?: string;
+  mobile?: string;
+  pan?: string;
+}
+
+export interface DonationSearchResult {
+  total: number;
+  amount: number;
+  rows: Donation[];
+  limit: number;
+}
+
+export interface DonationOptions {
+  causes: string[];
+  modes: string[];
+  centres: string[];
+  statuses: string[];
+}
+
+export interface DonationSplit {
+  name: string;
+  amount: number;
+  count: number;
+  percent: number;
+}
+
+export interface DonationReport {
+  from: string;
+  to: string;
+  total: number;
+  count: number;
+  average: number;
+  byCause: DonationSplit[];
+  byMode: DonationSplit[];
+  byCentre: DonationSplit[];
+}
+
+export interface DonorSummary {
+  key: string;
+  name: string;
+  donorId: string;
+  type: string;
+  dob: string;
+  mobile: string;
+  email: string;
+  pan: string;
+  city: string;
+  donations: number;
+  amount: number;
+  lastDonation: string | null;
+}
+
+export interface DonorBirthday extends DonorSummary {
+  birthday: string; // YYYY-MM-DD
+  turns: number;
+}
+
+export interface DonorBirthdays {
+  date: string;
+  withDob: number;
+  today: DonorBirthday[];
+  next7: DonorBirthday[];
+  next30: DonorBirthday[];
+  range: DonorBirthday[];
+}
+
+export interface DuplicateDonorGroup {
+  match: string;
+  donors: DonorSummary[];
+}
+
+export interface DonationImportResult {
+  file: string;
+  columns: string[];
+  ignoredColumns: string[];
+  donorsAdded: number;
+  donorsUpdated: number;
+  donationsAdded: number;
+  donationsUpdated: number;
+  rowsSkipped: number;
+  hasDonationDates: boolean;
+}

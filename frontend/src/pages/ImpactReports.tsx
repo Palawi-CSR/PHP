@@ -61,7 +61,7 @@ export const ImpactReports: React.FC = () => {
   };
 
   return (
-    <div className="p-6 space-y-6 bg-slate-50 text-slate-900 min-h-[calc(100vh-61px)] font-sans">
+    <div className="p-3 sm:p-6 space-y-4 sm:space-y-6 bg-slate-50 text-slate-900 min-h-[calc(100vh-61px)] font-sans">
       <div className="border-b border-slate-200 pb-5">
         <div className="text-xs font-semibold text-[#039583] flex items-center gap-1.5">
           <BarChart3 className="w-3.5 h-3.5" />

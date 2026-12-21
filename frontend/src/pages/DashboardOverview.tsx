@@ -1,7 +1,9 @@
 import React, { useState, useEffect } from 'react';
 import { api } from '../services/api';
 import { useLanguage } from '../context/LanguageContext';
-import { OperationalTask, InventoryItem, InteractionHistory } from '../types';
+import { OperationalTask, InventoryItem, InteractionHistory, DonationSummary } from '../types';
+import { DonationOverview } from './Donations';
+import { useIsMobile } from '../hooks/useIsMobile';
 import { 
   IndianRupee, 
   TrendingUp, 
@@ -27,12 +29,26 @@ export const DashboardOverview: React.FC<DashboardOverviewProps> = ({
   onOpenQuickOutreach,
 }) => {
   const { t, tr, tv, tf, language } = useLanguage();
+  const isMobile = useIsMobile();
+  // Short rupee labels so axes stay narrow: ₹80k, ₹2.4L (lakh).
+  const shortRupees = (v: number) =>
+    v >= 100000
+      ? tr(`₹${+(v / 100000).toFixed(1)}L`, `₹${+(v / 100000).toFixed(1)} लाख`)
+      : tr(`₹${v / 1000}k`, `₹${v / 1000} हजार`);
   const locale = language === 'mr' ? 'mr-IN' : 'en-IN';
   const [metrics, setMetrics] = useState<any>(null);
   const [tasks, setTasks] = useState<OperationalTask[]>([]);
   const [inventory, setInventory] = useState<InventoryItem[]>([]);
   const [interactions, setInteractions] = useState<InteractionHistory[]>([]);
   const [loading, setLoading] = useState(true);
+  const [donationSummary, setDonationSummary] = useState<DonationSummary | null>(null);
+
+  useEffect(() => {
+    // Loads on its own: the dashboard shows even if the donation figures are slow or fail.
+    const d = new Date();
+    const on = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+    api.getDonationSummary(on).then(setDonationSummary).catch((err) => console.error('Error loading donation figures:', err));
+  }, []);
 
   const loadDashboardData = async () => {
     setLoading(true);
@@ -80,11 +96,11 @@ export const DashboardOverview: React.FC<DashboardOverviewProps> = ({
   }
 
   return (
-    <div className="p-6 space-y-6 bg-slate-50 text-slate-900 min-h-[calc(100vh-61px)] font-sans">
+    <div className="p-3 sm:p-6 space-y-4 sm:space-y-6 bg-slate-50 text-slate-900 min-h-[calc(100vh-61px)] font-sans">
       {/* Header Bar */}
       <div className="border-b border-slate-200 pb-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
         <div>
-          <h1 className="text-2xl font-extrabold tracking-tight text-slate-900">
+          <h1 className="text-xl sm:text-2xl font-extrabold tracking-tight text-slate-900">
             {t('dash.title')}
           </h1>
           <p className="text-xs text-slate-500 font-medium mt-0.5">
@@ -93,10 +109,23 @@ export const DashboardOverview: React.FC<DashboardOverviewProps> = ({
         </div>
       </div>
 
+      {/* Donations received: today / this month / this financial year (CharityERP imports + receipts) */}
+      {donationSummary && (
+        <div className="space-y-2">
+          <div className="flex items-center justify-between">
+            <h2 className="text-xs font-bold uppercase tracking-wider text-slate-500">{tr('Donations received', 'मिळालेल्या देणग्या')}</h2>
+            <button onClick={() => onNavigateTab('search-donation')} className="text-xs font-semibold text-[#023b77] hover:underline cursor-pointer">
+              {tr('Search donations →', 'देणग्या शोधा →')}
+            </button>
+          </div>
+          <DonationOverview summary={donationSummary} onImport={() => onNavigateTab('import-donations')} />
+        </div>
+      )}
+
       {/* KPI Stat Cards Grid */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
         {/* Card 1: Total CSR Funds Raised */}
-        <div className="p-5 rounded-2xl bg-white border border-slate-200 shadow-xs flex flex-col justify-between space-y-3">
+        <div className="p-4 sm:p-5 rounded-2xl bg-white border border-slate-200 shadow-xs flex flex-col justify-between space-y-3">
           <div className="flex items-center justify-between text-slate-500">
             <span className="text-xs font-bold uppercase tracking-wider">{t('dash.csrGrantsReceived')}</span>
             <div className="p-2 rounded-xl bg-[#023b77]/10 text-[#023b77]">
@@ -115,7 +144,7 @@ export const DashboardOverview: React.FC<DashboardOverviewProps> = ({
         </div>
 
         {/* Card 2: Active Pipeline Value */}
-        <div className="p-5 rounded-2xl bg-white border border-slate-200 shadow-xs flex flex-col justify-between space-y-3">
+        <div className="p-4 sm:p-5 rounded-2xl bg-white border border-slate-200 shadow-xs flex flex-col justify-between space-y-3">
           <div className="flex items-center justify-between text-slate-500">
             <span className="text-xs font-bold uppercase tracking-wider">{t('dash.activePipeline')}</span>
             <div className="p-2 rounded-xl bg-[#039583]/15 text-[#039583]">
@@ -133,7 +162,7 @@ export const DashboardOverview: React.FC<DashboardOverviewProps> = ({
         </div>
 
         {/* Card 3: CSR Partner Opportunities */}
-        <div className="p-5 rounded-2xl bg-white border border-slate-200 shadow-xs flex flex-col justify-between space-y-3">
+        <div className="p-4 sm:p-5 rounded-2xl bg-white border border-slate-200 shadow-xs flex flex-col justify-between space-y-3">
           <div className="flex items-center justify-between text-slate-500">
             <span className="text-xs font-bold uppercase tracking-wider">{t('dash.prospectivePartners')}</span>
             <div className="p-2 rounded-xl bg-slate-100 text-slate-700">
@@ -151,7 +180,7 @@ export const DashboardOverview: React.FC<DashboardOverviewProps> = ({
         </div>
 
         {/* Card 4: WhatsApp Engagement Rate */}
-        <div className="p-5 rounded-2xl bg-white border border-slate-200 shadow-xs flex flex-col justify-between space-y-3">
+        <div className="p-4 sm:p-5 rounded-2xl bg-white border border-slate-200 shadow-xs flex flex-col justify-between space-y-3">
           <div className="flex items-center justify-between text-slate-500">
             <span className="text-xs font-bold uppercase tracking-wider">{t('dash.whatsappDelivery')}</span>
             <div className="p-2 rounded-xl bg-[#039583]/15 text-[#039583]">
@@ -171,9 +200,9 @@ export const DashboardOverview: React.FC<DashboardOverviewProps> = ({
       </div>
 
       {/* Visual Charts Row */}
-      <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+      <div className="grid grid-cols-1 lg:grid-cols-3 gap-4 sm:gap-6">
         {/* Chart 1: Monthly CSR Funding Received vs Target & Required Funds Line */}
-        <div className="lg:col-span-2 p-5 rounded-2xl bg-white border border-slate-200 shadow-xs space-y-4">
+        <div className="lg:col-span-2 p-4 sm:p-5 rounded-2xl bg-white border border-slate-200 shadow-xs space-y-4">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
             <div>
               <h2 className="text-sm font-bold text-slate-900">
@@ -198,7 +227,7 @@ export const DashboardOverview: React.FC<DashboardOverviewProps> = ({
 
           <div className="h-64 w-full">
             <ResponsiveContainer width="100%" height="100%">
-              <AreaChart data={metrics?.monthlyFundraising || []} margin={{ top: 10, right: 10, left: 0, bottom: 0 }}>
+              <AreaChart data={metrics?.monthlyFundraising || []} margin={{ top: 10, right: 14, left: 0, bottom: 0 }}>
                 <defs>
                   <linearGradient id="colorPalawi" x1="0" y1="0" x2="0" y2="1">
                     <stop offset="5%" stopColor="#039583" stopOpacity={0.3} />
@@ -206,8 +235,8 @@ export const DashboardOverview: React.FC<DashboardOverviewProps> = ({
                   </linearGradient>
                 </defs>
                 <CartesianGrid strokeDasharray="3 3" stroke="#f1f5f9" vertical={false} />
-                <XAxis dataKey="month" stroke="#94a3b8" fontSize={11} tickLine={false} tickFormatter={(m) => tv(m)} />
-                <YAxis stroke="#94a3b8" fontSize={11} tickLine={false} tickFormatter={(val) => tr(`₹${val / 1000}k`, `₹${val / 1000} हजार`)} />
+                <XAxis dataKey="month" stroke="#94a3b8" fontSize={isMobile ? 10 : 11} tickLine={false} interval={0} padding={{ left: 10, right: 10 }} tickFormatter={(m) => tv(m)} />
+                <YAxis stroke="#94a3b8" fontSize={isMobile ? 10 : 11} tickLine={false} width={isMobile ? 48 : 64} tickFormatter={shortRupees} />
                 <Tooltip 
                   contentStyle={{ backgroundColor: '#ffffff', borderColor: '#e2e8f0', borderRadius: '12px', fontSize: '12px', color: '#0f172a' }}
                   formatter={(val: any, name: any) => [
@@ -241,7 +270,7 @@ export const DashboardOverview: React.FC<DashboardOverviewProps> = ({
         </div>
 
         {/* Chart 2: Pipeline Stage Distribution */}
-        <div className="p-5 rounded-2xl bg-white border border-slate-200 shadow-xs space-y-4">
+        <div className="p-4 sm:p-5 rounded-2xl bg-white border border-slate-200 shadow-xs space-y-4">
           <div>
             <h2 className="text-sm font-bold text-slate-900">
               {t('chart.pipelineStageTitle')}
@@ -250,10 +279,10 @@ export const DashboardOverview: React.FC<DashboardOverviewProps> = ({
 
           <div className="h-64 w-full">
             <ResponsiveContainer width="100%" height="100%">
-              <BarChart data={metrics?.pipelineByStage || []} layout="vertical" margin={{ top: 5, right: 10, left: 20, bottom: 5 }}>
+              <BarChart data={metrics?.pipelineByStage || []} layout="vertical" margin={{ top: 5, right: 18, left: 0, bottom: 5 }}>
                 <CartesianGrid strokeDasharray="3 3" stroke="#f1f5f9" horizontal={false} />
-                <XAxis type="number" stroke="#94a3b8" fontSize={10} tickFormatter={(val) => tr(`₹${val / 1000}k`, `₹${val / 1000} हजार`)} />
-                <YAxis type="category" dataKey="stage" stroke="#475569" fontSize={11} tickLine={false} width={110} tickFormatter={(s) => tv(s)} />
+                <XAxis type="number" stroke="#94a3b8" fontSize={10} tickFormatter={shortRupees} />
+                <YAxis type="category" dataKey="stage" stroke="#475569" fontSize={isMobile ? 10 : 11} tickLine={false} width={isMobile ? 84 : 110} tickFormatter={(s) => tv(s)} />
                 <Tooltip 
                   contentStyle={{ backgroundColor: '#ffffff', borderColor: '#e2e8f0', borderRadius: '12px', fontSize: '12px', color: '#0f172a' }}
                   formatter={(val: any) => [`₹${val.toLocaleString('en-IN')}`, tr('Pipeline Value', 'पाइपलाइन मूल्य')]}
@@ -273,7 +302,7 @@ export const DashboardOverview: React.FC<DashboardOverviewProps> = ({
       {/* Two-Column Operational Hub */}
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
         {/* Left Column: Operational Task Status & Follow-ups */}
-        <div className="p-5 rounded-2xl bg-white border border-slate-200 shadow-xs space-y-4">
+        <div className="p-4 sm:p-5 rounded-2xl bg-white border border-slate-200 shadow-xs space-y-4">
           <div className="flex items-center justify-between">
             <h2 className="text-sm font-bold text-slate-900 flex items-center gap-2">
               <Clock className="w-4 h-4 text-[#039583]" />
@@ -337,7 +366,7 @@ export const DashboardOverview: React.FC<DashboardOverviewProps> = ({
         </div>
 
         {/* Right Column: Inventory & Relief Item Dispatch */}
-        <div className="p-5 rounded-2xl bg-white border border-slate-200 shadow-xs space-y-4">
+        <div className="p-4 sm:p-5 rounded-2xl bg-white border border-slate-200 shadow-xs space-y-4">
           <div className="flex items-center justify-between">
             <h2 className="text-sm font-bold text-slate-900 flex items-center gap-2">
               <PackageCheck className="w-4 h-4 text-[#039583]" />
@@ -387,7 +416,7 @@ export const DashboardOverview: React.FC<DashboardOverviewProps> = ({
       </div>
 
       {/* Bottom Ticker: Recent Communications Activity Stream */}
-      <div className="p-5 rounded-2xl bg-white border border-slate-200 shadow-xs space-y-3">
+      <div className="p-4 sm:p-5 rounded-2xl bg-white border border-slate-200 shadow-xs space-y-3">
         <div className="flex items-center justify-between border-b border-slate-100 pb-3">
           <div className="flex items-center gap-2 text-sm font-bold text-slate-900">
             <MessageSquare className="w-4 h-4 text-[#039583]" />

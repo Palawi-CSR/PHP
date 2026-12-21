@@ -1,6 +1,5 @@
 import React from 'react';
 import { useLanguage } from '../context/LanguageContext';
-import { GATE_REGISTER_URL } from '../services/gateRegister';
 import {
   Building2,
   Users,
@@ -11,8 +10,7 @@ import {
   IndianRupee,
   ArrowRight,
   ShieldCheck,
-  CheckCircle2,
-  ClipboardList
+  CheckCircle2
 } from 'lucide-react';
 
 interface HomePageProps {
@@ -29,16 +27,6 @@ export const HomePage: React.FC<HomePageProps> = ({
   const { tr } = useLanguage();
 
   const modules = [
-    {
-      id: 'gate-register',
-      title: tr('Gate Register & Visitor Log', 'गेट रजिस्टर व अभ्यागत नोंद'),
-      description: tr(
-        'Official 2026 gate entry log recording daily visitors, contact details, locations, and material/item donations.',
-        'दैनंदिन अभ्यागत, संपर्क तपशील, ठिकाण आणि साहित्य/वस्तू देणग्यांची अधिकृत २०२६ गेट नोंदवही.'
-      ),
-      icon: ClipboardList,
-      badge: tr('Separate tool', 'स्वतंत्र साधन'),
-    },
     {
       id: 'csr-database',
       title: tr('CSR Partner Database', 'सीएसआर भागीदार डेटाबेस'),
@@ -112,21 +100,12 @@ export const HomePage: React.FC<HomePageProps> = ({
 
             <p className="text-slate-600 text-sm md:text-base leading-relaxed font-normal max-w-xl">
               {tr(
-                'Centralized workspace for Palawi to track prospective corporate CSR partners, material donations, gate visitor logs, and donor relationships with 100% transparency.',
-                'संभाव्य कॉर्पोरेट सीएसआर भागीदार, साहित्य देणग्या, गेट अभ्यागत नोंदी आणि दाता संबंध १००% पारदर्शकतेने पाहण्यासाठी पालवीचे मध्यवर्ती कार्यक्षेत्र.'
+                'Centralized workspace for Palawi to track prospective corporate CSR partners, material donations, and donor relationships with 100% transparency.',
+                'संभाव्य कॉर्पोरेट सीएसआर भागीदार, साहित्य देणग्या आणि दाता संबंध १००% पारदर्शकतेने पाहण्यासाठी पालवीचे मध्यवर्ती कार्यक्षेत्र.'
               )}
             </p>
 
             <div className="flex flex-wrap items-center gap-3 pt-2">
-              {GATE_REGISTER_URL && (
-                <button
-                  onClick={() => onNavigateTab('gate-register')}
-                  className="px-6 py-3 text-sm font-bold text-white bg-[#039583] hover:bg-[#039583]/90 rounded-lg shadow-sm transition-all"
-                >
-                  {tr('Open Gate Register', 'गेट रजिस्टर उघडा')}
-                </button>
-              )}
-
               <button
                 onClick={() => {
                   const el = document.getElementById('how-it-works-section');
@@ -303,15 +282,15 @@ export const HomePage: React.FC<HomePageProps> = ({
           </h2>
           <p className="text-xs md:text-sm text-slate-600 leading-relaxed font-normal">
             {tr(
-              'A single, minimalist workspace for social impact initiatives to manage gate registers, corporate grants, donor relationships, and material inventory.',
-              'गेट रजिस्टर, कॉर्पोरेट अनुदान, दाता संबंध आणि साहित्य साठा सांभाळण्यासाठी सामाजिक उपक्रमांचे एकच, सोपे कार्यक्षेत्र.'
+              'A single, minimalist workspace for social impact initiatives to manage corporate grants, donor relationships, and material inventory.',
+              'कॉर्पोरेट अनुदान, दाता संबंध आणि साहित्य साठा सांभाळण्यासाठी सामाजिक उपक्रमांचे एकच, सोपे कार्यक्षेत्र.'
             )}
           </p>
         </div>
 
         {/* Modules Grid */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {modules.filter((mod) => mod.id !== 'gate-register' || GATE_REGISTER_URL).map((mod) => {
+          {modules.map((mod) => {
             const Icon = mod.icon;
 
             return (

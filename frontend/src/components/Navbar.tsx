@@ -9,7 +9,8 @@ import {
   LogOut,
   Plus,
   Globe,
-  Check
+  Check,
+  Menu
 } from 'lucide-react';
 
 interface NavbarProps {
@@ -18,6 +19,8 @@ interface NavbarProps {
   onOpenAddPartner: () => void;
   onOpenLogin: () => void;
   onLogout: () => void;
+  /** Mobile only: a menu button that opens the sidebar drawer. */
+  onOpenMenu?: () => void;
 }
 
 export const Navbar: React.FC<NavbarProps> = ({
@@ -26,6 +29,7 @@ export const Navbar: React.FC<NavbarProps> = ({
   onOpenAddPartner,
   onOpenLogin,
   onLogout,
+  onOpenMenu,
 }) => {
   const [showAccountMenu, setShowAccountMenu] = useState(false);
   const [showLangMenu, setShowLangMenu] = useState(false);
@@ -39,9 +43,9 @@ export const Navbar: React.FC<NavbarProps> = ({
   };
 
   return (
-    <header className="sticky top-0 z-30 flex items-center justify-between gap-4 px-6 py-3.5 bg-white border-b border-slate-200 text-slate-900 shadow-xs">
+    <header className="sticky top-0 z-30 flex items-center justify-between gap-2 sm:gap-4 px-3 sm:px-6 py-3.5 bg-white border-b border-slate-200 text-slate-900 shadow-xs">
       {/* Brand Logo & Wordmark "PHP Office" */}
-      <div className="flex items-center gap-3 shrink-0">
+      <div className="flex items-center gap-2 sm:gap-3 min-w-0">
         <div className="w-10 h-10 rounded-full bg-white border border-slate-200 p-0.5 shadow-xs overflow-hidden flex items-center justify-center shrink-0">
           <img 
             src="/logo.png" 
@@ -49,18 +53,18 @@ export const Navbar: React.FC<NavbarProps> = ({
             className="w-full h-full object-contain"
           />
         </div>
-        <div className="flex flex-col">
-          <span className="text-xl font-bold tracking-tight text-[#023b77] whitespace-nowrap leading-tight">
+        <div className="flex flex-col min-w-0">
+          <span className="text-lg sm:text-xl font-bold tracking-tight text-[#023b77] whitespace-nowrap leading-tight">
             {tr('PHP Office', 'पीएचपी ऑफिस')}
           </span>
-          <span className="text-[10px] text-[#039583] font-semibold leading-none">
+          <span className="hidden sm:block text-[10px] text-[#039583] font-semibold leading-none">
             {tr('Pandharpur Center • A Touch of Life', 'पंढरपूर केंद्र • जीवनाचा स्पर्श')}
           </span>
         </div>
       </div>
 
       {/* Navigation Links, Language Switcher & Action Buttons */}
-      <div className="flex items-center gap-2 sm:gap-3 shrink-0">
+      <div className="flex items-center gap-1.5 sm:gap-3 shrink-0">
         {/* Language Selector Dropdown */}
         <div className="relative">
           <button
@@ -72,8 +76,8 @@ export const Navbar: React.FC<NavbarProps> = ({
             title={tr('Switch language', 'भाषा बदला')}
           >
             <Globe className="w-3.5 h-3.5 text-[#039583]" />
-            <span className="hidden xs:inline">{language === 'mr' ? 'मराठी' : 'English'}</span>
-            <span className="xs:hidden">{language === 'mr' ? 'MR' : 'EN'}</span>
+            <span className="hidden sm:inline">{language === 'mr' ? 'मराठी' : 'English'}</span>
+            <span className="sm:hidden">{language === 'mr' ? 'MR' : 'EN'}</span>
             <ChevronDown className="w-3 h-3 text-slate-400" />
           </button>
 
@@ -127,10 +131,12 @@ export const Navbar: React.FC<NavbarProps> = ({
               <>
                 <button
                   onClick={onOpenAddPartner}
-                  className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold text-slate-700 bg-slate-100 hover:bg-slate-200 border border-slate-200 rounded-lg transition-colors whitespace-nowrap cursor-pointer"
+                  title={t('nav.addCsr')}
+                  aria-label={t('nav.addCsr')}
+                  className="inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 text-xs font-semibold text-slate-700 bg-slate-100 hover:bg-slate-200 border border-slate-200 rounded-lg transition-colors whitespace-nowrap cursor-pointer"
                 >
                   <Plus className="w-3.5 h-3.5 text-[#039583]" />
-                  <span>{t('nav.addCsr')}</span>
+                  <span className="hidden sm:inline">{t('nav.addCsr')}</span>
                 </button>
 
                 <button
@@ -149,12 +155,12 @@ export const Navbar: React.FC<NavbarProps> = ({
                   setShowAccountMenu(!showAccountMenu);
                   setShowLangMenu(false);
                 }}
-                className="flex items-center gap-2 px-3 py-1.5 bg-slate-100 hover:bg-slate-200/80 border border-slate-200 rounded-lg text-xs font-medium text-slate-800 transition-colors cursor-pointer"
+                className="flex items-center gap-2 px-2 sm:px-3 py-1.5 bg-slate-100 hover:bg-slate-200/80 border border-slate-200 rounded-lg text-xs font-medium text-slate-800 transition-colors cursor-pointer"
               >
                 <div className={`p-1 rounded text-white bg-[#023b77]`}>
                   <ShieldCheck className="w-3.5 h-3.5" />
                 </div>
-                <div className="flex flex-col text-left">
+                <div className="hidden sm:flex flex-col text-left">
                   <div className="flex items-center gap-1.5">
                     <span className="text-xs font-bold text-slate-900 leading-tight">
                       {tv(user.name || user.role)}
@@ -167,7 +173,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                     {user.email}
                   </span>
                 </div>
-                <ChevronDown className="w-3.5 h-3.5 text-slate-400 ml-1" />
+                <ChevronDown className="w-3.5 h-3.5 text-slate-400 sm:ml-1" />
               </button>
 
               {showAccountMenu && (
@@ -207,18 +213,28 @@ export const Navbar: React.FC<NavbarProps> = ({
           <>
             <button
               onClick={onOpenLogin}
-              className="text-xs font-semibold text-slate-700 hover:text-[#023b77] transition-colors"
+              className="hidden sm:inline text-xs font-semibold text-slate-700 hover:text-[#023b77] transition-colors"
             >
               {t('nav.signIn')}
             </button>
 
             <button
               onClick={onOpenLogin}
-              className="px-4 py-2 text-xs font-bold text-white bg-[#039583] hover:bg-[#039583]/90 rounded-lg transition-colors shadow-2xs"
+              className="px-3 sm:px-4 py-2 text-xs font-bold text-white bg-[#039583] whitespace-nowrap hover:bg-[#039583]/90 rounded-lg transition-colors shadow-2xs"
             >
               {t('nav.getStarted')}
             </button>
           </>
+        )}
+
+        {onOpenMenu && (
+          <button
+            onClick={onOpenMenu}
+            aria-label={tr('Open menu', 'मेनू उघडा')}
+            className="md:hidden p-2 -mr-1 rounded-lg text-slate-700 hover:bg-slate-100 border border-slate-200"
+          >
+            <Menu className="w-5 h-5" />
+          </button>
         )}
       </div>
     </header>

@@ -6,8 +6,7 @@ There is one Admin sign-in.
 The **gate register** is a separate tool in [../gate-register](../gate-register). It uses the
 same `.env` (this folder's) and the same MongoDB database. The scanned registers (project
 registers, and the Sanjeevani medical registers behind the admin password) are shown there
-too; the import scripts here still load them. The sidebar's *Gate Register* item
-opens it in a new tab (set `VITE_GATE_REGISTER_URL` to its address in production).
+too; the import scripts here still load them. This app does not link to it.
 
 | Part | Stack | Folder |
 | --- | --- | --- |
@@ -79,7 +78,7 @@ in `backend/app/db/seed_data/`. Set `SEED_ON_STARTUP=false` to turn this off.
 ## Configuration
 
 Both apps read one `.env` in this folder (see [.env.example](.env.example)). The Gate Register
-tool reads the same file.
+has its own `gate-register/.env` with the same MongoDB settings: update both when they change.
 
 Backend:
 
@@ -96,7 +95,6 @@ Frontend (only `VITE_*` variables are exposed to the browser):
 | --- | --- |
 | `VITE_DEV_API_PROXY` | Where `npm run dev` forwards `/api` (default `http://localhost:8000`) |
 | `VITE_API_BASE_URL` | Production only: the API origin, when it is not the frontend's own domain |
-| `VITE_GATE_REGISTER_URL` | Address of the Gate Register tool for the sidebar link (default `http://localhost:5174` in development) |
 
 ## Production build
 

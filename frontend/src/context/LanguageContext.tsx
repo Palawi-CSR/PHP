@@ -19,7 +19,6 @@ const translations: Record<Language, Record<string, string>> = {
   en: {
     // Nav & General
     'nav.dashboard': 'Dashboard',
-    'nav.gateRegister': 'Gate Register',
     'nav.database': 'Database',
     'nav.donorCrm': 'Donor CRM',
     'nav.donorRecords': 'Centralised Donor Records',
@@ -27,7 +26,6 @@ const translations: Record<Language, Record<string, string>> = {
     'nav.proposalCreator': 'Proposal Creator',
     'nav.reportGenerator': 'Report Generator',
     'nav.receiptGenerator': 'Donation Receipt',
-    'nav.productsRevenue': 'Products & Revenue',
     'nav.employees': 'Employees',
     'nav.myDashboard': 'My Dashboard',
     'nav.archives': 'Palawi Archives (Drive)',
@@ -116,7 +114,6 @@ const translations: Record<Language, Record<string, string>> = {
   mr: {
     // Nav & General
     'nav.dashboard': 'डॅशबोर्ड',
-    'nav.gateRegister': 'गेट रजिस्टर',
     'nav.database': 'डेटाबेस',
     'nav.donorCrm': 'दाता नोंदणी',
     'nav.donorRecords': 'मध्यवर्ती दाता रेकॉर्ड',
@@ -124,7 +121,6 @@ const translations: Record<Language, Record<string, string>> = {
     'nav.proposalCreator': 'प्रस्ताव निर्मिती',
     'nav.reportGenerator': 'अहवाल जनरेटर',
     'nav.receiptGenerator': 'देणगी पावती',
-    'nav.productsRevenue': 'उत्पादने व महसूल',
     'nav.employees': 'कर्मचारी',
     'nav.myDashboard': 'माझा डॅशबोर्ड',
     'nav.archives': 'पालवी अभिलेख (ड्राईव्ह)',

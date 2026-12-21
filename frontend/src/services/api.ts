@@ -1,4 +1,4 @@
-import { CSRPartner, DonorRecord, DonorPipelineItem, InteractionHistory, Contribution, InventoryItem, OperationalTask, WhatsAppMessage, WhatsAppTemplate, SystemMetric, RegisterEntries, DocumentSection, LibraryDocument, DonationReceipt, DonationReceiptInput, ReceiptSummary, ImpactReport } from '../types';
+import { CSRPartner, DonorRecord, DonorPipelineItem, InteractionHistory, Contribution, InventoryItem, OperationalTask, WhatsAppMessage, WhatsAppTemplate, SystemMetric, RegisterEntries, DocumentSection, LibraryDocument, DonationReceipt, DonationReceiptInput, ReceiptSummary, ImpactReport, DonationSummary, DonationSearchResult, DonationOptions, DonationReport, DonorBirthdays, DuplicateDonorGroup, DonationImportResult } from '../types';
 
 // Empty in development: Vite proxies /api to the FastAPI server (see vite.config.ts).
 // Set VITE_API_BASE_URL (e.g. https://api.example.org) when the API lives on another origin.
@@ -280,5 +280,64 @@ export const api = {
       body: JSON.stringify({ collection, findQuery }),
     });
     return res.json();
+  },
+
+  // Donations (CharityERP exports + PHP Office receipts)
+  async getDonationSummary(on: string) {
+    const res = await fetch(`${API_BASE_URL}/api/v1/donations/summary?on=${on}`);
+    if (!res.ok) throw new Error(await errorDetail(res, 'Could not load donation figures'));
+    return (await res.json()) as DonationSummary;
+  },
+
+  async getDonationOptions() {
+    const res = await fetch(API_BASE_URL + '/api/v1/donations/options');
+    if (!res.ok) throw new Error(await errorDetail(res, 'Could not load the filter lists'));
+    return (await res.json()) as DonationOptions;
+  },
+
+  async searchDonations(filters: Record<string, string>) {
+    const query = new URLSearchParams(Object.entries(filters).filter(([, v]) => v.trim() !== ''));
+    const res = await fetch(`${API_BASE_URL}/api/v1/donations?${query}`);
+    if (!res.ok) throw new Error(await errorDetail(res, 'Could not search donations'));
+    return (await res.json()) as DonationSearchResult;
+  },
+
+  async getDonationReport(from: string, to: string) {
+    const res = await fetch(`${API_BASE_URL}/api/v1/donations/report?from=${from}&to=${to}`);
+    if (!res.ok) throw new Error(await errorDetail(res, 'Could not load the report'));
+    return (await res.json()) as DonationReport;
+  },
+
+  async getDonorBirthdays(on: string, from?: string, to?: string) {
+    const query = new URLSearchParams({ on, ...(from && to ? { from, to } : {}) });
+    const res = await fetch(`${API_BASE_URL}/api/v1/donations/birthdays?${query}`);
+    if (!res.ok) throw new Error(await errorDetail(res, 'Could not load birthdays'));
+    return (await res.json()) as DonorBirthdays;
+  },
+
+  async getDuplicateDonors(by: string, organisations: boolean) {
+    const res = await fetch(`${API_BASE_URL}/api/v1/donations/duplicates?by=${by}&organisations=${organisations}`);
+    if (!res.ok) throw new Error(await errorDetail(res, 'Could not look for duplicate donors'));
+    return (await res.json()) as DuplicateDonorGroup[];
+  },
+
+  async mergeDonors(keep: string, merge: string[]) {
+    const res = await fetch(API_BASE_URL + '/api/v1/donations/merge', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ keep, merge }),
+    });
+    if (!res.ok) throw new Error(await errorDetail(res, 'Could not merge the donors'));
+    return (await res.json()) as { kept: string; merged: number; donationsMoved: number };
+  },
+
+  async importDonations(file: File) {
+    const res = await fetch(`${API_BASE_URL}/api/v1/donations/import?filename=${encodeURIComponent(file.name)}`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/octet-stream' },
+      body: file,
+    });
+    if (!res.ok) throw new Error(await errorDetail(res, 'Could not import the file'));
+    return (await res.json()) as DonationImportResult;
   },
 };

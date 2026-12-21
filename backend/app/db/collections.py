@@ -14,6 +14,9 @@ TASKS = "tasks"
 WHATSAPP_MESSAGES = "whatsapp_messages"
 WHATSAPP_TEMPLATES = "whatsapp_templates"
 DONATION_RECEIPTS = "donation_receipts"
+# Imported from CharityERP exports (see app/services/donations.py); not seeded.
+DONATIONS = "donations"
+DONATION_DONORS = "donation_donors"
 IMPACT_REPORTS = "impact_reports"
 # Sequence counters ({_id: <name>, seq: <int>}); not in ALL because it has no id/sort_key.
 COUNTERS = "counters"

@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useCallback } from 'react';
 import { User } from './types';
 import { Navbar } from './components/Navbar';
 import { Sidebar } from './components/Sidebar';
@@ -8,12 +8,11 @@ import { UnifiedDatabaseHub } from './pages/UnifiedDatabaseHub';
 import { ProposalCreator } from './pages/ProposalCreator';
 import { ReportGenerator } from './pages/ReportGenerator';
 import { DonationReceiptGenerator } from './pages/DonationReceiptGenerator';
-import { ProductsAndRevenue } from './pages/ProductsAndRevenue';
 import { WhatsappIntegrationSuite } from './pages/WhatsappIntegrationSuite';
 import { LoginPage } from './pages/LoginPage';
 import { ImpactReports } from './pages/ImpactReports';
+import { Donations, DONATION_VIEWS } from './pages/Donations';
 import { api } from './services/api';
-import { openGateRegister } from './services/gateRegister';
 import { useLanguage } from './context/LanguageContext';
 
 export default function App() {
@@ -23,6 +22,16 @@ export default function App() {
   const [activeTab, setActiveTab] = useState('home');
   const [metrics, setMetrics] = useState<any>(null);
   const [showLoginScreen, setShowLoginScreen] = useState(false);
+  // Desktop sidebar: collapsed to icons (remembered); mobile: right-hand drawer open.
+  const [sidebarCollapsed, setSidebarCollapsed] = useState(() => localStorage.getItem('sidebarCollapsed') === '1');
+  const [mobileNavOpen, setMobileNavOpen] = useState(false);
+  const closeMobileNav = useCallback(() => setMobileNavOpen(false), []);
+  const toggleSidebar = () =>
+    setSidebarCollapsed((c) => {
+      localStorage.setItem('sidebarCollapsed', c ? '0' : '1');
+      return !c;
+    });
+  const showSidebar = !(!user && activeTab === 'home');
 
   // Pre-filled WhatsApp state when triggered from other views
   const [whatsappPhone, setWhatsappPhone] = useState('+918179308777');
@@ -46,11 +55,6 @@ export default function App() {
 
   // Signed-out visitors only see the home page; any other screen asks them to sign in first.
   const navigate = (tab: string) => {
-    // The Gate Register is a separate tool: open it in a new tab.
-    if (tab === 'gate-register') {
-      openGateRegister();
-      return;
-    }
     if (!user && tab !== 'home') {
       setShowLoginScreen(true);
       return;
@@ -86,19 +90,26 @@ export default function App() {
         onOpenAddPartner={() => navigate('csr-database')}
         onOpenLogin={() => setShowLoginScreen(true)}
         onLogout={handleLogout}
+        onOpenMenu={showSidebar ? () => setMobileNavOpen(true) : undefined}
       />
 
       {/* Main Workspace Layout */}
       <div className="flex-1 flex flex-col md:flex-row">
-        {/* Left Workspace Navigation Sidebar */}
-        <Sidebar
-          activeTab={activeTab}
-          setActiveTab={navigate}
-          user={user}
-        />
+        {/* Navigation: left on desktop (collapsible), right-hand drawer on mobile; hidden on the public home page */}
+        {showSidebar && (
+          <Sidebar
+            activeTab={activeTab}
+            setActiveTab={navigate}
+            user={user}
+            collapsed={sidebarCollapsed}
+            onToggleCollapsed={toggleSidebar}
+            mobileOpen={mobileNavOpen}
+            onCloseMobile={closeMobileNav}
+          />
+        )}
 
         {/* Viewport Workspace Canvas */}
-        <main className="flex-1 overflow-x-hidden">
+        <main className="flex-1 min-w-0 overflow-x-hidden">
           {/* Public Home Page - Only rendered when signed out */}
           {!user && activeTab === 'home' && (
             <HomePage
@@ -148,18 +159,15 @@ export default function App() {
               {/* Funder impact reports */}
               {activeTab === 'impact-reports' && <ImpactReports />}
 
+              {/* Donation screens (Search Donation, Donation Report, Birthdays, Merge Donor, Import) */}
+              {DONATION_VIEWS[activeTab] && <Donations key={activeTab} view={DONATION_VIEWS[activeTab]} />}
+
               {/* Donation Receipt Generator */}
               {activeTab === 'receipt-generator' && (
                 <DonationReceiptGenerator
                   onOpenWhatsAppOutreach={handleOpenWhatsAppForContact}
                 />
               )}
-
-              {/* Products & Revenue */}
-              {activeTab === 'products-revenue' && (
-                <ProductsAndRevenue />
-              )}
-
 
               {activeTab === 'whatsapp-suite' && (
                 <WhatsappIntegrationSuite

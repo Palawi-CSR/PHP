@@ -7,7 +7,7 @@ from fastapi import APIRouter, HTTPException, Query, status
 
 from app.api.deps import Database
 from app.models.receipts import ReceiptCreate, ReceiptUpdate
-from app.services import receipts
+from app.services import donations, receipts
 
 router = APIRouter(prefix="/receipts", tags=["receipts"])
 
@@ -28,9 +28,11 @@ async def receipt_summary(db: Database, fy: FY = None) -> dict:
 @router.post("", status_code=status.HTTP_201_CREATED)
 async def create_receipt(payload: ReceiptCreate, db: Database) -> dict:
     try:
-        return await receipts.create_receipt(db, payload)
+        created = await receipts.create_receipt(db, payload)
     except receipts.DuplicateReceiptNumber as exc:
         raise HTTPException(status.HTTP_409_CONFLICT, str(exc)) from None
+    donations.invalidate()  # new receipts count in the donation figures
+    return created
 
 
 @router.put("/{receipt_id}")
@@ -38,4 +40,5 @@ async def update_receipt(receipt_id: str, payload: ReceiptUpdate, db: Database) 
     receipt = await receipts.update_receipt(db, receipt_id, payload)
     if receipt is None:
         raise HTTPException(status.HTTP_404_NOT_FOUND, "Receipt not found")
+    donations.invalidate()
     return receipt
