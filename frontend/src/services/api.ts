@@ -25,11 +25,13 @@ export const api = {
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ email }),
     });
+    if (!res.ok) throw new Error(await errorDetail(res, 'The server could not complete the request'));
     return res.json();
   },
 
   async getMe() {
     const res = await fetch(API_BASE_URL + '/api/v1/auth/me');
+    if (!res.ok) throw new Error(await errorDetail(res, 'The server could not complete the request'));
     return res.json();
   },
 
@@ -123,6 +125,7 @@ export const api = {
     if (params?.focusArea) query.set('focusArea', params.focusArea);
 
     const res = await fetch(`${API_BASE_URL}/api/v1/csr-partners?${query.toString()}`);
+    if (!res.ok) throw new Error(await errorDetail(res, 'The server could not complete the request'));
     return (await res.json()) as CSRPartner[];
   },
 
@@ -132,6 +135,7 @@ export const api = {
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify(partner),
     });
+    if (!res.ok) throw new Error(await errorDetail(res, 'The server could not complete the request'));
     return (await res.json()) as CSRPartner;
   },
 
@@ -141,17 +145,20 @@ export const api = {
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify(updates),
     });
+    if (!res.ok) throw new Error(await errorDetail(res, 'The server could not complete the request'));
     return (await res.json()) as CSRPartner;
   },
 
   async deleteCsrPartner(id: string) {
     const res = await fetch(`${API_BASE_URL}/api/v1/csr-partners/${id}`, { method: 'DELETE' });
+    if (!res.ok) throw new Error(await errorDetail(res, 'The server could not complete the request'));
     return res.json();
   },
 
   // Donor Records
   async getDonors() {
     const res = await fetch(API_BASE_URL + '/api/v1/donors');
+    if (!res.ok) throw new Error(await errorDetail(res, 'The server could not complete the request'));
     return (await res.json()) as DonorRecord[];
   },
 
@@ -161,12 +168,14 @@ export const api = {
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify(donor),
     });
+    if (!res.ok) throw new Error(await errorDetail(res, 'The server could not complete the request'));
     return (await res.json()) as DonorRecord;
   },
 
   // Pipeline
   async getPipeline() {
     const res = await fetch(API_BASE_URL + '/api/v1/pipeline');
+    if (!res.ok) throw new Error(await errorDetail(res, 'The server could not complete the request'));
     return (await res.json()) as DonorPipelineItem[];
   },
 
@@ -176,6 +185,7 @@ export const api = {
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify(item),
     });
+    if (!res.ok) throw new Error(await errorDetail(res, 'The server could not complete the request'));
     return (await res.json()) as DonorPipelineItem;
   },
 
@@ -185,12 +195,14 @@ export const api = {
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify(updates),
     });
+    if (!res.ok) throw new Error(await errorDetail(res, 'The server could not complete the request'));
     return (await res.json()) as DonorPipelineItem;
   },
 
   // Interactions
   async getInteractions() {
     const res = await fetch(API_BASE_URL + '/api/v1/interactions');
+    if (!res.ok) throw new Error(await errorDetail(res, 'The server could not complete the request'));
     return (await res.json()) as InteractionHistory[];
   },
 
@@ -200,38 +212,45 @@ export const api = {
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify(interaction),
     });
+    if (!res.ok) throw new Error(await errorDetail(res, 'The server could not complete the request'));
     return (await res.json()) as InteractionHistory;
   },
 
   // Contributions & Inventory & Tasks
   async getContributions() {
     const res = await fetch(API_BASE_URL + '/api/v1/contributions');
+    if (!res.ok) throw new Error(await errorDetail(res, 'The server could not complete the request'));
     return (await res.json()) as Contribution[];
   },
 
   async getInventory() {
     const res = await fetch(API_BASE_URL + '/api/v1/inventory');
+    if (!res.ok) throw new Error(await errorDetail(res, 'The server could not complete the request'));
     return (await res.json()) as InventoryItem[];
   },
 
   async getTasks() {
     const res = await fetch(API_BASE_URL + '/api/v1/tasks');
+    if (!res.ok) throw new Error(await errorDetail(res, 'The server could not complete the request'));
     return (await res.json()) as OperationalTask[];
   },
 
   async toggleTask(id: string) {
     const res = await fetch(`${API_BASE_URL}/api/v1/tasks/${id}/toggle`, { method: 'PUT' });
+    if (!res.ok) throw new Error(await errorDetail(res, 'The server could not complete the request'));
     return (await res.json()) as OperationalTask;
   },
 
   // WhatsApp
   async getWhatsAppMessages() {
     const res = await fetch(API_BASE_URL + '/api/v1/whatsapp/messages');
+    if (!res.ok) throw new Error(await errorDetail(res, 'The server could not complete the request'));
     return (await res.json()) as WhatsAppMessage[];
   },
 
   async getWhatsAppTemplates() {
     const res = await fetch(API_BASE_URL + '/api/v1/whatsapp/templates');
+    if (!res.ok) throw new Error(await errorDetail(res, 'The server could not complete the request'));
     return (await res.json()) as WhatsAppTemplate[];
   },
 
@@ -241,6 +260,7 @@ export const api = {
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify(data),
     });
+    if (!res.ok) throw new Error(await errorDetail(res, 'The server could not complete the request'));
     return (await res.json()) as WhatsAppMessage;
   },
 
@@ -250,12 +270,14 @@ export const api = {
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify(data),
     });
+    if (!res.ok) throw new Error(await errorDetail(res, 'The server could not complete the request'));
     return res.json();
   },
 
   // Dashboard Metrics
   async getDashboardMetrics() {
     const res = await fetch(API_BASE_URL + '/api/v1/dashboard/metrics');
+    if (!res.ok) throw new Error(await errorDetail(res, 'The server could not complete the request'));
     return (await res.json()) as {
       totalCsrPartners: number;
       totalDonors: number;
@@ -279,6 +301,7 @@ export const api = {
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ collection, findQuery }),
     });
+    if (!res.ok) throw new Error(await errorDetail(res, 'The server could not complete the request'));
     return res.json();
   },
 
