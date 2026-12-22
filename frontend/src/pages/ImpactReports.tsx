@@ -95,7 +95,7 @@ export const ImpactReports: React.FC = () => {
                   setOpenStory(null);
                   setShowAllActivities(false);
                 }}
-                className={`w-full text-left p-3 rounded-xl border transition-colors ${
+                className={`w-full text-left p-3 border transition-colors ${
                   r.id === selectedId ? 'bg-white border-[#039583] shadow-xs' : 'bg-white/60 border-slate-200 hover:border-[#039583]/50'
                 }`}
               >
@@ -115,14 +115,14 @@ export const ImpactReports: React.FC = () => {
               <div className="flex flex-wrap gap-2 justify-end">
                 <button
                   onClick={copyOutputs}
-                  className="px-3 py-1.5 bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold rounded-lg flex items-center gap-1.5"
+                  className="px-3 py-1.5 bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold flex items-center gap-1.5"
                 >
                   {copied ? <Check className="w-3.5 h-3.5 text-emerald-600" /> : <Copy className="w-3.5 h-3.5" />}
                   {copied ? tr('Copied!', 'कॉपी झाले!') : tr('Copy outputs for a proposal', 'प्रस्तावासाठी परिणाम कॉपी करा')}
                 </button>
                 <button
                   onClick={() => printDocument(`${report.title} ${report.financialYear}`)}
-                  className="px-3 py-1.5 bg-[#039583] hover:bg-[#039583]/90 text-white font-bold rounded-lg flex items-center gap-1.5"
+                  className="px-3 py-1.5 bg-[#039583] hover:bg-[#039583]/90 text-white font-bold flex items-center gap-1.5"
                 >
                   <Printer className="w-3.5 h-3.5" />
                   {tr('Print / PDF', 'प्रिंट / PDF')}
@@ -130,7 +130,7 @@ export const ImpactReports: React.FC = () => {
               </div>
 
               {report.notes.length > 0 && (
-                <div className="p-3 bg-amber-50 border border-amber-200 rounded-xl text-amber-900 space-y-1">
+                <div className="p-3 bg-amber-50 border border-amber-200 text-amber-900 space-y-1">
                   <div className="font-bold flex items-center gap-1.5">
                     <AlertTriangle className="w-3.5 h-3.5" />
                     {tr('Check before reusing', 'वापरण्यापूर्वी तपासा')}
@@ -143,7 +143,7 @@ export const ImpactReports: React.FC = () => {
                 </div>
               )}
 
-              <div className="print-area bg-white border border-slate-200 rounded-2xl p-5 shadow-xs space-y-5">
+              <div className="print-area bg-white border border-slate-200 p-5 shadow-xs space-y-5">
                 <div>
                   <div className="text-[10px] font-bold text-[#039583] uppercase">
                     {report.funder} · {report.reportType} · {report.periodLabel}
@@ -154,11 +154,11 @@ export const ImpactReports: React.FC = () => {
                   </p>
                   <div className="flex flex-wrap gap-2 mt-2">
                     {report.amountDisbursed != null && (
-                      <span className="px-2.5 py-1 rounded-lg bg-[#023b77]/10 text-[#023b77] font-bold">
+                      <span className="px-2.5 py-1 bg-[#023b77]/10 text-[#023b77] font-bold">
                         {tr('Disbursed', 'वितरित')}: {inr(report.amountDisbursed)}
                       </span>
                     )}
-                    <span className="px-2.5 py-1 rounded-lg bg-[#039583]/10 text-[#039583] font-bold">
+                    <span className="px-2.5 py-1 bg-[#039583]/10 text-[#039583] font-bold">
                       {report.childrenSupported} {tr('children supported', 'मुलांना मदत')}
                     </span>
                   </div>
@@ -179,7 +179,7 @@ export const ImpactReports: React.FC = () => {
                   <h3 className="font-bold text-slate-900 mb-2">{tr('Key Outputs', 'प्रमुख परिणाम')}</h3>
                   <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-2">
                     {report.outputs.map((o, i) => (
-                      <div key={i} className="p-3 rounded-xl border border-slate-100 bg-slate-50">
+                      <div key={i} className="p-3 border border-slate-100 bg-slate-50">
                         {o.value && <div className="text-lg font-extrabold text-[#023b77] font-mono">{o.value}</div>}
                         <div className="text-slate-700">{o.label}</div>
                       </div>
@@ -219,7 +219,7 @@ export const ImpactReports: React.FC = () => {
                   <h3 className="font-bold text-slate-900 mb-1.5">{tr('Beneficiary Stories', 'लाभार्थी कथा')}</h3>
                   <div className="space-y-1.5">
                     {report.stories.map((s, i) => (
-                      <div key={i} className="border border-slate-100 rounded-xl">
+                      <div key={i} className="border border-slate-100">
                         <button
                           onClick={() => setOpenStory(openStory === i ? null : i)}
                           className="w-full p-3 flex items-center justify-between text-left font-bold"
@@ -247,7 +247,7 @@ export const ImpactReports: React.FC = () => {
               </div>
 
               {sources.length > 0 && (
-                <div className="bg-white border border-slate-200 rounded-2xl p-4 shadow-xs">
+                <div className="bg-white border border-slate-200 p-4 shadow-xs">
                   <h3 className="font-bold text-slate-900 mb-2">{tr('Original documents', 'मूळ दस्तऐवज')}</h3>
                   <div className="flex flex-wrap gap-2">
                     {sources
@@ -256,7 +256,7 @@ export const ImpactReports: React.FC = () => {
                         <button
                           key={d.id}
                           onClick={() => downloadSource(d)}
-                          className="px-3 py-1.5 bg-slate-100 hover:bg-slate-200 rounded-lg font-semibold flex items-center gap-1.5"
+                          className="px-3 py-1.5 bg-slate-100 hover:bg-slate-200 font-semibold flex items-center gap-1.5"
                         >
                           {downloading === d.id ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : <Download className="w-3.5 h-3.5" />}
                           {d.fileName}

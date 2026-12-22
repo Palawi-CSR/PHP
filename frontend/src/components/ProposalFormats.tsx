@@ -369,7 +369,7 @@ export const ProposalFormats: React.FC = () => {
   };
 
   const inputCls =
-    'w-full bg-slate-50 border border-slate-200 rounded-lg p-2.5 text-slate-800 font-medium focus:outline-none focus:border-[#039583]';
+    'w-full bg-slate-50 border border-slate-200 p-2.5 text-slate-800 font-medium focus:outline-none focus:border-[#039583]';
   const labelCls = 'block text-slate-700 font-bold mb-1';
 
   /* ----------------------------- Recipient block ----------------------------- */
@@ -1359,7 +1359,7 @@ export const ProposalFormats: React.FC = () => {
   return (
     <div className="grid grid-cols-1 xl:grid-cols-12 gap-6">
       {/* Form */}
-      <div className="xl:col-span-4 bg-white border border-slate-200 rounded-2xl p-5 shadow-xs space-y-3.5 text-xs h-fit">
+      <div className="xl:col-span-4 bg-white border border-slate-200 p-5 shadow-xs space-y-3.5 text-xs h-fit">
         <div>
           <label className={labelCls}>{tr('Document Format', 'दस्तऐवजाचा नमुना')}</label>
           <select value={formatId} onChange={(e) => selectFormat(e.target.value as FormatId)} className={inputCls}>
@@ -1510,13 +1510,13 @@ export const ProposalFormats: React.FC = () => {
               </button>
             </div>
             {items.map((it, i) => (
-              <div key={i} className="p-2.5 bg-slate-50 border border-slate-200 rounded-lg space-y-1.5">
+              <div key={i} className="p-2.5 bg-slate-50 border border-slate-200 space-y-1.5">
                 <div className="flex gap-1.5">
                   <input
                     value={it.particulars}
                     onChange={(e) => updateItem(i, { particulars: e.target.value })}
                     placeholder={fmt.itemLabels!.particulars}
-                    className="flex-1 bg-white border border-slate-200 rounded-md p-1.5 focus:outline-none focus:border-[#039583]"
+                    className="flex-1 bg-white border border-slate-200 p-1.5 focus:outline-none focus:border-[#039583]"
                   />
                   <button
                     type="button"
@@ -1533,7 +1533,7 @@ export const ProposalFormats: React.FC = () => {
                     value={it.details}
                     onChange={(e) => updateItem(i, { details: e.target.value })}
                     placeholder={fmt.itemLabels!.details}
-                    className="w-full bg-white border border-slate-200 rounded-md p-1.5 focus:outline-none focus:border-[#039583]"
+                    className="w-full bg-white border border-slate-200 p-1.5 focus:outline-none focus:border-[#039583]"
                   />
                 )}
                 {(fmt.itemLabels!.qty !== undefined || fmt.itemLabels!.amount !== undefined) && (
@@ -1543,7 +1543,7 @@ export const ProposalFormats: React.FC = () => {
                         value={it.qty}
                         onChange={(e) => updateItem(i, { qty: e.target.value })}
                         placeholder={fmt.itemLabels!.qty}
-                        className="flex-1 bg-white border border-slate-200 rounded-md p-1.5 focus:outline-none focus:border-[#039583]"
+                        className="flex-1 bg-white border border-slate-200 p-1.5 focus:outline-none focus:border-[#039583]"
                       />
                     )}
                     {fmt.itemLabels!.amount !== undefined && (
@@ -1551,7 +1551,7 @@ export const ProposalFormats: React.FC = () => {
                         value={it.amount}
                         onChange={(e) => updateItem(i, { amount: e.target.value })}
                         placeholder={fmt.itemLabels!.amount}
-                        className="flex-1 bg-white border border-slate-200 rounded-md p-1.5 font-mono focus:outline-none focus:border-[#039583]"
+                        className="flex-1 bg-white border border-slate-200 p-1.5 font-mono focus:outline-none focus:border-[#039583]"
                       />
                     )}
                   </div>
@@ -1587,20 +1587,20 @@ export const ProposalFormats: React.FC = () => {
       </div>
 
       {/* Preview */}
-      <div className="xl:col-span-8 bg-white border border-slate-200 rounded-2xl p-5 shadow-xs space-y-4">
+      <div className="xl:col-span-8 bg-white border border-slate-200 p-5 shadow-xs space-y-4">
         <div className="flex items-center justify-between border-b border-slate-100 pb-3 gap-2 text-xs">
           <span className="font-bold text-slate-900">{language === 'mr' ? fmt.mr : fmt.en}</span>
           <div className="flex items-center gap-2">
             <button
               onClick={handleCopy}
-              className="px-3 py-1.5 bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold rounded-lg flex items-center gap-1.5 transition-colors"
+              className="px-3 py-1.5 bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold flex items-center gap-1.5 transition-colors"
             >
               {copied ? <Check className="w-3.5 h-3.5 text-emerald-600" /> : <Copy className="w-3.5 h-3.5" />}
               <span>{copied ? tr('Copied!', 'कॉपी झाले!') : tr('Copy Text', 'मजकूर कॉपी करा')}</span>
             </button>
             <button
               onClick={() => printDocument(fileName)}
-              className="px-3 py-1.5 bg-[#039583] hover:bg-[#039583]/90 text-white font-bold rounded-lg flex items-center gap-1.5 transition-colors"
+              className="px-3 py-1.5 bg-[#039583] hover:bg-[#039583]/90 text-white font-bold flex items-center gap-1.5 transition-colors"
             >
               <Printer className="w-3.5 h-3.5" />
               <span>{tr('Print / PDF', 'प्रिंट / PDF')}</span>
@@ -1608,7 +1608,7 @@ export const ProposalFormats: React.FC = () => {
           </div>
         </div>
 
-        <div className="overflow-x-auto bg-slate-100 p-4 rounded-xl">
+        <div className="overflow-x-auto bg-slate-100 p-4">
           <div id="palawi-format-doc" className="letter-sheet print-area">
             <OrgLetterhead />
             {renderDocument()}

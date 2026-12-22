@@ -121,7 +121,7 @@ export const CentralisedDonorRecords: React.FC<CentralisedDonorRecordsProps> = (
 
         <button
           onClick={() => setShowAddModal(true)}
-          className="inline-flex items-center gap-2 px-4 py-2.5 text-xs font-bold text-white bg-gradient-to-r from-[#023b77] to-[#039583] hover:opacity-95 rounded-xl transition-all shrink-0 shadow-xs"
+          className="inline-flex items-center gap-2 px-4 py-2.5 text-xs font-bold text-white bg-gradient-to-r from-[#023b77] to-[#039583] hover:opacity-95 transition-all shrink-0 shadow-xs"
         >
           <Plus className="w-4 h-4" />
           <span>{tr('Register Donor Record', 'दाता नोंद करा')}</span>
@@ -139,7 +139,7 @@ export const CentralisedDonorRecords: React.FC<CentralisedDonorRecordsProps> = (
               placeholder={tr('Search donor name, TAN/PAN ID, contact...', 'दात्याचे नाव, TAN/PAN क्रमांक, संपर्क शोधा...')}
               value={search}
               onChange={(e) => setSearch(e.target.value)}
-              className="w-full bg-white border border-slate-200 rounded-xl pl-9 pr-4 py-2 text-xs text-slate-800 placeholder-slate-400 focus:outline-none focus:border-[#039583] shadow-2xs"
+              className="w-full bg-white border border-slate-200 pl-9 pr-4 py-2 text-xs text-slate-800 placeholder-slate-400 focus:outline-none focus:border-[#039583] shadow-2xs"
             />
           </div>
 
@@ -151,7 +151,7 @@ export const CentralisedDonorRecords: React.FC<CentralisedDonorRecordsProps> = (
                 <div
                   key={donor.id}
                   onClick={() => setSelectedDonor(donor)}
-                  className={`p-4 rounded-2xl border transition-all cursor-pointer space-y-2.5 ${
+                  className={`p-4 border transition-all cursor-pointer space-y-2.5 ${
                     isSelected
                       ? 'bg-white border-[#039583] shadow-sm ring-2 ring-[#039583]/20'
                       : 'bg-white border-slate-200 hover:border-slate-300 shadow-2xs'
@@ -168,7 +168,7 @@ export const CentralisedDonorRecords: React.FC<CentralisedDonorRecordsProps> = (
                     </div>
 
                     <span
-                      className={`text-[10px] font-bold px-2 py-0.5 rounded ${
+                      className={`text-[10px] font-bold px-2 py-0.5 ${
                         (donor.complianceStatus ?? '').includes('Verified')
                           ? 'bg-[#039583]/15 text-[#039583] border border-[#039583]/30'
                           : 'bg-blue-100 text-blue-800 border border-blue-200'
@@ -193,7 +193,7 @@ export const CentralisedDonorRecords: React.FC<CentralisedDonorRecordsProps> = (
         {/* Right Details File (7 cols) */}
         <div className="lg:col-span-7">
           {selectedDonor ? (
-            <div className="p-6 rounded-2xl bg-white border border-slate-200 shadow-xs space-y-6">
+            <div className="p-6 bg-white border border-slate-200 shadow-xs space-y-6">
               {/* Header Profile */}
               <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-4 border-b border-slate-100 pb-5">
                 <div className="space-y-1">
@@ -213,7 +213,7 @@ export const CentralisedDonorRecords: React.FC<CentralisedDonorRecordsProps> = (
                       contactOf(selectedDonor).name
                     )
                   }
-                  className="flex items-center gap-1.5 px-3.5 py-2 text-xs font-bold text-white bg-gradient-to-r from-[#023b77] to-[#039583] hover:opacity-90 rounded-xl transition-all shrink-0 shadow-xs"
+                  className="flex items-center gap-1.5 px-3.5 py-2 text-xs font-bold text-white bg-gradient-to-r from-[#023b77] to-[#039583] hover:opacity-90 transition-all shrink-0 shadow-xs"
                 >
                   <MessageSquare className="w-3.5 h-3.5" />
                   <span>{tr('WhatsApp Representative', 'प्रतिनिधीला व्हॉट्सॲप करा')}</span>
@@ -222,7 +222,7 @@ export const CentralisedDonorRecords: React.FC<CentralisedDonorRecordsProps> = (
 
               {/* Primary Contact & Relationship Health */}
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs">
-                <div className="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-2">
+                <div className="p-4 bg-slate-50 border border-slate-200 space-y-2">
                   <span className="text-[10px] text-slate-400 font-bold uppercase tracking-wider">
                     {tr('Primary Liaison', 'मुख्य संपर्क व्यक्ती')}
                   </span>
@@ -243,13 +243,13 @@ export const CentralisedDonorRecords: React.FC<CentralisedDonorRecordsProps> = (
                   </div>
                 </div>
 
-                <div className="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-2">
+                <div className="p-4 bg-slate-50 border border-slate-200 space-y-2">
                   <span className="text-[10px] text-slate-400 font-bold uppercase tracking-wider">
                     {tr('Relationship & Focus', 'संबंध व प्राधान्य')}
                   </span>
                   <div className="flex items-center gap-2">
                     <span className="text-slate-600">{tr('Health:', 'संबंधांची स्थिती:')}</span>
-                    <span className="px-2 py-0.5 rounded text-[11px] font-bold bg-[#039583]/15 text-[#039583] border border-[#039583]/30">
+                    <span className="px-2 py-0.5 text-[11px] font-bold bg-[#039583]/15 text-[#039583] border border-[#039583]/30">
                       {tv(selectedDonor.relationshipHealth ?? 'Good')}
                     </span>
                   </div>
@@ -258,7 +258,7 @@ export const CentralisedDonorRecords: React.FC<CentralisedDonorRecordsProps> = (
                     <span className="text-slate-600">{tr('Supported Programs:', 'सहाय्य केलेले उपक्रम:')}</span>
                     <div className="flex flex-wrap gap-1 pt-1">
                       {(selectedDonor.preferredProjects ?? []).map((proj) => (
-                        <span key={proj} className="bg-white border border-slate-200 text-[#023b77] text-[10px] font-bold px-2 py-0.5 rounded">
+                        <span key={proj} className="bg-white border border-slate-200 text-[#023b77] text-[10px] font-bold px-2 py-0.5">
                           {proj}
                         </span>
                       ))}
@@ -277,7 +277,7 @@ export const CentralisedDonorRecords: React.FC<CentralisedDonorRecordsProps> = (
                 </h3>
 
                 {selectedDonorContributions.length === 0 ? (
-                  <div className="p-6 text-center bg-slate-50 border border-slate-200 rounded-xl text-xs text-slate-500 font-medium">
+                  <div className="p-6 text-center bg-slate-50 border border-slate-200 text-xs text-slate-500 font-medium">
                     {tr('No historical receipts recorded for this donor yet.', 'या दात्याच्या पावत्या अद्याप नोंदवलेल्या नाहीत.')}
                   </div>
                 ) : (
@@ -285,14 +285,14 @@ export const CentralisedDonorRecords: React.FC<CentralisedDonorRecordsProps> = (
                     {selectedDonorContributions.map((cnt) => (
                       <div
                         key={cnt.id}
-                        className="p-3.5 rounded-xl bg-slate-50 border border-slate-200 flex items-center justify-between gap-4 text-xs"
+                        className="p-3.5 bg-slate-50 border border-slate-200 flex items-center justify-between gap-4 text-xs"
                       >
                         <div className="space-y-1">
                           <div className="flex items-center gap-2">
                             <span className="font-mono font-bold text-slate-900">
                               {cnt.receiptNumber ?? (cnt as any).receiptNo}
                             </span>
-                            <span className="text-[10px] font-bold text-[#039583] bg-[#039583]/15 px-2 py-0.5 rounded">
+                            <span className="text-[10px] font-bold text-[#039583] bg-[#039583]/15 px-2 py-0.5">
                               {tv(cnt.status ?? 'Received')}
                             </span>
                           </div>
@@ -320,7 +320,7 @@ export const CentralisedDonorRecords: React.FC<CentralisedDonorRecordsProps> = (
               </div>
             </div>
           ) : (
-            <div className="p-12 text-center bg-white border border-slate-200 rounded-2xl text-slate-500 text-xs">
+            <div className="p-12 text-center bg-white border border-slate-200 text-slate-500 text-xs">
               {tr('Select a donor record from the left directory.', 'डावीकडील सूचीतून दात्याची नोंद निवडा.')}
             </div>
           )}
@@ -330,7 +330,7 @@ export const CentralisedDonorRecords: React.FC<CentralisedDonorRecordsProps> = (
       {/* Add Donor Modal */}
       {showAddModal && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-xs">
-          <div className="bg-white border border-slate-200 rounded-2xl w-full max-w-xl p-6 space-y-4 shadow-xl text-slate-900 max-h-[90vh] overflow-y-auto">
+          <div className="bg-white border border-slate-200 w-full max-w-xl p-6 space-y-4 shadow-xl text-slate-900 max-h-[90vh] overflow-y-auto">
             <h2 className="text-base font-bold text-slate-900">{tr('Register Verified Donor Record', 'प्रमाणित दात्याची नोंद करा')}</h2>
 
             <form onSubmit={handleSaveDonor} className="space-y-3 text-xs">
@@ -343,7 +343,7 @@ export const CentralisedDonorRecords: React.FC<CentralisedDonorRecordsProps> = (
                     value={name}
                     onChange={(e) => setName(e.target.value)}
                     placeholder={tr('e.g. Sweri Educational Trust', 'उदा. स्वेरी शैक्षणिक ट्रस्ट')}
-                    className="w-full bg-slate-50 border border-slate-300 rounded-lg px-3 py-2 text-slate-900 focus:outline-none"
+                    className="w-full bg-slate-50 border border-slate-300 px-3 py-2 text-slate-900 focus:outline-none"
                   />
                 </div>
 
@@ -352,7 +352,7 @@ export const CentralisedDonorRecords: React.FC<CentralisedDonorRecordsProps> = (
                   <select
                     value={type}
                     onChange={(e) => setType(e.target.value)}
-                    className="w-full bg-slate-50 border border-slate-300 rounded-lg px-3 py-2 text-slate-900 focus:outline-none"
+                    className="w-full bg-slate-50 border border-slate-300 px-3 py-2 text-slate-900 focus:outline-none"
                   >
                     <option value="Corporate CSR">{tv('Corporate CSR')}</option>
                     <option value="Private Foundation">{tv('Private Foundation')}</option>
@@ -369,7 +369,7 @@ export const CentralisedDonorRecords: React.FC<CentralisedDonorRecordsProps> = (
                     value={taxId}
                     onChange={(e) => setTaxId(e.target.value)}
                     placeholder={tr('e.g. BOI-PAN-413304', 'उदा. BOI-PAN-413304')}
-                    className="w-full bg-slate-50 border border-slate-300 rounded-lg px-3 py-2 text-slate-900 font-mono focus:outline-none"
+                    className="w-full bg-slate-50 border border-slate-300 px-3 py-2 text-slate-900 font-mono focus:outline-none"
                   />
                 </div>
 
@@ -378,7 +378,7 @@ export const CentralisedDonorRecords: React.FC<CentralisedDonorRecordsProps> = (
                   <select
                     value={complianceStatus}
                     onChange={(e) => setComplianceStatus(e.target.value)}
-                    className="w-full bg-slate-50 border border-slate-300 rounded-lg px-3 py-2 text-slate-900 focus:outline-none"
+                    className="w-full bg-slate-50 border border-slate-300 px-3 py-2 text-slate-900 focus:outline-none"
                   >
                     <option value="Verified (12A/80G)">{tv('Verified (12A/80G)')}</option>
                     <option value="FCRA Approved">{tv('FCRA Approved')}</option>
@@ -395,7 +395,7 @@ export const CentralisedDonorRecords: React.FC<CentralisedDonorRecordsProps> = (
                     required
                     value={contactName}
                     onChange={(e) => setContactName(e.target.value)}
-                    className="w-full bg-slate-50 border border-slate-300 rounded-lg px-3 py-2 text-slate-900 focus:outline-none"
+                    className="w-full bg-slate-50 border border-slate-300 px-3 py-2 text-slate-900 focus:outline-none"
                   />
                 </div>
 
@@ -406,7 +406,7 @@ export const CentralisedDonorRecords: React.FC<CentralisedDonorRecordsProps> = (
                     required
                     value={designation}
                     onChange={(e) => setDesignation(e.target.value)}
-                    className="w-full bg-slate-50 border border-slate-300 rounded-lg px-3 py-2 text-slate-900 focus:outline-none"
+                    className="w-full bg-slate-50 border border-slate-300 px-3 py-2 text-slate-900 focus:outline-none"
                   />
                 </div>
 
@@ -417,7 +417,7 @@ export const CentralisedDonorRecords: React.FC<CentralisedDonorRecordsProps> = (
                     required
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
-                    className="w-full bg-slate-50 border border-slate-300 rounded-lg px-3 py-2 text-slate-900 focus:outline-none"
+                    className="w-full bg-slate-50 border border-slate-300 px-3 py-2 text-slate-900 focus:outline-none"
                   />
                 </div>
 
@@ -429,7 +429,7 @@ export const CentralisedDonorRecords: React.FC<CentralisedDonorRecordsProps> = (
                     value={phone}
                     onChange={(e) => setPhone(e.target.value)}
                     placeholder="+919763674147"
-                    className="w-full bg-slate-50 border border-slate-300 rounded-lg px-3 py-2 text-slate-900 font-mono focus:outline-none"
+                    className="w-full bg-slate-50 border border-slate-300 px-3 py-2 text-slate-900 font-mono focus:outline-none"
                   />
                 </div>
               </div>
@@ -444,7 +444,7 @@ export const CentralisedDonorRecords: React.FC<CentralisedDonorRecordsProps> = (
                 </button>
                 <button
                   type="submit"
-                  className="px-4 py-2 bg-gradient-to-r from-[#023b77] to-[#039583] text-white font-bold rounded-lg shadow-xs"
+                  className="px-4 py-2 bg-gradient-to-r from-[#023b77] to-[#039583] text-white font-bold shadow-xs"
                 >
                   {tr('Register Donor Record', 'दाता नोंद करा')}
                 </button>

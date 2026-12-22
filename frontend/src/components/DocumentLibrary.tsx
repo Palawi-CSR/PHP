@@ -126,7 +126,7 @@ export const DocumentLibrary: React.FC<DocumentLibraryProps> = ({ sections, excl
   }
   if (error) {
     return (
-      <div className="p-4 bg-rose-50 border border-rose-200 rounded-xl text-xs text-rose-800 flex items-center gap-2">
+      <div className="p-4 bg-rose-50 border border-rose-200 text-xs text-rose-800 flex items-center gap-2">
         <AlertTriangle className="w-4 h-4 shrink-0" />
         {error}
       </div>
@@ -136,14 +136,14 @@ export const DocumentLibrary: React.FC<DocumentLibraryProps> = ({ sections, excl
   return (
     <div className="space-y-4 text-xs">
       {/* Search & category filter */}
-      <div className="bg-white border border-slate-200 rounded-2xl p-4 shadow-xs space-y-3">
+      <div className="bg-white border border-slate-200 p-4 shadow-xs space-y-3">
         <div className="relative">
           <Search className="w-4 h-4 text-slate-400 absolute left-3 top-2.5" />
           <input
             value={search}
             onChange={(e) => setSearch(e.target.value)}
             placeholder={tr('Search by name, company, number or period…', 'नाव, कंपनी, क्रमांक किंवा कालावधीने शोधा…')}
-            className="w-full bg-slate-50 border border-slate-200 rounded-lg pl-9 pr-3 py-2 text-slate-800 focus:outline-none focus:border-[#039583]"
+            className="w-full bg-slate-50 border border-slate-200 pl-9 pr-3 py-2 text-slate-800 focus:outline-none focus:border-[#039583]"
           />
         </div>
         <div className="flex flex-wrap gap-1.5">
@@ -151,7 +151,7 @@ export const DocumentLibrary: React.FC<DocumentLibraryProps> = ({ sections, excl
             <button
               key={c}
               onClick={() => setCategory(c)}
-              className={`px-2.5 py-1 rounded-full border font-semibold transition-colors ${
+              className={`px-2.5 py-1 border font-semibold transition-colors ${
                 category === c ? 'bg-[#039583] border-[#039583] text-white' : 'bg-white border-slate-200 text-slate-600 hover:border-[#039583]'
               }`}
             >
@@ -162,7 +162,7 @@ export const DocumentLibrary: React.FC<DocumentLibraryProps> = ({ sections, excl
       </div>
 
       {docs.length === 0 && (
-        <div className="p-6 bg-amber-50 border border-amber-200 rounded-xl text-amber-900">
+        <div className="p-6 bg-amber-50 border border-amber-200 text-amber-900">
           {tr(
             'No documents imported yet. Run backend/scripts/import_documents.py to add them.',
             'अजून दस्तऐवज आयात केलेले नाहीत. ते जोडण्यासाठी backend/scripts/import_documents.py चालवा.',
@@ -175,7 +175,7 @@ export const DocumentLibrary: React.FC<DocumentLibraryProps> = ({ sections, excl
         if (inSection.length === 0) return null;
         const cats = Array.from(new Set(inSection.map((d) => d.category)));
         return (
-          <div key={section} className="bg-white border border-slate-200 rounded-2xl p-5 shadow-xs space-y-4">
+          <div key={section} className="bg-white border border-slate-200 p-5 shadow-xs space-y-4">
             <div>
               <h2 className="text-sm font-bold text-slate-900">{language === 'mr' ? sectionTitle.mr : sectionTitle.en}</h2>
               {note && <p className="text-[11px] text-slate-500 mt-0.5">{language === 'mr' ? note.mr : note.en}</p>}
@@ -183,7 +183,7 @@ export const DocumentLibrary: React.FC<DocumentLibraryProps> = ({ sections, excl
             {cats.map((cat) => (
               <div key={cat} className="space-y-1.5">
                 <h3 className="text-[11px] font-bold text-[#023b77] uppercase tracking-wide">{label(cat)}</h3>
-                <div className="divide-y divide-slate-100 border border-slate-100 rounded-xl">
+                <div className="divide-y divide-slate-100 border border-slate-100">
                   {inSection
                     .filter((d) => d.category === cat)
                     .map((d) => {
@@ -198,7 +198,7 @@ export const DocumentLibrary: React.FC<DocumentLibraryProps> = ({ sections, excl
                         <div key={d.id} className="p-3 space-y-2">
                         <div className="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-3">
                           <div className="flex items-start gap-2.5 flex-1 min-w-0">
-                            <div className="p-1.5 bg-slate-50 rounded-lg border border-slate-100 shrink-0">
+                            <div className="p-1.5 bg-slate-50 border border-slate-100 shrink-0">
                               <FormatIcon format={d.format} />
                             </div>
                             <div className="min-w-0">
@@ -219,7 +219,7 @@ export const DocumentLibrary: React.FC<DocumentLibraryProps> = ({ sections, excl
                           </div>
                           <div className="flex items-center gap-1.5 shrink-0">
                             {busy ? (
-                              <span className="px-3 py-1.5 bg-slate-100 text-slate-600 font-bold rounded-lg flex items-center gap-1.5">
+                              <span className="px-3 py-1.5 bg-slate-100 text-slate-600 font-bold flex items-center gap-1.5">
                                 <Loader2 className="w-3.5 h-3.5 animate-spin" />
                                 {Math.round((progress[d.id] ?? 0) * 100)}%
                               </span>
@@ -228,7 +228,7 @@ export const DocumentLibrary: React.FC<DocumentLibraryProps> = ({ sections, excl
                                 {d.entryCount > 0 && (
                                   <button
                                     onClick={() => setOpenEntries(openEntries === d.id ? null : d.id)}
-                                    className="px-3 py-1.5 bg-emerald-50 hover:bg-emerald-100 text-emerald-800 border border-emerald-200 font-bold rounded-lg flex items-center gap-1.5"
+                                    className="px-3 py-1.5 bg-emerald-50 hover:bg-emerald-100 text-emerald-800 border border-emerald-200 font-bold flex items-center gap-1.5"
                                   >
                                     <Table2 className="w-3.5 h-3.5" />
                                     {openEntries === d.id
@@ -239,7 +239,7 @@ export const DocumentLibrary: React.FC<DocumentLibraryProps> = ({ sections, excl
                                 {d.hasFile && d.format === 'PDF' && (
                                   <button
                                     onClick={() => openOrDownload(d, 'open')}
-                                    className="px-3 py-1.5 bg-[#039583] hover:bg-[#039583]/90 text-white font-bold rounded-lg flex items-center gap-1.5"
+                                    className="px-3 py-1.5 bg-[#039583] hover:bg-[#039583]/90 text-white font-bold flex items-center gap-1.5"
                                   >
                                     <ExternalLink className="w-3.5 h-3.5" />
                                     {tr('Open', 'उघडा')}
@@ -248,7 +248,7 @@ export const DocumentLibrary: React.FC<DocumentLibraryProps> = ({ sections, excl
                                 {d.hasFile && (
                                   <button
                                     onClick={() => openOrDownload(d, 'download')}
-                                    className="px-3 py-1.5 bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold rounded-lg flex items-center gap-1.5"
+                                    className="px-3 py-1.5 bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold flex items-center gap-1.5"
                                   >
                                     <Download className="w-3.5 h-3.5" />
                                     {tr('Download', 'डाउनलोड')}

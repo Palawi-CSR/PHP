@@ -125,10 +125,10 @@ export const DashboardOverview: React.FC<DashboardOverviewProps> = ({
       {/* KPI Stat Cards Grid */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
         {/* Card 1: Total CSR Funds Raised */}
-        <div className="p-4 sm:p-5 rounded-2xl bg-white border border-slate-200 shadow-xs flex flex-col justify-between space-y-3">
+        <div className="p-4 sm:p-5 bg-white border border-slate-200 shadow-xs flex flex-col justify-between space-y-3">
           <div className="flex items-center justify-between text-slate-500">
             <span className="text-xs font-bold uppercase tracking-wider">{t('dash.csrGrantsReceived')}</span>
-            <div className="p-2 rounded-xl bg-[#023b77]/10 text-[#023b77]">
+            <div className="p-2 bg-[#023b77]/10 text-[#023b77]">
               <IndianRupee className="w-4 h-4" />
             </div>
           </div>
@@ -144,10 +144,10 @@ export const DashboardOverview: React.FC<DashboardOverviewProps> = ({
         </div>
 
         {/* Card 2: Active Pipeline Value */}
-        <div className="p-4 sm:p-5 rounded-2xl bg-white border border-slate-200 shadow-xs flex flex-col justify-between space-y-3">
+        <div className="p-4 sm:p-5 bg-white border border-slate-200 shadow-xs flex flex-col justify-between space-y-3">
           <div className="flex items-center justify-between text-slate-500">
             <span className="text-xs font-bold uppercase tracking-wider">{t('dash.activePipeline')}</span>
-            <div className="p-2 rounded-xl bg-[#039583]/15 text-[#039583]">
+            <div className="p-2 bg-[#039583]/15 text-[#039583]">
               <TrendingUp className="w-4 h-4" />
             </div>
           </div>
@@ -162,10 +162,10 @@ export const DashboardOverview: React.FC<DashboardOverviewProps> = ({
         </div>
 
         {/* Card 3: CSR Partner Opportunities */}
-        <div className="p-4 sm:p-5 rounded-2xl bg-white border border-slate-200 shadow-xs flex flex-col justify-between space-y-3">
+        <div className="p-4 sm:p-5 bg-white border border-slate-200 shadow-xs flex flex-col justify-between space-y-3">
           <div className="flex items-center justify-between text-slate-500">
             <span className="text-xs font-bold uppercase tracking-wider">{t('dash.prospectivePartners')}</span>
-            <div className="p-2 rounded-xl bg-slate-100 text-slate-700">
+            <div className="p-2 bg-slate-100 text-slate-700">
               <Building className="w-4 h-4" />
             </div>
           </div>
@@ -180,10 +180,10 @@ export const DashboardOverview: React.FC<DashboardOverviewProps> = ({
         </div>
 
         {/* Card 4: WhatsApp Engagement Rate */}
-        <div className="p-4 sm:p-5 rounded-2xl bg-white border border-slate-200 shadow-xs flex flex-col justify-between space-y-3">
+        <div className="p-4 sm:p-5 bg-white border border-slate-200 shadow-xs flex flex-col justify-between space-y-3">
           <div className="flex items-center justify-between text-slate-500">
             <span className="text-xs font-bold uppercase tracking-wider">{t('dash.whatsappDelivery')}</span>
-            <div className="p-2 rounded-xl bg-[#039583]/15 text-[#039583]">
+            <div className="p-2 bg-[#039583]/15 text-[#039583]">
               <MessageSquare className="w-4 h-4" />
             </div>
           </div>
@@ -202,7 +202,7 @@ export const DashboardOverview: React.FC<DashboardOverviewProps> = ({
       {/* Visual Charts Row */}
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-4 sm:gap-6">
         {/* Chart 1: Monthly CSR Funding Received vs Target & Required Funds Line */}
-        <div className="lg:col-span-2 p-4 sm:p-5 rounded-2xl bg-white border border-slate-200 shadow-xs space-y-4">
+        <div className="lg:col-span-2 p-4 sm:p-5 bg-white border border-slate-200 shadow-xs space-y-4">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
             <div>
               <h2 className="text-sm font-bold text-slate-900">
@@ -238,7 +238,7 @@ export const DashboardOverview: React.FC<DashboardOverviewProps> = ({
                 <XAxis dataKey="month" stroke="#94a3b8" fontSize={isMobile ? 10 : 11} tickLine={false} interval={0} padding={{ left: 10, right: 10 }} tickFormatter={(m) => tv(m)} />
                 <YAxis stroke="#94a3b8" fontSize={isMobile ? 10 : 11} tickLine={false} width={isMobile ? 48 : 64} tickFormatter={shortRupees} />
                 <Tooltip 
-                  contentStyle={{ backgroundColor: '#ffffff', borderColor: '#e2e8f0', borderRadius: '12px', fontSize: '12px', color: '#0f172a' }}
+                  contentStyle={{ backgroundColor: '#ffffff', borderColor: '#e2e8f0', fontSize: '12px', color: '#0f172a' }}
                   formatter={(val: any, name: any) => [
                     `₹${val.toLocaleString('en-IN')}`, 
                     name === 'received' 
@@ -270,7 +270,7 @@ export const DashboardOverview: React.FC<DashboardOverviewProps> = ({
         </div>
 
         {/* Chart 2: Pipeline Stage Distribution */}
-        <div className="p-4 sm:p-5 rounded-2xl bg-white border border-slate-200 shadow-xs space-y-4">
+        <div className="p-4 sm:p-5 bg-white border border-slate-200 shadow-xs space-y-4">
           <div>
             <h2 className="text-sm font-bold text-slate-900">
               {t('chart.pipelineStageTitle')}
@@ -284,11 +284,11 @@ export const DashboardOverview: React.FC<DashboardOverviewProps> = ({
                 <XAxis type="number" stroke="#94a3b8" fontSize={10} tickFormatter={shortRupees} />
                 <YAxis type="category" dataKey="stage" stroke="#475569" fontSize={isMobile ? 10 : 11} tickLine={false} width={isMobile ? 84 : 110} tickFormatter={(s) => tv(s)} />
                 <Tooltip 
-                  contentStyle={{ backgroundColor: '#ffffff', borderColor: '#e2e8f0', borderRadius: '12px', fontSize: '12px', color: '#0f172a' }}
+                  contentStyle={{ backgroundColor: '#ffffff', borderColor: '#e2e8f0', fontSize: '12px', color: '#0f172a' }}
                   formatter={(val: any) => [`₹${val.toLocaleString('en-IN')}`, tr('Pipeline Value', 'पाइपलाइन मूल्य')]}
                   labelFormatter={(s: any) => tv(s)}
                 />
-                <Bar dataKey="value" radius={[0, 4, 4, 0]}>
+                <Bar dataKey="value">
                   {(metrics?.pipelineByStage || []).map((stage: { stage: string }, index: number) => (
                     <Cell key={stage.stage} fill={pipelineStageColors[index % pipelineStageColors.length]} />
                   ))}
@@ -302,7 +302,7 @@ export const DashboardOverview: React.FC<DashboardOverviewProps> = ({
       {/* Two-Column Operational Hub */}
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
         {/* Left Column: Operational Task Status & Follow-ups */}
-        <div className="p-4 sm:p-5 rounded-2xl bg-white border border-slate-200 shadow-xs space-y-4">
+        <div className="p-4 sm:p-5 bg-white border border-slate-200 shadow-xs space-y-4">
           <div className="flex items-center justify-between">
             <h2 className="text-sm font-bold text-slate-900 flex items-center gap-2">
               <Clock className="w-4 h-4 text-[#039583]" />
@@ -321,7 +321,7 @@ export const DashboardOverview: React.FC<DashboardOverviewProps> = ({
             {tasks.map((task) => (
               <div
                 key={task.id}
-                className={`p-3.5 rounded-xl border transition-all flex items-start justify-between gap-3 ${
+                className={`p-3.5 border transition-all flex items-start justify-between gap-3 ${
                   task.completed
                     ? 'bg-slate-50 border-slate-200 opacity-60'
                     : 'bg-slate-50/70 border-slate-200 hover:border-slate-300'
@@ -330,7 +330,7 @@ export const DashboardOverview: React.FC<DashboardOverviewProps> = ({
                 <div className="flex items-start gap-3">
                   <button
                     onClick={() => handleToggleTask(task.id)}
-                    className={`mt-0.5 w-4 h-4 rounded flex items-center justify-center transition-colors ${
+                    className={`mt-0.5 w-4 h-4 flex items-center justify-center transition-colors ${
                       task.completed ? 'bg-[#039583] text-white' : 'border border-slate-300 hover:border-[#039583]'
                     }`}
                   >
@@ -349,7 +349,7 @@ export const DashboardOverview: React.FC<DashboardOverviewProps> = ({
                 </div>
 
                 <div className="flex flex-col items-end shrink-0 text-right space-y-1">
-                  <span className={`text-[10px] font-bold px-2 py-0.5 rounded ${
+                  <span className={`text-[10px] font-bold px-2 py-0.5 ${
                     task.priority === 'Urgent'
                       ? 'bg-rose-100 text-rose-700 border border-rose-200'
                       : 'bg-slate-200 text-slate-700'
@@ -366,7 +366,7 @@ export const DashboardOverview: React.FC<DashboardOverviewProps> = ({
         </div>
 
         {/* Right Column: Inventory & Relief Item Dispatch */}
-        <div className="p-4 sm:p-5 rounded-2xl bg-white border border-slate-200 shadow-xs space-y-4">
+        <div className="p-4 sm:p-5 bg-white border border-slate-200 shadow-xs space-y-4">
           <div className="flex items-center justify-between">
             <h2 className="text-sm font-bold text-slate-900 flex items-center gap-2">
               <PackageCheck className="w-4 h-4 text-[#039583]" />
@@ -381,13 +381,13 @@ export const DashboardOverview: React.FC<DashboardOverviewProps> = ({
             {inventory.map((item) => (
               <div
                 key={item.id}
-                className="p-3.5 rounded-xl bg-slate-50/70 border border-slate-200 space-y-2"
+                className="p-3.5 bg-slate-50/70 border border-slate-200 space-y-2"
               >
                 <div className="flex items-center justify-between">
                   <span className="text-xs font-bold text-slate-900">
                     {tf(item, 'itemName')}
                   </span>
-                  <span className={`text-[10px] font-bold px-2 py-0.5 rounded ${
+                  <span className={`text-[10px] font-bold px-2 py-0.5 ${
                     item.status === 'In Stock'
                       ? 'bg-[#039583]/15 text-[#039583] border border-[#039583]/30'
                       : 'bg-amber-100 text-amber-800 border border-amber-200'
@@ -403,7 +403,7 @@ export const DashboardOverview: React.FC<DashboardOverviewProps> = ({
                   </span>
                 </div>
 
-                <div className="w-full bg-slate-200 h-1.5 rounded-full overflow-hidden">
+                <div className="w-full bg-slate-200 h-1.5 overflow-hidden">
                   <div
                     className={`h-full ${item.status === 'In Stock' ? 'bg-[#039583]' : 'bg-amber-500'}`}
                     style={{ width: `${Math.min(((item.quantityInStock ?? (item as any).quantity ?? 0) / 250) * 100, 100)}%` }}
@@ -416,7 +416,7 @@ export const DashboardOverview: React.FC<DashboardOverviewProps> = ({
       </div>
 
       {/* Bottom Ticker: Recent Communications Activity Stream */}
-      <div className="p-4 sm:p-5 rounded-2xl bg-white border border-slate-200 shadow-xs space-y-3">
+      <div className="p-4 sm:p-5 bg-white border border-slate-200 shadow-xs space-y-3">
         <div className="flex items-center justify-between border-b border-slate-100 pb-3">
           <div className="flex items-center gap-2 text-sm font-bold text-slate-900">
             <MessageSquare className="w-4 h-4 text-[#039583]" />
@@ -434,7 +434,7 @@ export const DashboardOverview: React.FC<DashboardOverviewProps> = ({
           {interactions.map((int) => (
             <div key={int.id} className="py-2.5 flex items-center justify-between gap-4 text-xs">
               <div className="flex items-center gap-3">
-                <span className={`px-2 py-0.5 rounded text-[10px] font-bold ${
+                <span className={`px-2 py-0.5 text-[10px] font-bold ${
                   int.type === 'WhatsApp' ? 'bg-[#039583]/15 text-[#039583]' : 'bg-slate-100 text-slate-700'
                 }`}>
                   {tv(int.type ?? (int as any).channel)}

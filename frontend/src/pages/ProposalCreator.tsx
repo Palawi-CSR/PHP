@@ -359,10 +359,10 @@ ${D('Contact', 'संपर्क')}: admin@palawi.org | +91 8179308777
         </div>
 
         {/* Sub-tab Switcher */}
-        <div className="flex items-center p-1 bg-white border border-slate-200 rounded-xl shadow-2xs">
+        <div className="flex items-center p-1 bg-white border border-slate-200 shadow-2xs">
           <button
             onClick={() => setActiveSubTab('create')}
-            className={`flex items-center gap-2 px-3 py-1.5 rounded-lg text-xs font-bold transition-all ${
+            className={`flex items-center gap-2 px-3 py-1.5 text-xs font-bold transition-all ${
               activeSubTab === 'create'
                 ? 'bg-[#023b77] text-white shadow-xs'
                 : 'text-slate-600 hover:text-slate-900'
@@ -374,7 +374,7 @@ ${D('Contact', 'संपर्क')}: admin@palawi.org | +91 8179308777
 
           <button
             onClick={() => setActiveSubTab('templates')}
-            className={`flex items-center gap-2 px-3 py-1.5 rounded-lg text-xs font-bold transition-all ${
+            className={`flex items-center gap-2 px-3 py-1.5 text-xs font-bold transition-all ${
               activeSubTab === 'templates'
                 ? 'bg-[#023b77] text-white shadow-xs'
                 : 'text-slate-600 hover:text-slate-900'
@@ -386,7 +386,7 @@ ${D('Contact', 'संपर्क')}: admin@palawi.org | +91 8179308777
 
           <button
             onClick={() => setActiveSubTab('formats')}
-            className={`flex items-center gap-2 px-3 py-1.5 rounded-lg text-xs font-bold transition-all ${
+            className={`flex items-center gap-2 px-3 py-1.5 text-xs font-bold transition-all ${
               activeSubTab === 'formats'
                 ? 'bg-[#023b77] text-white shadow-xs'
                 : 'text-slate-600 hover:text-slate-900'
@@ -398,7 +398,7 @@ ${D('Contact', 'संपर्क')}: admin@palawi.org | +91 8179308777
 
           <button
             onClick={() => setActiveSubTab('library')}
-            className={`flex items-center gap-2 px-3 py-1.5 rounded-lg text-xs font-bold transition-all ${
+            className={`flex items-center gap-2 px-3 py-1.5 text-xs font-bold transition-all ${
               activeSubTab === 'library'
                 ? 'bg-[#023b77] text-white shadow-xs'
                 : 'text-slate-600 hover:text-slate-900'
@@ -414,10 +414,10 @@ ${D('Contact', 'संपर्क')}: admin@palawi.org | +91 8179308777
       {activeSubTab === 'create' && (
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
           {/* Left Controls: Configurator Form */}
-          <div className="lg:col-span-5 bg-white border border-slate-200 rounded-2xl p-5 shadow-xs space-y-4">
+          <div className="lg:col-span-5 bg-white border border-slate-200 p-5 shadow-xs space-y-4">
             <h2 className="text-sm font-bold text-slate-900 flex items-center justify-between border-b border-slate-100 pb-3">
               <span>{tr('Proposal Parameters', 'प्रस्तावाचा तपशील')}</span>
-              <span className="text-[10px] font-bold text-[#039583] bg-[#039583]/10 px-2 py-0.5 rounded">
+              <span className="text-[10px] font-bold text-[#039583] bg-[#039583]/10 px-2 py-0.5">
                 {tr('Step 1 of 2', 'टप्पा १ पैकी २')}
               </span>
             </h2>
@@ -431,7 +431,7 @@ ${D('Contact', 'संपर्क')}: admin@palawi.org | +91 8179308777
                 <select
                   value={selectedTemplateId}
                   onChange={(e) => handleSelectTemplate(e.target.value)}
-                  className="w-full bg-slate-50 border border-slate-200 rounded-lg p-2.5 text-slate-800 font-medium focus:outline-none focus:border-[#039583]"
+                  className="w-full bg-slate-50 border border-slate-200 p-2.5 text-slate-800 font-medium focus:outline-none focus:border-[#039583]"
                 >
                   {templates.map((tpl) => (
                     <option key={tpl.id} value={tpl.id}>
@@ -451,7 +451,7 @@ ${D('Contact', 'संपर्क')}: admin@palawi.org | +91 8179308777
                   value={partnerName}
                   onChange={(e) => setPartnerName(e.target.value)}
                   placeholder={tr('e.g. Bank Of India (Pandharpur Main) / Sweri Trust', 'उदा. बँक ऑफ इंडिया, पंढरपूर / स्वेरी ट्रस्ट')}
-                  className="w-full bg-slate-50 border border-slate-200 rounded-lg p-2.5 text-slate-800 font-medium focus:outline-none focus:border-[#039583]"
+                  className="w-full bg-slate-50 border border-slate-200 p-2.5 text-slate-800 font-medium focus:outline-none focus:border-[#039583]"
                 />
               </div>
 
@@ -465,7 +465,7 @@ ${D('Contact', 'संपर्क')}: admin@palawi.org | +91 8179308777
                     type="text"
                     value={contactPerson}
                     onChange={(e) => setContactPerson(e.target.value)}
-                    className="w-full bg-slate-50 border border-slate-200 rounded-lg p-2.5 text-slate-800 font-medium focus:outline-none focus:border-[#039583]"
+                    className="w-full bg-slate-50 border border-slate-200 p-2.5 text-slate-800 font-medium focus:outline-none focus:border-[#039583]"
                   />
                 </div>
                 <div>
@@ -476,7 +476,7 @@ ${D('Contact', 'संपर्क')}: admin@palawi.org | +91 8179308777
                     type="text"
                     value={contactPhone}
                     onChange={(e) => setContactPhone(e.target.value)}
-                    className="w-full bg-slate-50 border border-slate-200 rounded-lg p-2.5 text-slate-800 font-medium focus:outline-none focus:border-[#039583]"
+                    className="w-full bg-slate-50 border border-slate-200 p-2.5 text-slate-800 font-medium focus:outline-none focus:border-[#039583]"
                   />
                 </div>
               </div>
@@ -490,7 +490,7 @@ ${D('Contact', 'संपर्क')}: admin@palawi.org | +91 8179308777
                   type="text"
                   value={customProposalTitle}
                   onChange={(e) => setCustomProposalTitle(e.target.value)}
-                  className="w-full bg-slate-50 border border-slate-200 rounded-lg p-2.5 text-slate-800 font-medium focus:outline-none focus:border-[#039583]"
+                  className="w-full bg-slate-50 border border-slate-200 p-2.5 text-slate-800 font-medium focus:outline-none focus:border-[#039583]"
                 />
               </div>
 
@@ -504,7 +504,7 @@ ${D('Contact', 'संपर्क')}: admin@palawi.org | +91 8179308777
                     type="number"
                     value={grantAmount}
                     onChange={(e) => setGrantAmount(Number(e.target.value))}
-                    className="w-full bg-slate-50 border border-slate-200 rounded-lg p-2.5 font-mono text-slate-800 font-bold focus:outline-none focus:border-[#039583]"
+                    className="w-full bg-slate-50 border border-slate-200 p-2.5 font-mono text-slate-800 font-bold focus:outline-none focus:border-[#039583]"
                   />
                 </div>
                 <div>
@@ -514,7 +514,7 @@ ${D('Contact', 'संपर्क')}: admin@palawi.org | +91 8179308777
                   <select
                     value={proposalLanguage}
                     onChange={(e) => setProposalLanguage(e.target.value as any)}
-                    className="w-full bg-slate-50 border border-slate-200 rounded-lg p-2.5 text-slate-800 font-medium focus:outline-none focus:border-[#039583]"
+                    className="w-full bg-slate-50 border border-slate-200 p-2.5 text-slate-800 font-medium focus:outline-none focus:border-[#039583]"
                   >
                     <option value="en">English</option>
                     <option value="mr">मराठी</option>
@@ -532,14 +532,14 @@ ${D('Contact', 'संपर्क')}: admin@palawi.org | +91 8179308777
                   value={customNotes}
                   onChange={(e) => setCustomNotes(e.target.value)}
                   placeholder={tr('e.g. Special deployment requirements, timeline notes...', 'उदा. विशेष गरजा, कालमर्यादेबाबत टिपा...')}
-                  className="w-full bg-slate-50 border border-slate-200 rounded-lg p-2.5 text-slate-800 font-medium focus:outline-none focus:border-[#039583]"
+                  className="w-full bg-slate-50 border border-slate-200 p-2.5 text-slate-800 font-medium focus:outline-none focus:border-[#039583]"
                 ></textarea>
               </div>
 
               {/* Generate Button */}
               <button
                 onClick={handleGenerateProposal}
-                className="w-full py-3 bg-gradient-to-r from-[#023b77] to-[#039583] hover:opacity-90 text-white font-bold rounded-xl shadow-xs transition-all flex items-center justify-center gap-2 text-sm"
+                className="w-full py-3 bg-gradient-to-r from-[#023b77] to-[#039583] hover:opacity-90 text-white font-bold shadow-xs transition-all flex items-center justify-center gap-2 text-sm"
               >
                 <Sparkles className="w-4 h-4" />
                 <span>{tr('Generate CSR Proposal', 'प्रस्ताव तयार करा')}</span>
@@ -548,7 +548,7 @@ ${D('Contact', 'संपर्क')}: admin@palawi.org | +91 8179308777
           </div>
 
           {/* Right Preview Canvas: Document Display ("Get the Proposal") */}
-          <div className="lg:col-span-7 bg-white border border-slate-200 rounded-2xl p-6 shadow-xs flex flex-col justify-between space-y-4 min-h-[550px]">
+          <div className="lg:col-span-7 bg-white border border-slate-200 p-6 shadow-xs flex flex-col justify-between space-y-4 min-h-[550px]">
             {generatedProposal && doc ? (
               <div className="space-y-5 print:p-0">
                 {/* Proposal Action Toolbar */}
@@ -561,7 +561,7 @@ ${D('Contact', 'संपर्क')}: admin@palawi.org | +91 8179308777
                   <div className="flex items-center gap-2 text-xs">
                     <button
                       onClick={() => window.print()}
-                      className="px-2.5 py-1.5 bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-lg font-semibold flex items-center gap-1 transition-colors"
+                      className="px-2.5 py-1.5 bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold flex items-center gap-1 transition-colors"
                       title={tr('Print / Save PDF', 'प्रिंट / PDF जतन करा')}
                     >
                       <Download className="w-3.5 h-3.5" />
@@ -570,7 +570,7 @@ ${D('Contact', 'संपर्क')}: admin@palawi.org | +91 8179308777
 
                     <button
                       onClick={handleCopyText}
-                      className="px-2.5 py-1.5 bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-lg font-semibold flex items-center gap-1 transition-colors"
+                      className="px-2.5 py-1.5 bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold flex items-center gap-1 transition-colors"
                     >
                       {copied ? <Check className="w-3.5 h-3.5 text-emerald-600" /> : <Copy className="w-3.5 h-3.5" />}
                       <span>{copied ? tr('Copied!', 'कॉपी झाले!') : tr('Copy', 'कॉपी करा')}</span>
@@ -585,7 +585,7 @@ ${D('Contact', 'संपर्क')}: admin@palawi.org | +91 8179308777
                             D(`Namaste! Please find attached our formal CSR Grant Proposal: ${generatedProposal.proposalTitle} (Amount: ₹${generatedProposal.grantAmount.toLocaleString('en-IN')}). Reg Ref: ${generatedProposal.refNumber}`, `नमस्कार! आमचा औपचारिक सीएसआर अनुदान प्रस्ताव सोबत जोडला आहे: ${generatedProposal.proposalTitle} (रक्कम: ₹${generatedProposal.grantAmount.toLocaleString('en-IN')}). संदर्भ: ${generatedProposal.refNumber}`)
                           )
                         }
-                        className="px-3 py-1.5 bg-[#039583] hover:bg-[#039583]/90 text-white rounded-lg font-bold flex items-center gap-1.5 transition-colors shadow-2xs"
+                        className="px-3 py-1.5 bg-[#039583] hover:bg-[#039583]/90 text-white font-bold flex items-center gap-1.5 transition-colors shadow-2xs"
                       >
                         <MessageSquare className="w-3.5 h-3.5" />
                         <span>{tr('Send via WhatsApp', 'व्हॉट्सॲपने पाठवा')}</span>
@@ -595,7 +595,7 @@ ${D('Contact', 'संपर्क')}: admin@palawi.org | +91 8179308777
                 </div>
 
                 {/* Printable Document Paper Sheet */}
-                <div id="printable-proposal-document" className="p-6 bg-slate-50/50 border border-slate-200 rounded-xl space-y-5 text-slate-800 text-xs font-sans leading-relaxed">
+                <div id="printable-proposal-document" className="p-6 bg-slate-50/50 border border-slate-200 space-y-5 text-slate-800 text-xs font-sans leading-relaxed">
                   {/* Official Letterhead Header */}
                   <div className="border-b-2 border-[#023b77] pb-4 flex items-start justify-between gap-4">
                     <div className="space-y-1">
@@ -618,14 +618,14 @@ ${D('Contact', 'संपर्क')}: admin@palawi.org | +91 8179308777
                   </div>
 
                   {/* Address Section */}
-                  <div className="bg-white p-3.5 rounded-lg border border-slate-200/80 space-y-1">
+                  <div className="bg-white p-3.5 border border-slate-200/80 space-y-1">
                     <p className="text-[10px] font-bold uppercase tracking-wider text-slate-400">{D('Addressed To:', 'प्रति:')}</p>
                     <p className="font-bold text-slate-900 text-sm">{generatedProposal.partnerName}</p>
                     <p className="text-slate-600 font-medium">{generatedProposal.contactPerson}</p>
                   </div>
 
                   {/* Title & Amount Banner */}
-                  <div className="p-4 rounded-xl bg-gradient-to-r from-[#023b77]/10 to-[#039583]/10 border border-[#039583]/30 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                  <div className="p-4 bg-gradient-to-r from-[#023b77]/10 to-[#039583]/10 border border-[#039583]/30 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                     <div>
                       <span className="text-[10px] font-bold uppercase tracking-wider text-[#039583] block">
                         {D('Project Grant Proposal', 'प्रकल्प अनुदान प्रस्ताव')}
@@ -647,7 +647,7 @@ ${D('Contact', 'संपर्क')}: admin@palawi.org | +91 8179308777
                     <h4 className="text-xs font-bold text-slate-900 uppercase tracking-wider text-[#023b77]">
                       {D('1. Executive Summary & Context', '१. कार्यकारी सारांश व पार्श्वभूमी')}
                     </h4>
-                    <p className="text-slate-700 bg-white p-3 rounded-lg border border-slate-200">
+                    <p className="text-slate-700 bg-white p-3 border border-slate-200">
                       {doc.executiveSummary}
                     </p>
                   </div>
@@ -657,7 +657,7 @@ ${D('Contact', 'संपर्क')}: admin@palawi.org | +91 8179308777
                     <h4 className="text-xs font-bold text-slate-900 uppercase tracking-wider text-[#023b77]">
                       {D('2. Project Key Objectives', '२. प्रकल्पाची प्रमुख उद्दिष्टे')}
                     </h4>
-                    <ul className="space-y-1 bg-white p-3 rounded-lg border border-slate-200">
+                    <ul className="space-y-1 bg-white p-3 border border-slate-200">
                       {doc.objectives.map((obj: string, idx: number) => (
                         <li key={idx} className="flex items-start gap-2 text-slate-700">
                           <span className="w-4 h-4 rounded-full bg-[#039583]/15 text-[#039583] flex items-center justify-center font-bold text-[10px] shrink-0 mt-0.5">
@@ -674,7 +674,7 @@ ${D('Contact', 'संपर्क')}: admin@palawi.org | +91 8179308777
                     <h4 className="text-xs font-bold text-slate-900 uppercase tracking-wider text-[#023b77]">
                       {D('3. Budget Breakdown & Cost Estimates', '३. अंदाजपत्रक व खर्चाचा तपशील')}
                     </h4>
-                    <div className="overflow-x-auto bg-white rounded-lg border border-slate-200">
+                    <div className="overflow-x-auto bg-white border border-slate-200">
                       <table className="w-full text-left text-[11px]">
                         <thead className="bg-slate-50 border-b border-slate-200 text-slate-500 font-bold uppercase tracking-wider text-[10px]">
                           <tr>
@@ -705,7 +705,7 @@ ${D('Contact', 'संपर्क')}: admin@palawi.org | +91 8179308777
                     <h4 className="text-xs font-bold text-slate-900 uppercase tracking-wider text-[#023b77]">
                       {D('4. Expected Deliverables & Audit Compliance', '४. अपेक्षित फलनिष्पत्ती व लेखापरीक्षण अनुपालन')}
                     </h4>
-                    <p className="text-slate-700 bg-white p-3 rounded-lg border border-slate-200">
+                    <p className="text-slate-700 bg-white p-3 border border-slate-200">
                       {doc.deliverables}
                     </p>
                   </div>
@@ -716,7 +716,7 @@ ${D('Contact', 'संपर्क')}: admin@palawi.org | +91 8179308777
                       <p className="font-bold text-slate-900">{D('Project Director & CSR Trustee', 'प्रकल्प संचालक व सीएसआर विश्वस्त')}</p>
                       <p className="text-slate-500">{D('Palawi Foundation, Pandharpur', 'पालवी फाउंडेशन, पंढरपूर')}</p>
                     </div>
-                    <div className="flex items-center gap-1.5 text-emerald-700 font-bold bg-emerald-50 px-3 py-1 rounded-lg border border-emerald-200">
+                    <div className="flex items-center gap-1.5 text-emerald-700 font-bold bg-emerald-50 px-3 py-1 border border-emerald-200">
                       <ShieldCheck className="w-3.5 h-3.5" />
                       <span>{D('Statutory 80G Tax Exemption Certified', 'वैधानिक 80G कर सवलत प्रमाणित')}</span>
                     </div>
@@ -725,7 +725,7 @@ ${D('Contact', 'संपर्क')}: admin@palawi.org | +91 8179308777
               </div>
             ) : (
               <div className="flex-1 flex flex-col items-center justify-center text-center p-8 space-y-3">
-                <div className="w-12 h-12 rounded-2xl bg-[#039583]/10 text-[#039583] flex items-center justify-center">
+                <div className="w-12 h-12 bg-[#039583]/10 text-[#039583] flex items-center justify-center">
                   <Sparkles className="w-6 h-6" />
                 </div>
                 <div className="space-y-1 max-w-sm">
@@ -770,7 +770,7 @@ ${D('Contact', 'संपर्क')}: admin@palawi.org | +91 8179308777
       {/* VIEW 2: TEMPLATE MANAGEMENT */}
       {activeSubTab === 'templates' && (
         <div className="space-y-5">
-          <div className="flex items-center justify-between bg-white p-4 rounded-xl border border-slate-200 shadow-2xs">
+          <div className="flex items-center justify-between bg-white p-4 border border-slate-200 shadow-2xs">
             <div>
               <h2 className="text-sm font-bold text-slate-900">
                 {tr('CSR Proposal Templates Library', 'सीएसआर प्रस्ताव साचे संग्रह')}
@@ -782,7 +782,7 @@ ${D('Contact', 'संपर्क')}: admin@palawi.org | +91 8179308777
 
             <button
               onClick={() => setShowAddTemplateModal(true)}
-              className="px-3.5 py-2 bg-[#039583] hover:bg-[#039583]/90 text-white font-bold rounded-xl text-xs flex items-center gap-1.5 transition-colors shadow-2xs"
+              className="px-3.5 py-2 bg-[#039583] hover:bg-[#039583]/90 text-white font-bold text-xs flex items-center gap-1.5 transition-colors shadow-2xs"
             >
               <Plus className="w-3.5 h-3.5" />
               <span>{tr('Add New Template', 'नवीन साचा जोडा')}</span>
@@ -793,11 +793,11 @@ ${D('Contact', 'संपर्क')}: admin@palawi.org | +91 8179308777
             {templates.map((tpl) => (
               <div
                 key={tpl.id}
-                className="bg-white border border-slate-200 rounded-2xl p-5 shadow-xs space-y-3.5 flex flex-col justify-between hover:border-slate-300 transition-all"
+                className="bg-white border border-slate-200 p-5 shadow-xs space-y-3.5 flex flex-col justify-between hover:border-slate-300 transition-all"
               >
                 <div className="space-y-2">
                   <div className="flex items-center justify-between">
-                    <span className="text-[10px] font-bold uppercase tracking-wider text-[#039583] bg-[#039583]/10 px-2 py-0.5 rounded">
+                    <span className="text-[10px] font-bold uppercase tracking-wider text-[#039583] bg-[#039583]/10 px-2 py-0.5">
                       {tv(tpl.focusArea)}
                     </span>
                     <span className="text-xs font-mono font-bold text-[#023b77]">
@@ -839,7 +839,7 @@ ${D('Contact', 'संपर्क')}: admin@palawi.org | +91 8179308777
       {/* MODAL: ADD NEW PROPOSAL TEMPLATE */}
       {showAddTemplateModal && (
         <div className="fixed inset-0 z-50 bg-slate-900/40 backdrop-blur-xs flex items-center justify-center p-4">
-          <div className="bg-white border border-slate-200 rounded-2xl shadow-xl max-w-lg w-full p-6 space-y-4 text-xs font-sans">
+          <div className="bg-white border border-slate-200 shadow-xl max-w-lg w-full p-6 space-y-4 text-xs font-sans">
             <div className="flex items-center justify-between border-b border-slate-100 pb-3">
               <h3 className="text-sm font-bold text-slate-900">
                 {tr('Add New CSR Proposal Template', 'नवीन सीएसआर प्रस्ताव साचा जोडा')}
@@ -861,7 +861,7 @@ ${D('Contact', 'संपर्क')}: admin@palawi.org | +91 8179308777
                   placeholder={tr('e.g. Solar Panel Energy & Water Purification CSR Grant', 'उदा. सौर ऊर्जा व जलशुद्धीकरण सीएसआर अनुदान')}
                   value={newTplTitle}
                   onChange={(e) => setNewTplTitle(e.target.value)}
-                  className="w-full bg-slate-50 border border-slate-200 rounded-lg p-2.5 text-slate-800 font-medium focus:outline-none focus:border-[#039583]"
+                  className="w-full bg-slate-50 border border-slate-200 p-2.5 text-slate-800 font-medium focus:outline-none focus:border-[#039583]"
                 />
               </div>
 
@@ -871,7 +871,7 @@ ${D('Contact', 'संपर्क')}: admin@palawi.org | +91 8179308777
                   <select
                     value={newTplFocus}
                     onChange={(e) => setNewTplFocus(e.target.value)}
-                    className="w-full bg-slate-50 border border-slate-200 rounded-lg p-2.5 text-slate-800 font-medium focus:outline-none focus:border-[#039583]"
+                    className="w-full bg-slate-50 border border-slate-200 p-2.5 text-slate-800 font-medium focus:outline-none focus:border-[#039583]"
                   >
                     <option value="Education">{tv('Education')}</option>
                     <option value="Healthcare & Nutrition">{tv('Healthcare & Nutrition')}</option>
@@ -887,7 +887,7 @@ ${D('Contact', 'संपर्क')}: admin@palawi.org | +91 8179308777
                     type="number"
                     value={newTplBudget}
                     onChange={(e) => setNewTplBudget(Number(e.target.value))}
-                    className="w-full bg-slate-50 border border-slate-200 rounded-lg p-2.5 text-slate-800 font-medium font-mono font-bold focus:outline-none focus:border-[#039583]"
+                    className="w-full bg-slate-50 border border-slate-200 p-2.5 text-slate-800 font-medium font-mono font-bold focus:outline-none focus:border-[#039583]"
                   />
                 </div>
               </div>
@@ -899,7 +899,7 @@ ${D('Contact', 'संपर्क')}: admin@palawi.org | +91 8179308777
                   value={newTplSummary}
                   onChange={(e) => setNewTplSummary(e.target.value)}
                   placeholder={tr('Brief context and impact overview of this project template...', 'या प्रकल्प साच्याची थोडक्यात पार्श्वभूमी व परिणाम...')}
-                  className="w-full bg-slate-50 border border-slate-200 rounded-lg p-2.5 text-slate-800 font-medium focus:outline-none focus:border-[#039583]"
+                  className="w-full bg-slate-50 border border-slate-200 p-2.5 text-slate-800 font-medium focus:outline-none focus:border-[#039583]"
                 ></textarea>
               </div>
 
@@ -910,7 +910,7 @@ ${D('Contact', 'संपर्क')}: admin@palawi.org | +91 8179308777
                   value={newTplDeliverables}
                   onChange={(e) => setNewTplDeliverables(e.target.value)}
                   placeholder={tr('e.g. Quarterly audit reports, beneficiary receipts...', 'उदा. तिमाही लेखापरीक्षण अहवाल, लाभार्थी पावत्या...')}
-                  className="w-full bg-slate-50 border border-slate-200 rounded-lg p-2.5 text-slate-800 font-medium focus:outline-none focus:border-[#039583]"
+                  className="w-full bg-slate-50 border border-slate-200 p-2.5 text-slate-800 font-medium focus:outline-none focus:border-[#039583]"
                 />
               </div>
 
@@ -918,13 +918,13 @@ ${D('Contact', 'संपर्क')}: admin@palawi.org | +91 8179308777
                 <button
                   type="button"
                   onClick={() => setShowAddTemplateModal(false)}
-                  className="px-4 py-2 bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold rounded-lg transition-colors"
+                  className="px-4 py-2 bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold transition-colors"
                 >
                   {tr('Cancel', 'रद्द करा')}
                 </button>
                 <button
                   type="submit"
-                  className="px-4 py-2 bg-[#039583] hover:bg-[#039583]/90 text-white font-bold rounded-lg transition-colors shadow-2xs"
+                  className="px-4 py-2 bg-[#039583] hover:bg-[#039583]/90 text-white font-bold transition-colors shadow-2xs"
                 >
                   {tr('Save Template', 'साचा जतन करा')}
                 </button>

@@ -31,18 +31,18 @@ export const LoginPage: React.FC<LoginPageProps> = ({
       <div className="w-full max-w-2xl space-y-8">
         {/* Language toggle (the navbar is not shown on this screen) */}
         <div className="flex justify-end">
-          <div className="inline-flex p-0.5 bg-slate-100 border border-slate-200 rounded-lg text-xs font-semibold">
+          <div className="inline-flex p-0.5 bg-slate-100 border border-slate-200 text-xs font-semibold">
             <button
               type="button"
               onClick={() => setLanguage('en')}
-              className={`px-3 py-1 rounded-md transition-colors ${language === 'en' ? 'bg-white text-[#039583] shadow-xs' : 'text-slate-500'}`}
+              className={`px-3 py-1 transition-colors ${language === 'en' ? 'bg-white text-[#039583] shadow-xs' : 'text-slate-500'}`}
             >
               English
             </button>
             <button
               type="button"
               onClick={() => setLanguage('mr')}
-              className={`px-3 py-1 rounded-md transition-colors ${language === 'mr' ? 'bg-white text-[#039583] shadow-xs' : 'text-slate-500'}`}
+              className={`px-3 py-1 transition-colors ${language === 'mr' ? 'bg-white text-[#039583] shadow-xs' : 'text-slate-500'}`}
             >
               मराठी
             </button>
@@ -67,7 +67,7 @@ export const LoginPage: React.FC<LoginPageProps> = ({
         </div>
 
         {/* Login Container */}
-        <div className="bg-white border border-slate-200/90 rounded-3xl p-6 md:p-8 shadow-sm space-y-6">
+        <div className="bg-white border border-slate-200/90 p-6 md:p-8 shadow-sm space-y-6">
           {/* Quick Sign In */}
           <div className="space-y-3">
             <h2 className="text-sm font-bold text-slate-900 flex items-center justify-between">
@@ -83,13 +83,13 @@ export const LoginPage: React.FC<LoginPageProps> = ({
               <button
                 type="button"
                 onClick={handleAdminQuickLogin}
-                className="p-4 rounded-2xl border-2 border-slate-200 hover:border-[#023b77] hover:bg-slate-50/80 transition-all text-left flex flex-col justify-between group shadow-2xs cursor-pointer relative overflow-hidden"
+                className="p-4 border-2 border-slate-200 hover:border-[#023b77] hover:bg-slate-50/80 transition-all text-left flex flex-col justify-between group shadow-2xs cursor-pointer relative overflow-hidden"
               >
                 <div className="flex items-start justify-between w-full mb-3">
-                  <div className="p-2.5 rounded-xl bg-[#023b77] text-white shrink-0">
+                  <div className="p-2.5 bg-[#023b77] text-white shrink-0">
                     <ShieldCheck className="w-5 h-5" />
                   </div>
-                  <span className="text-[10px] font-bold px-2 py-0.5 rounded bg-[#023b77]/10 text-[#023b77]">
+                  <span className="text-[10px] font-bold px-2 py-0.5 bg-[#023b77]/10 text-[#023b77]">
                     {tr('Full Access', 'पूर्ण प्रवेश')}
                   </span>
                 </div>

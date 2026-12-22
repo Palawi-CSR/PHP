@@ -68,11 +68,11 @@ const downloadCsv = (fileName: string, rows: (string | number | null | undefined
 };
 
 const input =
-  'w-full bg-slate-50 border border-slate-200 rounded-lg px-3 py-2 text-xs text-slate-800 focus:outline-none focus:border-[#039583]';
-const card = 'p-4 sm:p-5 rounded-2xl bg-white border border-slate-200 shadow-xs';
+  'w-full bg-slate-50 border border-slate-200 px-3 py-2 text-xs text-slate-800 focus:outline-none focus:border-[#039583]';
+const card = 'p-4 sm:p-5 bg-white border border-slate-200 shadow-xs';
 
 const ErrorNote: React.FC<{ message: string }> = ({ message }) => (
-  <div className="p-3 bg-rose-50 border border-rose-200 rounded-xl text-xs text-rose-800 flex items-center gap-2">
+  <div className="p-3 bg-rose-50 border border-rose-200 text-xs text-rose-800 flex items-center gap-2">
     <AlertTriangle className="w-4 h-4 shrink-0" />
     {message}
   </div>
@@ -128,7 +128,7 @@ export const Donations: React.FC<DonationsProps> = ({ view }) => {
   return (
     <div className="p-3 sm:p-6 space-y-4 sm:space-y-6 bg-slate-50 text-slate-900 min-h-[calc(100vh-61px)] font-sans">
       <div className="border-b border-slate-200 pb-4 flex items-center gap-3">
-        <div className="p-2 rounded-xl bg-gradient-to-tr from-[#023b77] to-[#039583] text-white">
+        <div className="p-2 bg-gradient-to-tr from-[#023b77] to-[#039583] text-white">
           <Icon className="w-5 h-5" />
         </div>
         <div>
@@ -162,7 +162,7 @@ export const DonationTotals: React.FC<{ summary: DonationSummary }> = ({ summary
     <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
       {items.map(({ letter, value, label }) => (
         <div key={letter} className={`${card} flex items-center gap-4`}>
-          <div className="w-11 h-11 shrink-0 rounded-xl bg-gradient-to-tr from-[#023b77] to-[#039583] text-white text-xl font-extrabold flex items-center justify-center">
+          <div className="w-11 h-11 shrink-0 bg-gradient-to-tr from-[#023b77] to-[#039583] text-white text-xl font-extrabold flex items-center justify-center">
             {letter}
           </div>
           <div className="min-w-0">
@@ -173,7 +173,7 @@ export const DonationTotals: React.FC<{ summary: DonationSummary }> = ({ summary
         </div>
       ))}
       <div className={`${card} flex items-center gap-4`}>
-        <div className="w-11 h-11 shrink-0 rounded-xl bg-[#039583]/15 text-[#039583] flex items-center justify-center">
+        <div className="w-11 h-11 shrink-0 bg-[#039583]/15 text-[#039583] flex items-center justify-center">
           <Users className="w-5 h-5" />
         </div>
         <div>
@@ -209,19 +209,19 @@ export const DonationOverview: React.FC<{ summary: DonationSummary; onImport: ()
     const [y, mo] = m.month.split('-').map(Number);
     return { ...m, label: `${(mr ? MONTHS_MR : MONTHS)[mo - 1]} ${String(y).slice(2)}` };
   });
-  const tooltip = { backgroundColor: '#ffffff', borderColor: '#e2e8f0', borderRadius: '12px', fontSize: '12px', color: '#0f172a' };
+  const tooltip = { backgroundColor: '#ffffff', borderColor: '#e2e8f0', fontSize: '12px', color: '#0f172a' };
 
   return (
     <div className="space-y-6">
       {summary.importedDonations === 0 && (
-        <div className="p-4 rounded-xl bg-amber-50 border border-amber-200 text-xs text-amber-900 flex flex-col sm:flex-row sm:items-center gap-3 justify-between">
+        <div className="p-4 bg-amber-50 border border-amber-200 text-xs text-amber-900 flex flex-col sm:flex-row sm:items-center gap-3 justify-between">
           <span>
             {tr(
               'No CharityERP donations imported yet, so these figures only include receipts issued in PHP Office.',
               'अजून CharityERP मधील देणग्या आयात केलेल्या नाहीत; ही आकडेवारी फक्त पीएचपी ऑफिसमधील पावत्यांची आहे.',
             )}
           </span>
-          <button onClick={onImport} className="px-3 py-1.5 rounded-lg bg-slate-800 text-white font-semibold cursor-pointer whitespace-nowrap">
+          <button onClick={onImport} className="px-3 py-1.5 bg-slate-800 text-white font-semibold cursor-pointer whitespace-nowrap">
             {tr('Import from CharityERP', 'CharityERP मधून आयात करा')}
           </button>
         </div>
@@ -243,7 +243,7 @@ export const DonationOverview: React.FC<{ summary: DonationSummary; onImport: ()
                   contentStyle={tooltip}
                   formatter={(value: any, _name: any, item: any) => [`${rupees(Number(value))} · ${item.payload.count} ${tr('donations', 'देणग्या')}`, tr('Received', 'मिळाले')]}
                 />
-                <Bar dataKey="amount" fill="#023b77" radius={[4, 4, 0, 0]} />
+                <Bar dataKey="amount" fill="#023b77" />
               </BarChart>
             </ResponsiveContainer>
           </div>
@@ -258,7 +258,7 @@ export const DonationOverview: React.FC<{ summary: DonationSummary; onImport: ()
                 <XAxis {...monthAxis} />
                 <YAxis stroke="#94a3b8" fontSize={10} tickLine={false} width={30} allowDecimals={false} />
                 <Tooltip contentStyle={tooltip} formatter={(value: any) => [value, tr('New donors', 'नवीन दाते')]} />
-                <Bar dataKey="newDonors" fill="#039583" radius={[4, 4, 0, 0]} />
+                <Bar dataKey="newDonors" fill="#039583" />
               </BarChart>
             </ResponsiveContainer>
           </div>
@@ -378,7 +378,7 @@ const DonationSearch: React.FC = () => {
           {field(tr('Remark', 'शेरा'), <input value={filters.remark} onChange={set('remark')} className={input} />)}
         </div>
         <div className="flex flex-wrap items-center gap-2 text-xs">
-          <button type="submit" disabled={busy} className="flex items-center gap-2 px-4 py-2 bg-slate-800 hover:bg-slate-700 text-white rounded-lg font-semibold cursor-pointer disabled:opacity-60">
+          <button type="submit" disabled={busy} className="flex items-center gap-2 px-4 py-2 bg-slate-800 hover:bg-slate-700 text-white font-semibold cursor-pointer disabled:opacity-60">
             {busy ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : <Search className="w-3.5 h-3.5" />}
             {tr('Search', 'शोधा')}
           </button>
@@ -389,7 +389,7 @@ const DonationSearch: React.FC = () => {
               setFilters(cleared);
               run(cleared);
             }}
-            className="flex items-center gap-1 px-3 py-2 rounded-lg border border-slate-200 text-slate-700 hover:bg-slate-100 cursor-pointer"
+            className="flex items-center gap-1 px-3 py-2 border border-slate-200 text-slate-700 hover:bg-slate-100 cursor-pointer"
           >
             <X className="w-3.5 h-3.5" />
             {tr('Clear (all dates)', 'साफ करा (सर्व तारखा)')}
@@ -399,7 +399,7 @@ const DonationSearch: React.FC = () => {
 
       {error && <ErrorNote message={error} />}
       {result && (
-        <div className="bg-white rounded-xl border border-slate-200 overflow-hidden">
+        <div className="bg-white border border-slate-200 overflow-hidden">
           <div className="p-3 border-b border-slate-200 flex flex-wrap items-center justify-between gap-2 text-xs">
             <span className="font-bold text-slate-800">
               {tr(`${result.total} donations · ${rupees(result.amount)}`, `${result.total} देणग्या · ${rupees(result.amount)}`)}
@@ -408,7 +408,7 @@ const DonationSearch: React.FC = () => {
               )}
             </span>
             {result.rows.length > 0 && (
-              <button onClick={exportCsv} className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-slate-200 hover:bg-slate-100 text-slate-700 font-semibold cursor-pointer">
+              <button onClick={exportCsv} className="flex items-center gap-1.5 px-3 py-1.5 border border-slate-200 hover:bg-slate-100 text-slate-700 font-semibold cursor-pointer">
                 <Download className="w-3.5 h-3.5" />
                 {tr('Export for Excel', 'Excel साठी निर्यात')}
               </button>
@@ -538,7 +538,7 @@ const Report: React.FC = () => {
                 <td className="py-2 text-right font-mono text-slate-500">{r.count}</td>
                 <td className="py-2 pl-4">
                   <div className="flex items-center gap-2">
-                    <div className="flex-1 h-1.5 rounded-full bg-slate-100 overflow-hidden">
+                    <div className="flex-1 h-1.5 bg-slate-100 overflow-hidden">
                       <div className="h-full bg-[#039583]" style={{ width: `${Math.min(100, r.percent)}%` }} />
                     </div>
                     <span className="font-mono text-[11px] w-12 text-right">{r.percent}%</span>
@@ -571,7 +571,7 @@ const Report: React.FC = () => {
                 setFrom(p.from);
                 setTo(p.to);
               }}
-              className={`px-2.5 py-1.5 rounded-lg border cursor-pointer ${from === p.from && to === p.to ? 'bg-slate-800 border-slate-800 text-white' : 'border-slate-200 text-slate-700 hover:bg-slate-100'}`}
+              className={`px-2.5 py-1.5 border cursor-pointer ${from === p.from && to === p.to ? 'bg-slate-800 border-slate-800 text-white' : 'border-slate-200 text-slate-700 hover:bg-slate-100'}`}
             >
               {p.label}
             </button>
@@ -579,7 +579,7 @@ const Report: React.FC = () => {
         </div>
         {busy && <Loader2 className="w-4 h-4 animate-spin text-slate-400" />}
         {report && report.count > 0 && (
-          <button onClick={exportCsv} className="ml-auto flex items-center gap-1.5 px-3 py-2 rounded-lg border border-slate-200 hover:bg-slate-100 text-slate-700 font-semibold cursor-pointer">
+          <button onClick={exportCsv} className="ml-auto flex items-center gap-1.5 px-3 py-2 border border-slate-200 hover:bg-slate-100 text-slate-700 font-semibold cursor-pointer">
             <Download className="w-3.5 h-3.5" />
             {tr('Export for Excel', 'Excel साठी निर्यात')}
           </button>
@@ -630,7 +630,7 @@ const Birthdays: React.FC = () => {
   if (!data) return <Loading label={tr('Loading birthdays…', 'वाढदिवस लोड होत आहेत…')} />;
   if (data.withDob === 0)
     return (
-      <div className="p-6 bg-amber-50 border border-amber-200 rounded-xl text-xs text-amber-900">
+      <div className="p-6 bg-amber-50 border border-amber-200 text-xs text-amber-900">
         {tr(
           'No donor birth dates yet. Import CharityERP\'s donor report (it has a "Date of Birth" column) on the Import tab.',
           'अजून दात्यांच्या जन्मतारखा नाहीत. आयात टॅबवर CharityERP चा दाता अहवाल ("Date of Birth" स्तंभासह) आयात करा.',
@@ -639,11 +639,11 @@ const Birthdays: React.FC = () => {
     );
 
   const column = (title: string, people: DonorBirthday[], extra?: React.ReactNode) => (
-    <div className="bg-white rounded-2xl border border-slate-200 shadow-xs flex flex-col min-h-0">
+    <div className="bg-white border border-slate-200 shadow-xs flex flex-col min-h-0">
       <div className="p-4 border-b border-slate-100 space-y-2">
         <div className="flex items-center justify-between gap-2">
           <h2 className="text-sm font-bold text-slate-900">{title}</h2>
-          <span className="px-2 py-0.5 rounded-full bg-slate-800 text-white text-[10px] font-bold">{people.length}</span>
+          <span className="px-2 py-0.5 bg-slate-800 text-white text-[10px] font-bold">{people.length}</span>
         </div>
         {extra}
       </div>
@@ -680,7 +680,7 @@ const Birthdays: React.FC = () => {
                   ...data.range.map((p) => [p.name, p.birthday, p.turns, p.dob, p.mobile, p.email, p.city, p.donations, p.amount]),
                 ])
               }
-              className="flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-slate-800 text-white text-[11px] font-semibold cursor-pointer"
+              className="flex items-center gap-1.5 px-2.5 py-1 bg-slate-800 text-white text-[11px] font-semibold cursor-pointer"
             >
               <Download className="w-3 h-3" />
               {tr('Download', 'डाउनलोड')}
@@ -757,7 +757,7 @@ const Duplicates: React.FC<{ onMerged: () => void }> = ({ onMerged }) => {
             <button
               key={f.id}
               onClick={() => setBy(f.id)}
-              className={`px-2.5 py-1.5 rounded-lg border cursor-pointer ${by === f.id ? 'bg-slate-800 border-slate-800 text-white' : 'border-slate-200 text-slate-700 hover:bg-slate-100'}`}
+              className={`px-2.5 py-1.5 border cursor-pointer ${by === f.id ? 'bg-slate-800 border-slate-800 text-white' : 'border-slate-200 text-slate-700 hover:bg-slate-100'}`}
             >
               {f.label}
             </button>
@@ -775,11 +775,11 @@ const Duplicates: React.FC<{ onMerged: () => void }> = ({ onMerged }) => {
         </div>
       </div>
 
-      {note && <div className="p-3 bg-emerald-50 border border-emerald-200 rounded-xl text-xs text-emerald-800">{note}</div>}
+      {note && <div className="p-3 bg-emerald-50 border border-emerald-200 text-xs text-emerald-800">{note}</div>}
       {error && <ErrorNote message={error} />}
       {!groups && !error && <Loading label={tr('Looking for duplicates…', 'सारख्या नोंदी शोधत आहे…')} />}
       {groups && groups.length === 0 && (
-        <div className="p-6 text-center text-xs text-slate-500 bg-white border border-slate-200 rounded-xl">
+        <div className="p-6 text-center text-xs text-slate-500 bg-white border border-slate-200">
           {tr('No duplicate donors found for this field.', 'या माहितीवरून सारखे दाते सापडले नाहीत.')}
         </div>
       )}
@@ -792,7 +792,7 @@ const Duplicates: React.FC<{ onMerged: () => void }> = ({ onMerged }) => {
         </p>
       )}
       {groups?.map((group) => (
-        <div key={group.match} className="bg-white rounded-xl border border-slate-200 overflow-hidden">
+        <div key={group.match} className="bg-white border border-slate-200 overflow-hidden">
           <div className="px-4 py-2.5 bg-slate-50 border-b border-slate-200 flex items-center justify-between gap-2 text-xs">
             <span className="font-bold text-slate-800">
               {fields.find((f) => f.id === by)?.label}: <span className="font-mono">{group.match}</span>
@@ -800,7 +800,7 @@ const Duplicates: React.FC<{ onMerged: () => void }> = ({ onMerged }) => {
             <button
               onClick={() => merge(group)}
               disabled={busy === group.match}
-              className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#023b77] hover:bg-[#023b77]/90 text-white font-semibold cursor-pointer disabled:opacity-60"
+              className="flex items-center gap-1.5 px-3 py-1.5 bg-[#023b77] hover:bg-[#023b77]/90 text-white font-semibold cursor-pointer disabled:opacity-60"
             >
               {busy === group.match ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : <GitMerge className="w-3.5 h-3.5" />}
               {tr('Merge', 'एकत्र करा')}
@@ -877,19 +877,19 @@ const ImportPanel: React.FC = () => {
           <FileUp className="w-4 h-4 text-[#039583]" />
           {tr('Import a CharityERP export', 'CharityERP मधील फाइल आयात करा')}
         </h2>
-        <label className="block p-6 border-2 border-dashed border-slate-300 rounded-xl text-center cursor-pointer hover:border-[#039583] hover:bg-slate-50">
+        <label className="block p-6 border-2 border-dashed border-slate-300 text-center cursor-pointer hover:border-[#039583] hover:bg-slate-50">
           <input type="file" accept=".xlsx,.xls,.csv" className="hidden" onChange={(e) => setFile(e.target.files?.[0] ?? null)} />
           <IndianRupee className="w-6 h-6 text-slate-300 mx-auto mb-2" />
           <span className="font-semibold text-slate-700">{file ? file.name : tr('Choose an Excel or CSV file', 'Excel किंवा CSV फाइल निवडा')}</span>
           <span className="block text-[11px] text-slate-400 mt-1">.xlsx · .csv · .xls {tr('(up to 4 MB)', '(४ MB पर्यंत)')}</span>
         </label>
-        <button onClick={upload} disabled={!file || busy} className="w-full flex items-center justify-center gap-2 px-4 py-2.5 bg-slate-800 hover:bg-slate-700 text-white rounded-lg font-semibold cursor-pointer disabled:opacity-50">
+        <button onClick={upload} disabled={!file || busy} className="w-full flex items-center justify-center gap-2 px-4 py-2.5 bg-slate-800 hover:bg-slate-700 text-white font-semibold cursor-pointer disabled:opacity-50">
           {busy && <Loader2 className="w-3.5 h-3.5 animate-spin" />}
           {tr('Import', 'आयात करा')}
         </button>
         {error && <ErrorNote message={error} />}
         {results.map((r, i) => (
-          <div key={i} className="p-3 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-900 space-y-1">
+          <div key={i} className="p-3 bg-emerald-50 border border-emerald-200 text-emerald-900 space-y-1">
             <div className="font-bold">{r.file}</div>
             <div>
               {tr(

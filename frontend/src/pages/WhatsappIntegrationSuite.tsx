@@ -129,10 +129,10 @@ export const WhatsappIntegrationSuite: React.FC<WhatsappIntegrationSuiteProps> =
         </div>
 
         {/* Tab Switcher */}
-        <div className="flex items-center gap-1 p-1 bg-white border border-slate-200 rounded-xl text-xs shadow-2xs">
+        <div className="flex items-center gap-1 p-1 bg-white border border-slate-200 text-xs shadow-2xs">
           <button
             onClick={() => setSuiteTab('simulator')}
-            className={`px-3.5 py-1.5 rounded-lg font-bold transition-all ${
+            className={`px-3.5 py-1.5 font-bold transition-all ${
               suiteTab === 'simulator' ? 'bg-gradient-to-r from-[#023b77] to-[#039583] text-white shadow-xs' : 'text-slate-600 hover:text-slate-900'
             }`}
           >
@@ -140,7 +140,7 @@ export const WhatsappIntegrationSuite: React.FC<WhatsappIntegrationSuiteProps> =
           </button>
           <button
             onClick={() => setSuiteTab('templates')}
-            className={`px-3.5 py-1.5 rounded-lg font-bold transition-all ${
+            className={`px-3.5 py-1.5 font-bold transition-all ${
               suiteTab === 'templates' ? 'bg-gradient-to-r from-[#023b77] to-[#039583] text-white shadow-xs' : 'text-slate-600 hover:text-slate-900'
             }`}
           >
@@ -148,7 +148,7 @@ export const WhatsappIntegrationSuite: React.FC<WhatsappIntegrationSuiteProps> =
           </button>
           <button
             onClick={() => setSuiteTab('config')}
-            className={`px-3.5 py-1.5 rounded-lg font-bold transition-all ${
+            className={`px-3.5 py-1.5 font-bold transition-all ${
               suiteTab === 'config' ? 'bg-gradient-to-r from-[#023b77] to-[#039583] text-white shadow-xs' : 'text-slate-600 hover:text-slate-900'
             }`}
           >
@@ -161,7 +161,7 @@ export const WhatsappIntegrationSuite: React.FC<WhatsappIntegrationSuiteProps> =
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
           {/* Left Column: Direct Message Dispatcher (6 cols) */}
           <div className="lg:col-span-6 space-y-5">
-            <div className="p-5 rounded-2xl bg-white border border-slate-200 shadow-xs space-y-4">
+            <div className="p-5 bg-white border border-slate-200 shadow-xs space-y-4">
               <h3 className="text-sm font-bold text-slate-900 flex items-center gap-2">
                 <Send className="w-4 h-4 text-[#039583]" />
                 <span>{tr('Send Direct WhatsApp Message', 'थेट व्हॉट्सॲप संदेश पाठवा')}</span>
@@ -176,7 +176,7 @@ export const WhatsappIntegrationSuite: React.FC<WhatsappIntegrationSuiteProps> =
                       required
                       value={toName}
                       onChange={(e) => setToName(e.target.value)}
-                      className="w-full bg-slate-50 border border-slate-300 rounded-lg px-3 py-2 text-slate-900 focus:outline-none focus:border-[#039583]"
+                      className="w-full bg-slate-50 border border-slate-300 px-3 py-2 text-slate-900 focus:outline-none focus:border-[#039583]"
                     />
                   </div>
 
@@ -187,7 +187,7 @@ export const WhatsappIntegrationSuite: React.FC<WhatsappIntegrationSuiteProps> =
                       required
                       value={toPhone}
                       onChange={(e) => setToPhone(e.target.value)}
-                      className="w-full bg-slate-50 border border-slate-300 rounded-lg px-3 py-2 text-slate-900 font-mono focus:outline-none focus:border-[#039583]"
+                      className="w-full bg-slate-50 border border-slate-300 px-3 py-2 text-slate-900 font-mono focus:outline-none focus:border-[#039583]"
                     />
                   </div>
                 </div>
@@ -199,7 +199,7 @@ export const WhatsappIntegrationSuite: React.FC<WhatsappIntegrationSuiteProps> =
                   <select
                     value={selectedTemplate}
                     onChange={(e) => setSelectedTemplate(e.target.value)}
-                    className="w-full bg-slate-50 border border-slate-300 rounded-lg px-3 py-2 text-slate-900 focus:outline-none focus:border-[#039583]"
+                    className="w-full bg-slate-50 border border-slate-300 px-3 py-2 text-slate-900 focus:outline-none focus:border-[#039583]"
                   >
                     <option value="">{tr('Custom Freeform Message', 'स्वतःचा संदेश')}</option>
                     {templates.map((t) => (
@@ -218,14 +218,14 @@ export const WhatsappIntegrationSuite: React.FC<WhatsappIntegrationSuiteProps> =
                       value={outgoingText}
                       onChange={(e) => setOutgoingText(e.target.value)}
                       placeholder={tr('Type your WhatsApp message for the CSR representative...', 'सीएसआर प्रतिनिधीसाठी व्हॉट्सॲप संदेश लिहा...')}
-                      className="w-full bg-slate-50 border border-slate-300 rounded-lg px-3 py-2 text-slate-900 focus:outline-none focus:border-[#039583]"
+                      className="w-full bg-slate-50 border border-slate-300 px-3 py-2 text-slate-900 focus:outline-none focus:border-[#039583]"
                     />
                   </div>
                 )}
 
                 <button
                   type="submit"
-                  className="w-full py-2.5 bg-gradient-to-r from-[#023b77] to-[#039583] hover:opacity-95 text-white font-bold rounded-xl transition-all flex items-center justify-center gap-2 shadow-xs"
+                  className="w-full py-2.5 bg-gradient-to-r from-[#023b77] to-[#039583] hover:opacity-95 text-white font-bold transition-all flex items-center justify-center gap-2 shadow-xs"
                 >
                   <Send className="w-4 h-4" />
                   <span>{tr('Send WhatsApp Message', 'व्हॉट्सॲप संदेश पाठवा')}</span>
@@ -234,13 +234,13 @@ export const WhatsappIntegrationSuite: React.FC<WhatsappIntegrationSuiteProps> =
             </div>
 
             {/* Simulated Incoming Message Trigger */}
-            <div className="p-5 rounded-2xl bg-white border border-slate-200 shadow-xs space-y-3">
+            <div className="p-5 bg-white border border-slate-200 shadow-xs space-y-3">
               <div className="flex items-center justify-between">
                 <h3 className="text-sm font-bold text-slate-900 flex items-center gap-2">
                   <Bot className="w-4 h-4 text-[#039583]" />
                   <span>{tr('Simulate Incoming Donor WhatsApp Message', 'दात्याकडून येणाऱ्या संदेशाचा सराव')}</span>
                 </h3>
-                <span className="text-[10px] font-bold text-[#039583] bg-[#039583]/15 px-2 py-0.5 rounded">
+                <span className="text-[10px] font-bold text-[#039583] bg-[#039583]/15 px-2 py-0.5">
                   {tr('AI Auto-Reply Active', 'एआय स्वयं-उत्तर सक्रिय')}
                 </span>
               </div>
@@ -251,13 +251,13 @@ export const WhatsappIntegrationSuite: React.FC<WhatsappIntegrationSuiteProps> =
                   value={incomingText}
                   onChange={(e) => setIncomingText(e.target.value)}
                   placeholder={tr('e.g. Can you send the updated proposal and 80G tax receipt?', 'उदा. सुधारित प्रस्ताव व 80G कर पावती पाठवू शकाल का?')}
-                  className="w-full bg-slate-50 border border-slate-300 rounded-lg px-3 py-2 text-slate-900 focus:outline-none focus:border-[#039583]"
+                  className="w-full bg-slate-50 border border-slate-300 px-3 py-2 text-slate-900 focus:outline-none focus:border-[#039583]"
                 />
 
                 <button
                   type="submit"
                   disabled={simulating}
-                  className="w-full py-2 bg-slate-100 hover:bg-slate-200 text-[#023b77] font-bold rounded-xl transition-colors flex items-center justify-center gap-2 border border-slate-200"
+                  className="w-full py-2 bg-slate-100 hover:bg-slate-200 text-[#023b77] font-bold transition-colors flex items-center justify-center gap-2 border border-slate-200"
                 >
                   {simulating ? (
                     <RefreshCw className="w-4 h-4 animate-spin text-[#039583]" />
@@ -272,7 +272,7 @@ export const WhatsappIntegrationSuite: React.FC<WhatsappIntegrationSuiteProps> =
 
           {/* Right Column: Smartphone Chat Preview (6 cols) */}
           <div className="lg:col-span-6 flex justify-center">
-            <div className="w-full max-w-sm rounded-[36px] bg-slate-900 border-4 border-slate-800 shadow-xl overflow-hidden flex flex-col h-[580px]">
+            <div className="w-full max-w-sm bg-slate-900 border-4 border-slate-800 shadow-xl overflow-hidden flex flex-col h-[580px]">
               {/* Phone Header */}
               <div className="bg-gradient-to-r from-[#023b77] to-[#039583] px-4 py-3 flex items-center justify-between text-white shrink-0">
                 <div className="flex items-center gap-2.5">
@@ -302,14 +302,14 @@ export const WhatsappIntegrationSuite: React.FC<WhatsappIntegrationSuiteProps> =
                       className={`flex flex-col ${isOutbound ? 'items-end' : 'items-start'}`}
                     >
                       <div
-                        className={`max-w-[82%] p-2.5 rounded-2xl text-xs space-y-1 shadow-xs ${
+                        className={`max-w-[82%] p-2.5 text-xs space-y-1 shadow-xs ${
                           isOutbound
-                            ? 'bg-gradient-to-tr from-[#023b77] to-[#039583] text-white rounded-br-none'
-                            : 'bg-white text-slate-900 rounded-bl-none border border-slate-200'
+                            ? 'bg-gradient-to-tr from-[#023b77] to-[#039583] text-white'
+                            : 'bg-white text-slate-900 border border-slate-200'
                         }`}
                       >
                         {m.templateName && (
-                          <div className="text-[9px] font-bold uppercase tracking-wider text-teal-100 bg-black/20 px-1.5 py-0.5 rounded inline-block">
+                          <div className="text-[9px] font-bold uppercase tracking-wider text-teal-100 bg-black/20 px-1.5 py-0.5 inline-block">
                             {tr('Template:', 'साचा:')} {m.templateName}
                           </div>
                         )}
@@ -349,22 +349,22 @@ export const WhatsappIntegrationSuite: React.FC<WhatsappIntegrationSuiteProps> =
         <div className="space-y-4">
           <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
             {templates.map((tpl) => (
-              <div key={tpl.id} className="p-5 rounded-2xl bg-white border border-slate-200 shadow-xs space-y-3 text-xs">
+              <div key={tpl.id} className="p-5 bg-white border border-slate-200 shadow-xs space-y-3 text-xs">
                 <div className="flex items-center justify-between">
                   <span className="font-bold text-slate-900 text-sm">{tplName(tpl)}</span>
-                  <span className="text-[10px] font-bold px-2 py-0.5 rounded bg-[#039583]/15 text-[#039583] border border-[#039583]/30">
+                  <span className="text-[10px] font-bold px-2 py-0.5 bg-[#039583]/15 text-[#039583] border border-[#039583]/30">
                     {tv(tpl.status ?? 'Approved')}
                   </span>
                 </div>
 
-                <div className="p-3 rounded-xl bg-slate-50 border border-slate-200 text-slate-700 leading-relaxed font-mono text-[11px]">
+                <div className="p-3 bg-slate-50 border border-slate-200 text-slate-700 leading-relaxed font-mono text-[11px]">
                   {tplBody(tpl)}
                 </div>
 
                 {tpl.buttons && (
                   <div className="flex flex-wrap gap-1.5">
                     {tpl.buttons.map((b) => (
-                      <span key={b} className="bg-slate-100 border border-slate-200 text-[#023b77] text-[10px] font-bold px-2 py-1 rounded">
+                      <span key={b} className="bg-slate-100 border border-slate-200 text-[#023b77] text-[10px] font-bold px-2 py-1">
                         {tr('Button:', 'बटण:')} {b}
                       </span>
                     ))}
@@ -377,7 +377,7 @@ export const WhatsappIntegrationSuite: React.FC<WhatsappIntegrationSuiteProps> =
       )}
 
       {suiteTab === 'config' && (
-        <div className="p-6 rounded-2xl bg-white border border-slate-200 shadow-xs max-w-2xl space-y-4 text-xs text-slate-900">
+        <div className="p-6 bg-white border border-slate-200 shadow-xs max-w-2xl space-y-4 text-xs text-slate-900">
           <h3 className="text-sm font-bold text-slate-900">{tr('WhatsApp Outreach Credentials', 'व्हॉट्सॲप संपर्क प्रवेश तपशील')}</h3>
 
           <div className="space-y-3 font-mono">
@@ -387,7 +387,7 @@ export const WhatsappIntegrationSuite: React.FC<WhatsappIntegrationSuiteProps> =
                 type="text"
                 readOnly
                 value="109283749201948"
-                className="w-full bg-slate-50 border border-slate-200 rounded-lg px-3 py-2 text-[#039583] font-bold"
+                className="w-full bg-slate-50 border border-slate-200 px-3 py-2 text-[#039583] font-bold"
               />
             </div>
 
@@ -397,7 +397,7 @@ export const WhatsappIntegrationSuite: React.FC<WhatsappIntegrationSuiteProps> =
                 type="text"
                 readOnly
                 value="palawi_secret_verify_2026"
-                className="w-full bg-slate-50 border border-slate-200 rounded-lg px-3 py-2 text-[#023b77] font-bold"
+                className="w-full bg-slate-50 border border-slate-200 px-3 py-2 text-[#023b77] font-bold"
               />
             </div>
           </div>

@@ -21,7 +21,7 @@ const Cell: React.FC<{ text: string }> = ({ text }) => {
       {parts.map((part, i) => (
         <React.Fragment key={i}>
           {part}
-          {i < parts.length - 1 && <mark className="bg-amber-100 text-amber-800 rounded px-0.5">[?]</mark>}
+          {i < parts.length - 1 && <mark className="bg-amber-100 text-amber-800 px-0.5">[?]</mark>}
         </React.Fragment>
       ))}
     </>
@@ -42,7 +42,7 @@ const EntriesTable: React.FC<{ table: RegisterTable; query: string }> = ({ table
           {table.note && <p className="text-[11px] text-slate-500">{table.note}</p>}
         </div>
       )}
-      <div className="overflow-x-auto border border-slate-200 rounded-lg max-h-[28rem]">
+      <div className="overflow-x-auto border border-slate-200 max-h-[28rem]">
         <table className="w-full text-left text-[11px] text-slate-800">
           <thead className="bg-slate-100 text-slate-700 font-bold sticky top-0">
             <tr>
@@ -100,7 +100,7 @@ export const RegisterEntriesViewer: React.FC<{ docId: string }> = ({ docId }) =>
 
   if (error) {
     return (
-      <div className="p-3 bg-rose-50 border border-rose-200 rounded-lg text-[11px] text-rose-800 flex items-center gap-2">
+      <div className="p-3 bg-rose-50 border border-rose-200 text-[11px] text-rose-800 flex items-center gap-2">
         <AlertTriangle className="w-4 h-4 shrink-0" />
         {error}
       </div>
@@ -116,15 +116,15 @@ export const RegisterEntriesViewer: React.FC<{ docId: string }> = ({ docId }) =>
   }
   const query = search.trim().toLowerCase();
   return (
-    <div className="space-y-3 p-3 bg-slate-50 rounded-xl border border-slate-200">
-      {entries.note && <p className="text-[11px] text-amber-800 bg-amber-50 border border-amber-200 rounded-lg p-2">{entries.note}</p>}
+    <div className="space-y-3 p-3 bg-slate-50 border border-slate-200">
+      {entries.note && <p className="text-[11px] text-amber-800 bg-amber-50 border border-amber-200 p-2">{entries.note}</p>}
       <div className="relative">
         <Search className="w-3.5 h-3.5 text-slate-400 absolute left-2.5 top-2" />
         <input
           value={search}
           onChange={(e) => setSearch(e.target.value)}
           placeholder={tr('Search these entries…', 'या नोंदींमध्ये शोधा…')}
-          className="w-full bg-white border border-slate-200 rounded-lg pl-8 pr-3 py-1.5 text-[11px] text-slate-800 focus:outline-none focus:border-[#039583]"
+          className="w-full bg-white border border-slate-200 pl-8 pr-3 py-1.5 text-[11px] text-slate-800 focus:outline-none focus:border-[#039583]"
         />
       </div>
       {entries.tables.map((table, i) => (

@@ -136,7 +136,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
                   title={compact ? item.label : undefined}
                   aria-label={item.label}
                   aria-current={isActive ? 'page' : undefined}
-                  className={`w-full flex items-center rounded-xl text-left transition-all ${
+                  className={`w-full flex items-center text-left transition-all ${
                     compact ? 'justify-center p-2' : 'gap-3 p-2.5'
                   } ${
                     isActive
@@ -145,7 +145,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
                   }`}
                 >
                   <div
-                    className={`p-1.5 rounded-lg transition-colors shrink-0 ${
+                    className={`p-1.5 transition-colors shrink-0 ${
                       isActive
                         ? 'bg-gradient-to-tr from-[#023b77] to-[#039583] text-white shadow-xs'
                         : item.highlight
@@ -197,7 +197,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
             title={collapseLabel}
             aria-label={collapseLabel}
             aria-expanded={!collapsed}
-            className="p-2 rounded-lg text-slate-500 hover:bg-slate-100 hover:text-[#023b77] transition-colors"
+            className="p-2 text-slate-500 hover:bg-slate-100 hover:text-[#023b77] transition-colors"
           >
             {collapsed ? <PanelLeftOpen className="w-4 h-4" /> : <PanelLeftClose className="w-4 h-4" />}
           </button>
@@ -225,7 +225,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
             <button
               onClick={onCloseMobile}
               aria-label={tr('Close menu', 'मेनू बंद करा')}
-              className="p-2 -mr-2 rounded-lg text-slate-500 hover:bg-slate-100"
+              className="p-2 -mr-2 text-slate-500 hover:bg-slate-100"
             >
               <X className="w-5 h-5" />
             </button>

@@ -168,7 +168,7 @@ export const CsrPartnerDatabase: React.FC<CsrPartnerDatabaseProps> = ({
 
         <button
           onClick={handleOpenAddModal}
-          className="inline-flex items-center gap-2 px-4 py-2 text-xs font-bold text-white bg-gradient-to-r from-[#023b77] to-[#039583] hover:opacity-95 rounded-xl transition-all shadow-xs shrink-0"
+          className="inline-flex items-center gap-2 px-4 py-2 text-xs font-bold text-white bg-gradient-to-r from-[#023b77] to-[#039583] hover:opacity-95 transition-all shadow-xs shrink-0"
         >
           <Plus className="w-4 h-4" />
           <span>{tr('Add Record', 'नोंद जोडा')}</span>
@@ -176,7 +176,7 @@ export const CsrPartnerDatabase: React.FC<CsrPartnerDatabaseProps> = ({
       </div>
 
       {/* Filters & Search Toolbar */}
-      <div className="p-4 rounded-xl bg-white border border-slate-200 shadow-2xs flex flex-col lg:flex-row items-stretch lg:items-center justify-between gap-3 text-xs">
+      <div className="p-4 bg-white border border-slate-200 shadow-2xs flex flex-col lg:flex-row items-stretch lg:items-center justify-between gap-3 text-xs">
         <div className="relative flex-1">
           <Search className="w-4 h-4 text-slate-400 absolute left-3 top-2.5" />
           <input
@@ -184,7 +184,7 @@ export const CsrPartnerDatabase: React.FC<CsrPartnerDatabaseProps> = ({
             placeholder={tr('Search partners, sectors, requirements...', 'भागीदार, क्षेत्र, अटी शोधा...')}
             value={search}
             onChange={(e) => setSearch(e.target.value)}
-            className="w-full bg-slate-50 border border-slate-200 rounded-lg pl-9 pr-4 py-2 text-slate-800 placeholder-slate-400 focus:outline-none focus:border-[#039583]"
+            className="w-full bg-slate-50 border border-slate-200 pl-9 pr-4 py-2 text-slate-800 placeholder-slate-400 focus:outline-none focus:border-[#039583]"
           />
         </div>
 
@@ -193,7 +193,7 @@ export const CsrPartnerDatabase: React.FC<CsrPartnerDatabaseProps> = ({
           <select
             value={selectedPriority}
             onChange={(e) => setSelectedPriority(e.target.value)}
-            className="bg-slate-50 border border-slate-200 rounded-lg px-3 py-2 text-slate-700 focus:outline-none focus:border-[#039583]"
+            className="bg-slate-50 border border-slate-200 px-3 py-2 text-slate-700 focus:outline-none focus:border-[#039583]"
           >
             <option value="All">{tr('All Priorities', 'सर्व प्राधान्य')}</option>
             <option value="High">{tr('High Priority', 'उच्च प्राधान्य')}</option>
@@ -205,7 +205,7 @@ export const CsrPartnerDatabase: React.FC<CsrPartnerDatabaseProps> = ({
           <select
             value={selectedStatus}
             onChange={(e) => setSelectedStatus(e.target.value)}
-            className="bg-slate-50 border border-slate-200 rounded-lg px-3 py-2 text-slate-700 focus:outline-none focus:border-[#039583]"
+            className="bg-slate-50 border border-slate-200 px-3 py-2 text-slate-700 focus:outline-none focus:border-[#039583]"
           >
             <option value="All">{tr('All Statuses', 'सर्व स्थिती')}</option>
             <option value="Prospective">{tv('Prospective')}</option>
@@ -220,7 +220,7 @@ export const CsrPartnerDatabase: React.FC<CsrPartnerDatabaseProps> = ({
           <select
             value={selectedFocus}
             onChange={(e) => setSelectedFocus(e.target.value)}
-            className="bg-slate-50 border border-slate-200 rounded-lg px-3 py-2 text-slate-700 focus:outline-none focus:border-[#039583]"
+            className="bg-slate-50 border border-slate-200 px-3 py-2 text-slate-700 focus:outline-none focus:border-[#039583]"
           >
             <option value="All">{tr('All Focus Areas', 'सर्व कार्यक्षेत्रे')}</option>
             {allFocusAreas.map((fa) => (
@@ -239,7 +239,7 @@ export const CsrPartnerDatabase: React.FC<CsrPartnerDatabaseProps> = ({
             {tr('Loading records...', 'नोंदी लोड होत आहेत...')}
           </div>
         ) : partners.length === 0 ? (
-          <div className="p-12 text-center bg-white border border-slate-200 rounded-2xl space-y-3">
+          <div className="p-12 text-center bg-white border border-slate-200 space-y-3">
             <Building2 className="w-8 h-8 text-slate-400 mx-auto" />
             <p className="text-sm font-bold text-slate-800">{tr('No matching partners found', 'जुळणारे भागीदार सापडले नाहीत')}</p>
           </div>
@@ -247,7 +247,7 @@ export const CsrPartnerDatabase: React.FC<CsrPartnerDatabaseProps> = ({
           partners.map((partner) => (
             <div
               key={partner.id}
-              className="p-5 rounded-2xl bg-white border border-slate-200 shadow-xs hover:border-[#039583]/60 transition-all space-y-4"
+              className="p-5 bg-white border border-slate-200 shadow-xs hover:border-[#039583]/60 transition-all space-y-4"
             >
               {/* Header Info */}
               <div className="flex flex-col md:flex-row md:items-start justify-between gap-3">
@@ -258,13 +258,13 @@ export const CsrPartnerDatabase: React.FC<CsrPartnerDatabaseProps> = ({
                     </h3>
 
                     {/* Sector Badge */}
-                    <span className="text-[11px] font-semibold text-slate-600 bg-slate-100 px-2.5 py-0.5 rounded-md">
+                    <span className="text-[11px] font-semibold text-slate-600 bg-slate-100 px-2.5 py-0.5">
                       {partner.sector || tv((partner as any).city)}
                     </span>
 
                     {/* Priority Badge */}
                     <span
-                      className={`text-[10px] font-bold px-2 py-0.5 rounded ${
+                      className={`text-[10px] font-bold px-2 py-0.5 ${
                         partner.priority === 'High'
                           ? 'bg-rose-100 text-rose-700 border border-rose-200'
                           : partner.priority === 'Medium'
@@ -276,7 +276,7 @@ export const CsrPartnerDatabase: React.FC<CsrPartnerDatabaseProps> = ({
                     </span>
 
                     {/* Status Badge */}
-                    <span className="text-[11px] font-bold text-[#039583] bg-[#039583]/15 border border-[#039583]/30 px-2.5 py-0.5 rounded-md">
+                    <span className="text-[11px] font-bold text-[#039583] bg-[#039583]/15 border border-[#039583]/30 px-2.5 py-0.5">
                       {tv(partner.status)}
                     </span>
                   </div>
@@ -294,7 +294,7 @@ export const CsrPartnerDatabase: React.FC<CsrPartnerDatabaseProps> = ({
                 </div>
 
                 {/* Financials */}
-                <div className="flex items-center gap-4 shrink-0 bg-slate-50 p-3 rounded-xl border border-slate-200 text-xs">
+                <div className="flex items-center gap-4 shrink-0 bg-slate-50 p-3 border border-slate-200 text-xs">
                   <div className="text-right">
                     <p className="text-[10px] text-slate-500 uppercase font-bold">{tr('Annual CSR Budget', 'वार्षिक सीएसआर अंदाजपत्रक')}</p>
                     <p className="font-mono font-extrabold text-slate-900 text-sm">
@@ -312,7 +312,7 @@ export const CsrPartnerDatabase: React.FC<CsrPartnerDatabaseProps> = ({
               </div>
 
               {/* Eligibility Notes Callout Box */}
-              <div className="p-3.5 rounded-xl bg-slate-50 border border-slate-200 text-xs space-y-1">
+              <div className="p-3.5 bg-slate-50 border border-slate-200 text-xs space-y-1">
                 <div className="flex items-center justify-between text-slate-500">
                   <span className="font-bold text-slate-800 flex items-center gap-1.5">
                     <FileText className="w-3.5 h-3.5 text-[#039583]" />
@@ -360,7 +360,7 @@ export const CsrPartnerDatabase: React.FC<CsrPartnerDatabaseProps> = ({
                         tr(`Hello ${partner.primaryContactName}, regarding ${partner.companyName}...`, `नमस्कार ${partner.primaryContactName}, ${partner.companyName} संदर्भात...`)
                       )
                     }
-                    className="flex items-center gap-1.5 px-3 py-1.5 text-xs font-bold text-white bg-gradient-to-r from-[#023b77] to-[#039583] hover:opacity-90 rounded-lg transition-all shadow-2xs"
+                    className="flex items-center gap-1.5 px-3 py-1.5 text-xs font-bold text-white bg-gradient-to-r from-[#023b77] to-[#039583] hover:opacity-90 transition-all shadow-2xs"
                   >
                     <MessageSquare className="w-3.5 h-3.5" />
                     <span>{tr('WhatsApp', 'व्हॉट्सॲप')}</span>
@@ -368,7 +368,7 @@ export const CsrPartnerDatabase: React.FC<CsrPartnerDatabaseProps> = ({
 
                   <button
                     onClick={() => handleOpenEditModal(partner)}
-                    className="p-1.5 text-slate-500 hover:text-slate-900 bg-slate-100 hover:bg-slate-200 rounded-lg transition-colors"
+                    className="p-1.5 text-slate-500 hover:text-slate-900 bg-slate-100 hover:bg-slate-200 transition-colors"
                     title={tr('Edit Record', 'नोंद संपादित करा')}
                   >
                     <Edit2 className="w-3.5 h-3.5" />
@@ -376,7 +376,7 @@ export const CsrPartnerDatabase: React.FC<CsrPartnerDatabaseProps> = ({
 
                   <button
                     onClick={() => handleDeletePartner(partner.id)}
-                    className="p-1.5 text-slate-500 hover:text-rose-600 bg-slate-100 hover:bg-slate-200 rounded-lg transition-colors"
+                    className="p-1.5 text-slate-500 hover:text-rose-600 bg-slate-100 hover:bg-slate-200 transition-colors"
                     title={tr('Delete Record', 'नोंद हटवा')}
                   >
                     <Trash2 className="w-3.5 h-3.5" />
@@ -391,7 +391,7 @@ export const CsrPartnerDatabase: React.FC<CsrPartnerDatabaseProps> = ({
       {/* Add / Edit CSR Partner Modal */}
       {showModal && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-xs">
-          <div className="bg-white border border-slate-200 rounded-2xl w-full max-w-2xl p-6 space-y-4 max-h-[90vh] overflow-y-auto shadow-xl text-slate-900">
+          <div className="bg-white border border-slate-200 w-full max-w-2xl p-6 space-y-4 max-h-[90vh] overflow-y-auto shadow-xl text-slate-900">
             <h2 className="text-lg font-bold text-slate-900">
               {editingPartner ? tr('Edit Record', 'नोंद संपादित करा') : tr('Add Record', 'नोंद जोडा')}
             </h2>
@@ -405,7 +405,7 @@ export const CsrPartnerDatabase: React.FC<CsrPartnerDatabaseProps> = ({
                     required
                     value={companyName}
                     onChange={(e) => setCompanyName(e.target.value)}
-                    className="w-full bg-slate-50 border border-slate-300 rounded-lg px-3 py-2 text-slate-900 focus:border-[#039583] focus:outline-none"
+                    className="w-full bg-slate-50 border border-slate-300 px-3 py-2 text-slate-900 focus:border-[#039583] focus:outline-none"
                   />
                 </div>
 
@@ -416,7 +416,7 @@ export const CsrPartnerDatabase: React.FC<CsrPartnerDatabaseProps> = ({
                     required
                     value={sector}
                     onChange={(e) => setSector(e.target.value)}
-                    className="w-full bg-slate-50 border border-slate-300 rounded-lg px-3 py-2 text-slate-900 focus:border-[#039583] focus:outline-none"
+                    className="w-full bg-slate-50 border border-slate-300 px-3 py-2 text-slate-900 focus:border-[#039583] focus:outline-none"
                   />
                 </div>
 
@@ -427,7 +427,7 @@ export const CsrPartnerDatabase: React.FC<CsrPartnerDatabaseProps> = ({
                     required
                     value={annualCsrBudget}
                     onChange={(e) => setAnnualCsrBudget(Number(e.target.value))}
-                    className="w-full bg-slate-50 border border-slate-300 rounded-lg px-3 py-2 text-slate-900 font-mono focus:border-[#039583] focus:outline-none"
+                    className="w-full bg-slate-50 border border-slate-300 px-3 py-2 text-slate-900 font-mono focus:border-[#039583] focus:outline-none"
                   />
                 </div>
 
@@ -438,7 +438,7 @@ export const CsrPartnerDatabase: React.FC<CsrPartnerDatabaseProps> = ({
                     required
                     value={maxGrantAmount}
                     onChange={(e) => setMaxGrantAmount(Number(e.target.value))}
-                    className="w-full bg-slate-50 border border-slate-300 rounded-lg px-3 py-2 text-slate-900 font-mono focus:border-[#039583] focus:outline-none"
+                    className="w-full bg-slate-50 border border-slate-300 px-3 py-2 text-slate-900 font-mono focus:border-[#039583] focus:outline-none"
                   />
                 </div>
 
@@ -447,7 +447,7 @@ export const CsrPartnerDatabase: React.FC<CsrPartnerDatabaseProps> = ({
                   <select
                     value={priority}
                     onChange={(e) => setPriority(e.target.value as CSRPriority)}
-                    className="w-full bg-slate-50 border border-slate-300 rounded-lg px-3 py-2 text-slate-900 focus:border-[#039583] focus:outline-none"
+                    className="w-full bg-slate-50 border border-slate-300 px-3 py-2 text-slate-900 focus:border-[#039583] focus:outline-none"
                   >
                     <option value="High">{tr('High Priority', 'उच्च प्राधान्य')}</option>
                     <option value="Medium">{tr('Medium Priority', 'मध्यम प्राधान्य')}</option>
@@ -460,7 +460,7 @@ export const CsrPartnerDatabase: React.FC<CsrPartnerDatabaseProps> = ({
                   <select
                     value={status}
                     onChange={(e) => setStatus(e.target.value as CSRStatus)}
-                    className="w-full bg-slate-50 border border-slate-300 rounded-lg px-3 py-2 text-slate-900 focus:border-[#039583] focus:outline-none"
+                    className="w-full bg-slate-50 border border-slate-300 px-3 py-2 text-slate-900 focus:border-[#039583] focus:outline-none"
                   >
                     <option value="Prospective">{tv('Prospective')}</option>
                     <option value="Contacted">{tv('Contacted')}</option>
@@ -479,7 +479,7 @@ export const CsrPartnerDatabase: React.FC<CsrPartnerDatabaseProps> = ({
                   required
                   value={eligibilityNotes}
                   onChange={(e) => setEligibilityNotes(e.target.value)}
-                  className="w-full bg-slate-50 border border-slate-300 rounded-lg px-3 py-2 text-slate-900 focus:border-[#039583] focus:outline-none"
+                  className="w-full bg-slate-50 border border-slate-300 px-3 py-2 text-slate-900 focus:border-[#039583] focus:outline-none"
                 />
               </div>
 
@@ -491,7 +491,7 @@ export const CsrPartnerDatabase: React.FC<CsrPartnerDatabaseProps> = ({
                     required
                     value={contactName}
                     onChange={(e) => setContactName(e.target.value)}
-                    className="w-full bg-slate-50 border border-slate-300 rounded-lg px-3 py-2 text-slate-900 focus:border-[#039583] focus:outline-none"
+                    className="w-full bg-slate-50 border border-slate-300 px-3 py-2 text-slate-900 focus:border-[#039583] focus:outline-none"
                   />
                 </div>
 
@@ -502,7 +502,7 @@ export const CsrPartnerDatabase: React.FC<CsrPartnerDatabaseProps> = ({
                     required
                     value={contactEmail}
                     onChange={(e) => setContactEmail(e.target.value)}
-                    className="w-full bg-slate-50 border border-slate-300 rounded-lg px-3 py-2 text-slate-900 focus:border-[#039583] focus:outline-none"
+                    className="w-full bg-slate-50 border border-slate-300 px-3 py-2 text-slate-900 focus:border-[#039583] focus:outline-none"
                   />
                 </div>
 
@@ -513,7 +513,7 @@ export const CsrPartnerDatabase: React.FC<CsrPartnerDatabaseProps> = ({
                     required
                     value={contactPhone}
                     onChange={(e) => setContactPhone(e.target.value)}
-                    className="w-full bg-slate-50 border border-slate-300 rounded-lg px-3 py-2 text-slate-900 font-mono focus:border-[#039583] focus:outline-none"
+                    className="w-full bg-slate-50 border border-slate-300 px-3 py-2 text-slate-900 font-mono focus:border-[#039583] focus:outline-none"
                   />
                 </div>
               </div>
@@ -526,7 +526,7 @@ export const CsrPartnerDatabase: React.FC<CsrPartnerDatabaseProps> = ({
                     required
                     value={nextStep}
                     onChange={(e) => setNextStep(e.target.value)}
-                    className="w-full bg-slate-50 border border-slate-300 rounded-lg px-3 py-2 text-slate-900 focus:border-[#039583] focus:outline-none"
+                    className="w-full bg-slate-50 border border-slate-300 px-3 py-2 text-slate-900 focus:border-[#039583] focus:outline-none"
                   />
                 </div>
 
@@ -537,7 +537,7 @@ export const CsrPartnerDatabase: React.FC<CsrPartnerDatabaseProps> = ({
                     required
                     value={nextStepDueDate}
                     onChange={(e) => setNextStepDueDate(e.target.value)}
-                    className="w-full bg-slate-50 border border-slate-300 rounded-lg px-3 py-2 text-slate-900 focus:border-[#039583] focus:outline-none"
+                    className="w-full bg-slate-50 border border-slate-300 px-3 py-2 text-slate-900 focus:border-[#039583] focus:outline-none"
                   />
                 </div>
               </div>
@@ -552,7 +552,7 @@ export const CsrPartnerDatabase: React.FC<CsrPartnerDatabaseProps> = ({
                 </button>
                 <button
                   type="submit"
-                  className="px-4 py-2 bg-gradient-to-r from-[#023b77] to-[#039583] text-white font-bold rounded-lg shadow-xs"
+                  className="px-4 py-2 bg-gradient-to-r from-[#023b77] to-[#039583] text-white font-bold shadow-xs"
                 >
                   {tr('Save', 'जतन करा')}
                 </button>

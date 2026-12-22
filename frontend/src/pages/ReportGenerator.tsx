@@ -104,13 +104,13 @@ export const ReportGenerator: React.FC = () => {
       </div>
 
       {/* Controls & Filter Bar */}
-      <div className="bg-white border border-slate-200 rounded-2xl p-4 shadow-2xs grid grid-cols-1 md:grid-cols-4 gap-3 text-xs">
+      <div className="bg-white border border-slate-200 p-4 shadow-2xs grid grid-cols-1 md:grid-cols-4 gap-3 text-xs">
         <div>
           <label className="block text-slate-700 font-bold mb-1">{tr('Select Report Type', 'अहवालाचा प्रकार निवडा')}</label>
           <select
             value={reportType}
             onChange={(e) => setReportType(e.target.value)}
-            className="w-full bg-slate-50 border border-slate-200 rounded-lg p-2.5 font-medium text-slate-800 focus:outline-none focus:border-[#039583]"
+            className="w-full bg-slate-50 border border-slate-200 p-2.5 font-medium text-slate-800 focus:outline-none focus:border-[#039583]"
           >
             <option value="audit">{tr('Consolidated CSR & Operational Audit', 'एकत्रित सीएसआर व कामकाज लेखापरीक्षण')}</option>
             <option value="80g">{tr('80G Statutory Tax Exemption Report', '80G वैधानिक कर सवलत अहवाल')}</option>
@@ -122,7 +122,7 @@ export const ReportGenerator: React.FC = () => {
           <select
             value={dateRange}
             onChange={(e) => setDateRange(e.target.value)}
-            className="w-full bg-slate-50 border border-slate-200 rounded-lg p-2.5 font-medium text-slate-800 focus:outline-none focus:border-[#039583]"
+            className="w-full bg-slate-50 border border-slate-200 p-2.5 font-medium text-slate-800 focus:outline-none focus:border-[#039583]"
           >
             <option value="2026-ytd">{tr('01-Jan-2026 to 30-Sep-2026 (Full YTD)', '०१ जानेवारी २०२६ ते ३० सप्टेंबर २०२६ (वर्षारंभापासून)')}</option>
             <option value="q3-2026">{tr('Q3 2026 (Jul - Sep 2026)', 'तिसरी तिमाही २०२६ (जुलै - सप्टेंबर)')}</option>
@@ -135,7 +135,7 @@ export const ReportGenerator: React.FC = () => {
           <select
             value={reportLang}
             onChange={(e) => setReportLang(e.target.value as any)}
-            className="w-full bg-slate-50 border border-slate-200 rounded-lg p-2.5 font-medium text-slate-800 focus:outline-none focus:border-[#039583]"
+            className="w-full bg-slate-50 border border-slate-200 p-2.5 font-medium text-slate-800 focus:outline-none focus:border-[#039583]"
           >
             <option value="en">English</option>
             <option value="mr">मराठी</option>
@@ -145,7 +145,7 @@ export const ReportGenerator: React.FC = () => {
         <div className="flex items-end gap-2">
           <button
             onClick={handleGenerateReport}
-            className="flex-1 py-2.5 bg-[#023b77] hover:bg-[#023b77]/90 text-white font-bold rounded-lg transition-colors flex items-center justify-center gap-1.5"
+            className="flex-1 py-2.5 bg-[#023b77] hover:bg-[#023b77]/90 text-white font-bold transition-colors flex items-center justify-center gap-1.5"
           >
             <BarChart2 className="w-3.5 h-3.5" />
             <span>{tr('Update Report', 'अहवाल अद्ययावत करा')}</span>
@@ -155,11 +155,11 @@ export const ReportGenerator: React.FC = () => {
 
       {/* Report Canvas Display */}
       {loading ? (
-        <div className="p-12 text-center text-slate-500 font-medium text-sm bg-white rounded-2xl border border-slate-200">
+        <div className="p-12 text-center text-slate-500 font-medium text-sm bg-white border border-slate-200">
           {tr('Compiling report data...', 'अहवाल तयार होत आहे...')}
         </div>
       ) : generatedReport ? (
-        <div className="bg-white border border-slate-200 rounded-2xl p-6 shadow-xs space-y-6">
+        <div className="bg-white border border-slate-200 p-6 shadow-xs space-y-6">
           {/* Action Header */}
           <div className="flex items-center justify-between border-b border-slate-100 pb-3">
             <div className="flex items-center gap-2 text-xs font-bold text-slate-900">
@@ -170,7 +170,7 @@ export const ReportGenerator: React.FC = () => {
             <div className="flex items-center gap-2 text-xs">
               <button
                 onClick={() => window.print()}
-                className="px-3 py-1.5 bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold rounded-lg flex items-center gap-1.5 transition-colors"
+                className="px-3 py-1.5 bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold flex items-center gap-1.5 transition-colors"
               >
                 <Printer className="w-3.5 h-3.5" />
                 <span>{tr('Print / PDF', 'प्रिंट / PDF')}</span>
@@ -178,7 +178,7 @@ export const ReportGenerator: React.FC = () => {
 
               <button
                 onClick={handleDownloadCsv}
-                className="px-3 py-1.5 bg-[#039583] hover:bg-[#039583]/90 text-white font-bold rounded-lg flex items-center gap-1.5 transition-colors shadow-2xs"
+                className="px-3 py-1.5 bg-[#039583] hover:bg-[#039583]/90 text-white font-bold flex items-center gap-1.5 transition-colors shadow-2xs"
               >
                 <Download className="w-3.5 h-3.5" />
                 <span>{tr('Export CSV', 'CSV डाउनलोड करा')}</span>
@@ -187,7 +187,7 @@ export const ReportGenerator: React.FC = () => {
           </div>
 
           {/* Printable Report Document Sheet */}
-          <div className="p-6 bg-slate-50/50 border border-slate-200 rounded-xl space-y-6 text-xs text-slate-800 leading-relaxed font-sans">
+          <div className="p-6 bg-slate-50/50 border border-slate-200 space-y-6 text-xs text-slate-800 leading-relaxed font-sans">
             {/* Header Block */}
             <div className="border-b-2 border-[#023b77] pb-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
               <div className="space-y-1">
@@ -210,21 +210,21 @@ export const ReportGenerator: React.FC = () => {
 
             {/* Key Audit KPI Summary Grid */}
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
-              <div className="p-3 bg-white border border-slate-200 rounded-xl space-y-1">
+              <div className="p-3 bg-white border border-slate-200 space-y-1">
                 <span className="text-[10px] font-bold text-slate-400 uppercase block">{L('CSR Funds Raised', 'सीएसआर निधी संकलन')}</span>
                 <span className="text-base font-extrabold font-mono text-[#023b77]">
                   ₹{(generatedReport.metrics.totalFundsRaised || 0).toLocaleString('en-IN')}
                 </span>
               </div>
 
-              <div className="p-3 bg-white border border-slate-200 rounded-xl space-y-1">
+              <div className="p-3 bg-white border border-slate-200 space-y-1">
                 <span className="text-[10px] font-bold text-slate-400 uppercase block">{L('Active Pipeline', 'सक्रिय पाइपलाइन')}</span>
                 <span className="text-base font-extrabold font-mono text-[#039583]">
                   ₹{(generatedReport.metrics.activePipelineValue || 0).toLocaleString('en-IN')}
                 </span>
               </div>
 
-              <div className="p-3 bg-white border border-slate-200 rounded-xl space-y-1">
+              <div className="p-3 bg-white border border-slate-200 space-y-1">
                 <span className="text-[10px] font-bold text-slate-400 uppercase block">{L('Donors Onboarded', 'नोंदणीकृत दाते')}</span>
                 <span className="text-base font-extrabold font-mono text-slate-900">
                   {generatedReport.donorCount} {L('Donors', 'दाते')}
@@ -237,7 +237,7 @@ export const ReportGenerator: React.FC = () => {
               <h3 className="text-xs font-bold text-slate-900 uppercase tracking-wider text-[#023b77] border-b border-slate-200 pb-1">
                 {L('1. Key CSR Corporate & Individual Donors', '१. प्रमुख कॉर्पोरेट व वैयक्तिक सीएसआर दाते')}
               </h3>
-              <div className="overflow-x-auto bg-white rounded-xl border border-slate-200">
+              <div className="overflow-x-auto bg-white border border-slate-200">
                 <table className="w-full text-left text-[11px]">
                   <thead className="bg-slate-50 border-b border-slate-200 text-slate-500 font-bold uppercase text-[10px]">
                     <tr>
@@ -270,7 +270,7 @@ export const ReportGenerator: React.FC = () => {
                 <p className="text-slate-500">{L('Pandharpur, Maharashtra', 'पंढरपूर, महाराष्ट्र')}</p>
               </div>
               <div className="text-right">
-                <span className="text-emerald-700 font-bold bg-emerald-50 px-3 py-1 rounded-lg border border-emerald-200 inline-block">
+                <span className="text-emerald-700 font-bold bg-emerald-50 px-3 py-1 border border-emerald-200 inline-block">
                   {L('✓ Statutory 12A / 80G Compliant Audit', '✓ वैधानिक 12A / 80G अनुपालन लेखापरीक्षण')}
                 </span>
               </div>
