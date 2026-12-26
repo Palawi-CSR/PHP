@@ -2,15 +2,17 @@
  * Core Data Types for CSR & Donor Management Platform
  */
 
-export type UserRole = 'Admin' | 'CSR Admin';
+export type UserRole = 'Admin' | 'Employee';
 
+/** A PHP Office sign-in account. */
 export interface User {
   id: string;
-  name: string; // "Admin"
+  name: string;
   email: string;
   role: UserRole;
-  organization: string;
-  createdAt: string;
+  active: boolean;
+  createdAt?: string;
+  lastLoginAt?: string | null;
 }
 
 export type CSRStatus = 'Prospective' | 'Contacted' | 'Proposal Submitted' | 'Eligible' | 'Pledged' | 'Partnered' | 'Closed';
@@ -177,6 +179,43 @@ export interface ImpactReport {
   stories: { title: string; nameChanged: boolean | null; paragraphs: string[] }[];
   notes: string[];
   sourceFiles: string[];
+  /** Built in PHP Office from the tools' figures (not typed in from a funder's file). */
+  builtInApp?: boolean;
+}
+
+/** One figure for an impact report, counted from a tool's records. */
+export interface ImpactFigure {
+  key: string;
+  value: number | null;
+  unit: string; // '' (a count), '%' (after the value) or '₹' (before it)
+  label: string;
+  labelMr: string;
+}
+
+/** The figures one tool (school, medical, gate register, SRP, inventory) gives for a report period. */
+export interface ImpactFigureSource {
+  id: string;
+  name: string;
+  nameMr: string;
+  figures: ImpactFigure[];
+  notes: { en: string; mr: string }[];
+}
+
+/** What is sent to save a report built in PHP Office. */
+export interface ImpactReportInput {
+  title: string;
+  funder: string;
+  reportType: string;
+  campaign: string;
+  periodStart: string;
+  periodEnd: string;
+  amountDisbursed: number | null;
+  childrenSupported: number;
+  summary: string;
+  highlights: string[];
+  activities: { title: string; text: string }[];
+  outputs: { value: string | null; label: string }[];
+  stories: { title: string; nameChanged: boolean | null; paragraphs: string[] }[];
 }
 
 /** A donation receipt saved in the receipt register. */
@@ -262,11 +301,11 @@ export interface SystemMetric {
   totalCsrPartners: number;
   totalDonors: number;
   totalFundsRaised: number;
+  contributionsCount: number;
   activePipelineValue: number;
   proposalsInReview: number;
-  whatsappDeliveryRate: number;
+  whatsappDeliveryRate: number | null; // null when no messages were sent
   pendingTasksCount: number;
-  inventoryUnitsDispatched: number;
 }
 
 // ---- Donations (imported from CharityERP exports, plus PHP Office receipts) ----
@@ -386,3 +425,20 @@ export interface DonationImportResult {
   rowsSkipped: number;
   hasDonationDates: boolean;
 }
+
+/** A top-bar notification: a payment received at the gate (written by the Gate Register tool). */
+export interface CsrNotification {
+  id: string;
+  type: 'gate_payment' | string;
+  title: string;
+  message: string;
+  amount?: number;
+  visitorName?: string;
+  mobileNo?: string;
+  registrationId?: string;
+  date?: string; // gate register date, e.g. "26-Dec-26"
+  note?: string;
+  isRead: boolean;
+  createdAt: string;
+}
+

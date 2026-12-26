@@ -15,18 +15,21 @@ import {
   ArrowUpRight,
   ExternalLink,
 } from 'lucide-react';
-import { AreaChart, Area, Line, XAxis, YAxis, Tooltip, ResponsiveContainer, BarChart, Bar, CartesianGrid, Cell } from 'recharts';
+import { AreaChart, Area, XAxis, YAxis, Tooltip, ResponsiveContainer, BarChart, Bar, CartesianGrid, Cell } from 'recharts';
 
 const pipelineStageColors = ['#6366f1', '#0ea5e9', '#14b8a6', '#f59e0b', '#f43f5e'];
 
 interface DashboardOverviewProps {
   onNavigateTab: (tab: string) => void;
   onOpenQuickOutreach: () => void;
+  /** Whether this account can open a screen; links to other screens are hidden otherwise. */
+  canOpenTab?: (tab: string) => boolean;
 }
 
 export const DashboardOverview: React.FC<DashboardOverviewProps> = ({
   onNavigateTab,
   onOpenQuickOutreach,
+  canOpenTab = () => true,
 }) => {
   const { t, tr, tv, tf, language } = useLanguage();
   const isMobile = useIsMobile();
@@ -118,7 +121,7 @@ export const DashboardOverview: React.FC<DashboardOverviewProps> = ({
               {tr('Search donations →', 'देणग्या शोधा →')}
             </button>
           </div>
-          <DonationOverview summary={donationSummary} onImport={() => onNavigateTab('import-donations')} />
+          <DonationOverview summary={donationSummary} onImport={canOpenTab('import-donations') ? () => onNavigateTab('import-donations') : undefined} />
         </div>
       )}
 
@@ -136,9 +139,8 @@ export const DashboardOverview: React.FC<DashboardOverviewProps> = ({
             <div className="text-2xl font-extrabold font-mono text-slate-900 tabular-nums">
               ₹{(metrics?.totalFundsRaised || 0).toLocaleString('en-IN')}
             </div>
-            <div className="flex items-center gap-1.5 text-xs text-[#039583] font-semibold mt-1">
-              <TrendingUp className="w-3.5 h-3.5" />
-              <span>{tr('+28% vs quarterly target', 'तिमाही उद्दिष्टापेक्षा +२८%')}</span>
+            <div className="text-xs text-slate-500 mt-1">
+              {tr(`from ${metrics?.contributionsCount ?? 0} contributions`, `${metrics?.contributionsCount ?? 0} योगदानांमधून`)}
             </div>
           </div>
         </div>
@@ -189,11 +191,12 @@ export const DashboardOverview: React.FC<DashboardOverviewProps> = ({
           </div>
           <div>
             <div className="text-2xl font-extrabold font-mono text-slate-900 tabular-nums">
-              {metrics?.whatsappDeliveryRate || 98.4}%
+              {metrics?.whatsappDeliveryRate != null ? `${metrics.whatsappDeliveryRate}%` : '—'}
             </div>
-            <div className="text-xs text-[#039583] font-semibold mt-1 flex items-center gap-1">
-              <CheckCircle2 className="w-3.5 h-3.5" />
-              <span>{t('dash.highEngagement')}</span>
+            <div className="text-xs text-slate-500 mt-1">
+              {metrics?.whatsappDeliveryRate != null
+                ? tr('of sent messages delivered', 'पाठवलेले संदेश पोहोचले')
+                : tr('No messages sent yet', 'अजून संदेश पाठवलेले नाहीत')}
             </div>
           </div>
         </div>
@@ -201,27 +204,13 @@ export const DashboardOverview: React.FC<DashboardOverviewProps> = ({
 
       {/* Visual Charts Row */}
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-4 sm:gap-6">
-        {/* Chart 1: Monthly CSR Funding Received vs Target & Required Funds Line */}
+        {/* Chart 1: CSR grants received per month (from the contributions records) */}
         <div className="lg:col-span-2 p-4 sm:p-5 bg-white border border-slate-200 shadow-xs space-y-4">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
             <div>
               <h2 className="text-sm font-bold text-slate-900">
                 {t('chart.monthlyFundingTitle')}
               </h2>
-            </div>
-            <div className="flex flex-wrap items-center gap-3 text-xs">
-              <div className="flex items-center gap-1.5">
-                <span className="w-2.5 h-2.5 rounded-full bg-[#039583] inline-block"></span>
-                <span className="text-slate-700 font-medium">{t('chart.received')}</span>
-              </div>
-              <div className="flex items-center gap-1.5">
-                <span className="w-2.5 h-2.5 rounded-full bg-slate-400 inline-block"></span>
-                <span className="text-slate-500">{t('chart.target')}</span>
-              </div>
-              <div className="flex items-center gap-1.5">
-                <span className="w-3 h-0.5 border-b-2 border-dashed border-rose-600 inline-block"></span>
-                <span className="text-rose-700 font-bold">{t('chart.requiredLine')}</span>
-              </div>
             </div>
           </div>
 
@@ -239,31 +228,10 @@ export const DashboardOverview: React.FC<DashboardOverviewProps> = ({
                 <YAxis stroke="#94a3b8" fontSize={isMobile ? 10 : 11} tickLine={false} width={isMobile ? 48 : 64} tickFormatter={shortRupees} />
                 <Tooltip 
                   contentStyle={{ backgroundColor: '#ffffff', borderColor: '#e2e8f0', fontSize: '12px', color: '#0f172a' }}
-                  formatter={(val: any, name: any) => [
-                    `₹${val.toLocaleString('en-IN')}`, 
-                    name === 'received' 
-                      ? t('chart.received') 
-                      : name === 'target' 
-                      ? t('chart.target') 
-                      : name === 'required'
-                      ? t('chart.requiredLine')
-                      : name
-                  ]}
+                  formatter={(val: any) => [`₹${val.toLocaleString('en-IN')}`, t('chart.received')]}
                   labelFormatter={(m: any) => tv(m)}
                 />
                 <Area type="monotone" dataKey="received" stroke="#039583" strokeWidth={2.5} fillOpacity={1} fill="url(#colorPalawi)" />
-                <Area type="monotone" dataKey="target" stroke="#94a3b8" strokeWidth={1.5} strokeDasharray="4 4" fill="none" />
-                {/* Required Funds Line */}
-                <Line 
-                  type="monotone" 
-                  dataKey="required" 
-                  name="required"
-                  stroke="#e11d48" 
-                  strokeWidth={2.5} 
-                  strokeDasharray="4 4" 
-                  dot={{ r: 4, fill: '#e11d48', strokeWidth: 1.5, stroke: '#ffffff' }} 
-                  activeDot={{ r: 6, fill: '#e11d48' }}
-                />
               </AreaChart>
             </ResponsiveContainer>
           </div>
@@ -308,13 +276,13 @@ export const DashboardOverview: React.FC<DashboardOverviewProps> = ({
               <Clock className="w-4 h-4 text-[#039583]" />
               <span>{t('dash.tasksTitle')}</span>
             </h2>
-            <button 
+            {canOpenTab('donor-pipeline') && <button 
               onClick={() => onNavigateTab('donor-pipeline')}
               className="text-xs text-[#039583] hover:underline font-bold flex items-center gap-1"
             >
               <span>{t('dash.viewAll')}</span>
               <ArrowUpRight className="w-3.5 h-3.5" />
-            </button>
+            </button>}
           </div>
 
           <div className="space-y-2.5">
@@ -373,7 +341,7 @@ export const DashboardOverview: React.FC<DashboardOverviewProps> = ({
               <span>{t('dash.inventoryTitle')}</span>
             </h2>
             <span className="text-xs text-slate-500 font-mono">
-              {tr('580 Units Dispatched', '५८० नग वितरित')}
+              {tr(`${inventory.length} items tracked`, `${inventory.length} वस्तूंची नोंद`)}
             </span>
           </div>
 

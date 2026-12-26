@@ -189,7 +189,8 @@ export const DonationTotals: React.FC<{ summary: DonationSummary }> = ({ summary
 };
 
 /** CharityERP-style admin dashboard block: D/M/Y cards plus monthly and new-donor charts. */
-export const DonationOverview: React.FC<{ summary: DonationSummary; onImport: () => void }> = ({ summary, onImport }) => {
+/** onImport is left out for accounts that can't import (Employees): the banner then has no button. */
+export const DonationOverview: React.FC<{ summary: DonationSummary; onImport?: () => void }> = ({ summary, onImport }) => {
   const { tr, language } = useLanguage();
   const mr = language === 'mr';
   const isMobile = useIsMobile();
@@ -221,9 +222,11 @@ export const DonationOverview: React.FC<{ summary: DonationSummary; onImport: ()
               'अजून CharityERP मधील देणग्या आयात केलेल्या नाहीत; ही आकडेवारी फक्त पीएचपी ऑफिसमधील पावत्यांची आहे.',
             )}
           </span>
-          <button onClick={onImport} className="px-3 py-1.5 bg-slate-800 text-white font-semibold cursor-pointer whitespace-nowrap">
-            {tr('Import from CharityERP', 'CharityERP मधून आयात करा')}
-          </button>
+          {onImport && (
+            <button onClick={onImport} className="px-3 py-1.5 bg-slate-800 text-white font-semibold cursor-pointer whitespace-nowrap">
+              {tr('Import from CharityERP', 'CharityERP मधून आयात करा')}
+            </button>
+          )}
         </div>
       )}
 

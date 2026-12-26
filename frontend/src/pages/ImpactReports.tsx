@@ -1,9 +1,10 @@
 import React, { useEffect, useState } from 'react';
-import { AlertTriangle, BarChart3, Check, ChevronDown, ChevronRight, Copy, Download, Loader2, Printer } from 'lucide-react';
+import { AlertTriangle, BarChart3, Check, ChevronDown, ChevronRight, Copy, Download, Loader2, Plus, Printer } from 'lucide-react';
 import { useLanguage } from '../context/LanguageContext';
 import { api } from '../services/api';
 import { ImpactReport, LibraryDocument } from '../types';
 import { printDocument } from '../data/orgProfile';
+import { ImpactReportBuilder } from '../components/ImpactReportBuilder';
 
 const inr = (n: number) => `₹${n.toLocaleString('en-IN', { maximumFractionDigits: 2 })}`;
 
@@ -19,6 +20,7 @@ export const ImpactReports: React.FC = () => {
   const [openStory, setOpenStory] = useState<number | null>(null);
   const [copied, setCopied] = useState(false);
   const [downloading, setDownloading] = useState('');
+  const [building, setBuilding] = useState(false);
 
   useEffect(() => {
     Promise.all([api.getImpactReports(), api.getDocuments('proposals').catch(() => [] as LibraryDocument[])])
@@ -62,7 +64,8 @@ export const ImpactReports: React.FC = () => {
 
   return (
     <div className="p-3 sm:p-6 space-y-4 sm:space-y-6 bg-slate-50 text-slate-900 min-h-[calc(100vh-61px)] font-sans">
-      <div className="border-b border-slate-200 pb-5">
+      <div className="border-b border-slate-200 pb-5 flex flex-col sm:flex-row sm:items-end sm:justify-between gap-3">
+        <div>
         <div className="text-xs font-semibold text-[#039583] flex items-center gap-1.5">
           <BarChart3 className="w-3.5 h-3.5" />
           <span>{tr('Reports sent to grant partners', 'अनुदान भागीदारांना पाठवलेले अहवाल')}</span>
@@ -74,7 +77,30 @@ export const ImpactReports: React.FC = () => {
             'निधीदात्यांच्या अहवालांतील उपक्रम, मोजता येणारे परिणाम व लाभार्थी कथा. आकडे प्रस्ताव व आवाहनांमध्ये कॉपी करा.',
           )}
         </p>
+        </div>
+        {!building && (
+          <button
+            onClick={() => setBuilding(true)}
+            className="self-start sm:self-auto px-4 py-2 text-xs bg-[#039583] hover:bg-[#039583]/90 text-white font-bold flex items-center gap-1.5 shrink-0"
+          >
+            <Plus className="w-3.5 h-3.5" />
+            {tr('Create report', 'अहवाल तयार करा')}
+          </button>
+        )}
       </div>
+
+      {building && (
+        <ImpactReportBuilder
+          onCancel={() => setBuilding(false)}
+          onSaved={(saved) => {
+            setReports((list) => [saved, ...list]);
+            setSelectedId(saved.id);
+            setOpenStory(null);
+            setShowAllActivities(false);
+            setBuilding(false);
+          }}
+        />
+      )}
 
       {loading && (
         <div className="flex items-center gap-2 text-xs text-slate-500">
@@ -83,7 +109,7 @@ export const ImpactReports: React.FC = () => {
       )}
       {error && <p className="text-xs text-rose-700">{error}</p>}
 
-      {!loading && reports.length > 0 && (
+      {!loading && !building && reports.length > 0 && (
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 text-xs">
           {/* Report list */}
           <div className="lg:col-span-3 space-y-2">

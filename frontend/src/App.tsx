@@ -1,8 +1,7 @@
-import React, { useState, useEffect, useCallback } from 'react';
+import React, { useState, useCallback, useEffect } from 'react';
 import { User } from './types';
 import { Navbar } from './components/Navbar';
 import { Sidebar } from './components/Sidebar';
-import { HomePage } from './pages/HomePage';
 import { DashboardOverview } from './pages/DashboardOverview';
 import { UnifiedDatabaseHub } from './pages/UnifiedDatabaseHub';
 import { ProposalCreator } from './pages/ProposalCreator';
@@ -12,16 +11,18 @@ import { WhatsappIntegrationSuite } from './pages/WhatsappIntegrationSuite';
 import { LoginPage } from './pages/LoginPage';
 import { ImpactReports } from './pages/ImpactReports';
 import { Donations, DONATION_VIEWS } from './pages/Donations';
-import { api } from './services/api';
+import { UserManagement } from './pages/UserManagement';
 import { useLanguage } from './context/LanguageContext';
+import { api, SIGNED_OUT_EVENT } from './services/api';
+import { canOpen, isAdmin } from './access';
 
 export default function App() {
   const { tr } = useLanguage();
-  // Start signed out on the public home page; signing in opens the role's own screen.
+  // There is no public page: signed out, the sign-in screen is all there is.
   const [user, setUser] = useState<User | null>(null);
-  const [activeTab, setActiveTab] = useState('home');
-  const [metrics, setMetrics] = useState<any>(null);
-  const [showLoginScreen, setShowLoginScreen] = useState(false);
+  // While a saved sign-in is being checked with the server, show nothing rather than the login.
+  const [checkingSession, setCheckingSession] = useState(true);
+  const [activeTab, setActiveTab] = useState('dashboard');
   // Desktop sidebar: collapsed to icons (remembered); mobile: right-hand drawer open.
   const [sidebarCollapsed, setSidebarCollapsed] = useState(() => localStorage.getItem('sidebarCollapsed') === '1');
   const [mobileNavOpen, setMobileNavOpen] = useState(false);
@@ -31,54 +32,53 @@ export default function App() {
       localStorage.setItem('sidebarCollapsed', c ? '0' : '1');
       return !c;
     });
-  const showSidebar = !(!user && activeTab === 'home');
 
   // Pre-filled WhatsApp state when triggered from other views
   const [whatsappPhone, setWhatsappPhone] = useState('+918179308777');
   const [whatsappName, setWhatsappName] = useState(() => tr('Bank Of India Pandharpur', 'बँक ऑफ इंडिया, पंढरपूर'));
   const [whatsappDefaultText, setWhatsappDefaultText] = useState('');
 
-  useEffect(() => {
-    api.getDashboardMetrics().then(setMetrics).catch(console.error);
-  }, []);
-
   const handleLoginSuccess = (loggedInUser: User) => {
     setUser(loggedInUser);
-    setShowLoginScreen(false);
     setActiveTab('dashboard');
   };
 
+  // Restore a saved sign-in, and sign out when the server rejects it (expired or disabled).
+  useEffect(() => {
+    api.getMe().then((me) => {
+      setUser(me);
+      setCheckingSession(false);
+    });
+    const onSignedOut = () => setUser(null);
+    window.addEventListener(SIGNED_OUT_EVENT, onSignedOut);
+    return () => window.removeEventListener(SIGNED_OUT_EVENT, onSignedOut);
+  }, []);
+
   const handleLogout = () => {
+    api.logout();
     setUser(null);
-    setActiveTab('home');
+    setMobileNavOpen(false);
+    setActiveTab('dashboard');
   };
 
-  // Signed-out visitors only see the home page; any other screen asks them to sign in first.
+  // Employees only reach their own screens (the server refuses the rest anyway).
   const navigate = (tab: string) => {
-    if (!user && tab !== 'home') {
-      setShowLoginScreen(true);
-      return;
-    }
-    setActiveTab(tab);
+    if (canOpen(user, tab)) setActiveTab(tab);
   };
 
   const handleOpenWhatsAppForContact = (phone: string, name: string, defaultText?: string) => {
     setWhatsappPhone(phone);
     setWhatsappName(name);
     setWhatsappDefaultText(defaultText || '');
-    setActiveTab('whatsapp-suite');
+    navigate('whatsapp-suite');
   };
 
-  if (showLoginScreen) {
-    return (
-      <LoginPage
-        onLoginSuccess={handleLoginSuccess}
-        onContinueAsGuest={() => {
-          setShowLoginScreen(false);
-          if (!user) setActiveTab('home');
-        }}
-      />
-    );
+  if (checkingSession) {
+    return <div className="min-h-screen bg-slate-50" />;
+  }
+
+  if (!user) {
+    return <LoginPage onLoginSuccess={handleLoginSuccess} />;
   }
 
   return (
@@ -88,45 +88,34 @@ export default function App() {
         user={user}
         onOpenQuickOutreach={() => navigate('whatsapp-suite')}
         onOpenAddPartner={() => navigate('csr-database')}
-        onOpenLogin={() => setShowLoginScreen(true)}
         onLogout={handleLogout}
-        onOpenMenu={showSidebar ? () => setMobileNavOpen(true) : undefined}
+        onOpenMenu={() => setMobileNavOpen(true)}
       />
 
       {/* Main Workspace Layout */}
       <div className="flex-1 flex flex-col md:flex-row">
-        {/* Navigation: left on desktop (collapsible), right-hand drawer on mobile; hidden on the public home page */}
-        {showSidebar && (
-          <Sidebar
-            activeTab={activeTab}
-            setActiveTab={navigate}
-            user={user}
-            collapsed={sidebarCollapsed}
-            onToggleCollapsed={toggleSidebar}
-            mobileOpen={mobileNavOpen}
-            onCloseMobile={closeMobileNav}
-          />
-        )}
+        {/* Navigation: left on desktop (collapsible), right-hand drawer on mobile */}
+        <Sidebar
+          activeTab={activeTab}
+          setActiveTab={navigate}
+          user={user}
+          collapsed={sidebarCollapsed}
+          onToggleCollapsed={toggleSidebar}
+          mobileOpen={mobileNavOpen}
+          onCloseMobile={closeMobileNav}
+        />
 
         {/* Viewport Workspace Canvas */}
         <main className="flex-1 min-w-0 overflow-x-hidden">
-          {/* Public Home Page - Only rendered when signed out */}
-          {!user && activeTab === 'home' && (
-            <HomePage
-              onNavigateTab={navigate}
-              onOpenQuickOutreach={() => navigate('whatsapp-suite')}
-              metrics={metrics}
-            />
-          )}
-
-          {/* Signed-in features (Admin) */}
-          {user && (
+          {/* A screen this account can't open is never shown */}
+          {canOpen(user, activeTab) && (
             <>
               {/* Dashboard Overview */}
               {activeTab === 'dashboard' && (
                 <DashboardOverview
-                  onNavigateTab={(tab) => setActiveTab(tab)}
-                  onOpenQuickOutreach={() => setActiveTab('whatsapp-suite')}
+                  onNavigateTab={navigate}
+                  onOpenQuickOutreach={() => navigate('whatsapp-suite')}
+                  canOpenTab={(tab) => canOpen(user, tab)}
                 />
               )}
 
@@ -176,6 +165,8 @@ export default function App() {
                   initialText={whatsappDefaultText}
                 />
               )}
+              {/* Accounts (admin) */}
+              {activeTab === 'users' && isAdmin(user) && <UserManagement currentUser={user} />}
             </>
           )}
 

@@ -51,7 +51,7 @@ const translations: Record<Language, Record<string, string>> = {
     'dash.highEngagement': 'High Response Engagement',
 
     // Monthly Funding Chart
-    'chart.monthlyFundingTitle': 'Monthly CSR Funding Received vs Target & Required (₹)',
+    'chart.monthlyFundingTitle': 'CSR grants received by month (₹), last 12 months',
     'chart.received': 'Received (₹)',
     'chart.target': 'Target (₹)',
     'chart.requiredLine': 'Required Funds Line (₹)',
@@ -146,7 +146,7 @@ const translations: Record<Language, Record<string, string>> = {
     'dash.highEngagement': 'उच्च प्रतिसाद सहभाग',
 
     // Monthly Funding Chart
-    'chart.monthlyFundingTitle': 'मासिक सीएसआर निधी: प्राप्त, उद्दिष्ट व आवश्यक निधी (₹)',
+    'chart.monthlyFundingTitle': 'महिन्यानुसार मिळालेले सीएसआर अनुदान (₹), मागील १२ महिने',
     'chart.received': 'प्राप्त निधी (₹)',
     'chart.target': 'उद्दिष्ट (₹)',
     'chart.requiredLine': 'आवश्यक निधी ओळ (₹)',

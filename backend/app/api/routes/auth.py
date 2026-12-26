@@ -1,24 +1,35 @@
-"""Sign-in: one Admin login.
+"""Sign-in with email and password, for the Admin and Employee accounts of PHP Office."""
 
-Admin sign-in is still a placeholder (no password): any email signs in as the admin.
-Employee accounts and the Sanjeevani password belong to the separate Gate Register tool.
-"""
+from fastapi import APIRouter, HTTPException, status
 
-from fastapi import APIRouter
-
-from app.models.auth import LoginRequest, UserOut
+from app.api.deps import CurrentUser, Database
+from app.core.config import get_settings
+from app.models.auth import LoginRequest, PasswordChange
+from app.services import auth
 
 router = APIRouter(prefix="/auth", tags=["auth"])
 
-_ADMIN = UserOut(id="usr_1", name="Admin", email="admin@palawi.org", role="Admin")
-
 
 @router.post("/login")
-async def login(payload: LoginRequest) -> dict:
-    user = _ADMIN.model_copy(update={"email": payload.email or _ADMIN.email})
-    return {"success": True, "user": user}
+async def login(payload: LoginRequest, db: Database) -> dict:
+    user = await auth.authenticate(db, payload.email, payload.password)
+    if user is None:
+        # Same answer for an unknown email, a wrong password and a disabled account.
+        raise HTTPException(status.HTTP_401_UNAUTHORIZED, "Wrong email or password.")
+    return {"token": auth.make_token(get_settings(), user), "user": user}
 
 
-@router.get("/me", response_model=UserOut)
-async def me() -> UserOut:
-    return _ADMIN
+@router.get("/me")
+async def me(user: CurrentUser) -> dict:
+    return user
+
+
+@router.post("/change-password")
+async def change_password(payload: PasswordChange, user: CurrentUser, db: Database) -> dict:
+    if await auth.authenticate(db, user["email"], payload.currentPassword) is None:
+        raise HTTPException(status.HTTP_400_BAD_REQUEST, "The current password is wrong.")
+    try:
+        await auth.set_password(db, user["id"], payload.newPassword)
+    except ValueError as exc:
+        raise HTTPException(status.HTTP_422_UNPROCESSABLE_ENTITY, str(exc)) from None
+    return {"ok": True}

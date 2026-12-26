@@ -319,9 +319,10 @@ async def import_file(db: AsyncDatabase, content: bytes, filename: str) -> dict:
 
 # ---------------------------------------------------------------- cached data
 
-# Atlas's free tier is slow to send whole collections, so they are kept in memory for a few
-# minutes and reloaded after an import, a merge or a new receipt.
-CACHE_SECONDS = 300
+# Atlas's free tier is slow to send whole collections, so they are kept in memory briefly and
+# reloaded at once after an import, a merge or a new receipt here. Kept short because on Vercel
+# each server copy has its own memory: another copy shows a change within this many seconds.
+CACHE_SECONDS = 30
 _cache: dict = {"at": 0.0, "donations": None, "donors": None}
 
 

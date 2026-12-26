@@ -7,7 +7,7 @@ from typing import Annotated
 from fastapi import APIRouter, HTTPException, Query, Request, status
 from pydantic import BaseModel, Field
 
-from app.api.deps import Database
+from app.api.deps import AdminOnly, Database
 from app.services import donations
 
 router = APIRouter(prefix="/donations", tags=["donations"])
@@ -16,7 +16,7 @@ IsoDate = Annotated[str | None, Query(pattern=r"^\d{4}-\d{2}-\d{2}$")]
 MAX_UPLOAD_BYTES = 4 * 1024 * 1024  # Vercel accepts request bodies up to 4.5 MB
 
 
-@router.post("/import")
+@router.post("/import", dependencies=[AdminOnly])
 async def import_export(request: Request, db: Database, filename: str = "upload") -> dict:
     """Import a CharityERP export (.xlsx, .csv, or an HTML-table .xls), sent as the raw request body."""
     content = await request.body()
@@ -80,7 +80,7 @@ async def birthdays(db: Database, on: IsoDate = None, from_: Annotated[str | Non
     return await donations.birthdays(db, date.fromisoformat(on) if on else date.today(), from_, to)
 
 
-@router.get("/duplicates")
+@router.get("/duplicates", dependencies=[AdminOnly])
 async def duplicate_donors(
     db: Database,
     by: Annotated[str, Query(pattern="^(name|mobile|email|pan|dob|aadhaar)$")] = "name",
@@ -94,7 +94,7 @@ class MergeRequest(BaseModel):
     merge: list[str] = Field(min_length=1, max_length=50)
 
 
-@router.post("/merge")
+@router.post("/merge", dependencies=[AdminOnly])
 async def merge_donors(payload: MergeRequest, db: Database) -> dict:
     try:
         return await donations.merge(db, payload.keep, payload.merge)

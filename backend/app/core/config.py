@@ -26,6 +26,12 @@ class Settings(BaseSettings):
     # Fill empty collections with the bundled seed data on startup.
     seed_on_startup: bool = True
 
+    # Signs sign-in tokens. Set a long random value in production (Vercel: AUTH_SECRET); when
+    # unset, one is derived from the database address so every server copy still agrees.
+    auth_secret: str | None = None
+    # How long a sign-in lasts before the user has to sign in again.
+    session_hours: int = 12
+
     # Comma-separated list of origins allowed to call the API from a browser.
     cors_origins: str = "http://localhost:5173,http://127.0.0.1:5173"
 

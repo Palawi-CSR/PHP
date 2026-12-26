@@ -1,8 +1,8 @@
 import React, { useEffect } from 'react';
 import { User } from '../types';
 import { useLanguage } from '../context/LanguageContext';
+import { canOpen } from '../access';
 import { 
-  Home,
   LayoutDashboard, 
   Building, 
   MessageSquareCode,
@@ -16,6 +16,7 @@ import {
   Cake,
   GitMerge,
   FileUp,
+  Users,
   PanelLeftClose,
   PanelLeftOpen,
   X
@@ -77,12 +78,10 @@ export const Sidebar: React.FC<SidebarProps> = ({
     label: string;
     icon: React.ElementType;
     group: NavGroup;
-    publicOnly?: boolean;
     external?: boolean;
     highlight?: boolean;
   }[] = [
     // Main
-    { id: 'home', label: t('nav.howItWorks'), icon: Home, group: 'main', publicOnly: true }, // only when signed out
     { id: 'dashboard', label: t('nav.dashboard'), icon: LayoutDashboard, group: 'main' },
     { id: 'search-donation', label: tr('Search Donation', 'देणगी शोधा'), icon: Search, group: 'main' },
     { id: 'csr-database', label: t('nav.database'), icon: Building, group: 'main' },
@@ -101,16 +100,11 @@ export const Sidebar: React.FC<SidebarProps> = ({
 
     // Settings
     { id: 'import-donations', label: tr('Import from CharityERP', 'CharityERP मधून आयात'), icon: FileUp, group: 'settings' },
+    { id: 'users', label: tr('Users', 'वापरकर्ते'), icon: Users, group: 'settings' },
   ];
 
-  // Filter items based on user role and auth state
-  const navItems = allNavItems.filter((item) => {
-    // When signed out, hide internal tabs, show publicOnly
-    if (!user && !item.publicOnly && item.id !== 'dashboard') return false;
-    if (user && item.publicOnly) return false;
-
-    return true;
-  });
+  // Each account sees only the screens it can open (Employees: their own screens; Admins: all).
+  const navItems = allNavItems.filter((item) => canOpen(user, item.id));
 
   /** The menu itself; `compact` shows icons only (collapsed desktop sidebar). */
   const renderNav = (compact: boolean, onPick: (id: string) => void) => (

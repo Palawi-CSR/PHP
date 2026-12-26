@@ -27,6 +27,14 @@ DOCUMENT_FILES_BUCKET = "document_files"
 # Typed-in (transcribed) entries of scanned registers: {documentId, note, tables}. Served with
 # the same access rules as the document itself.
 DOCUMENT_ENTRIES = "document_entries"
+# Notifications shown in this tool's top bar, written by the Gate Register tool (a payment
+# received at the gate): {id, type, title, message, amount, visitorName, registrationId, date,
+# isRead, createdAt}. Not `notifications`, which belongs to another tool.
+CSR_NOTIFICATIONS = "csr_notifications"
+# PHP Office sign-in accounts: {id, name, email, role: Admin|Employee, passwordHash, active, ...}.
+# Not `users`, which belongs to the Medical tool. Not seeded; the first admin is made with
+# scripts/create_user.py.
+APP_USERS = "php_office_users"
 
 ALL = (
     CSR_PARTNERS,

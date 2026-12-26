@@ -8,7 +8,7 @@ from pymongo import ASCENDING, DESCENDING
 from pymongo.asynchronous.database import AsyncDatabase
 
 from app.db import collections
-from app.services import receipts
+from app.services import auth, receipts
 
 logger = logging.getLogger(__name__)
 
@@ -39,6 +39,7 @@ async def ensure_indexes(db: AsyncDatabase) -> None:
         await db[name].create_index([("id", ASCENDING)], unique=True)
         await db[name].create_index([("sort_key", DESCENDING)])
     await receipts.ensure_indexes(db)
+    await auth.ensure_indexes(db)
 
 
 async def seed_database(db: AsyncDatabase) -> None:
